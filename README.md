@@ -16,7 +16,11 @@ npm run build
 
 | Path | What it holds |
 |---|---|
-| `src/index.css` | Colour, type and radius tokens for light and dark, and the three glass materials: `glass-frost`, `glass-float`, `glass-smoke` |
+| `src/styles/tokens.css` | Campaign Room's raw colour: five brand colours and seven 12-step scales. The only file with hex values |
+| `src/styles/themes.css` | What each colour is for, in light and dark, plus the shadcn/ui names and the few tokens the map and passport need |
+| `src/index.css` | Hands those names to Tailwind, and holds type, radius, motion and the glass materials |
+| `src/components/ui.tsx`, `src/components/controls.tsx` | The component kit: buttons, fields, choices, navigation, overlays, feedback |
+| `src/design/` | The design system page at `#design`, and the list of colour pairs that must stay readable |
 | `src/lib/shade.ts` | Light or dark. Light unless someone picks dark on their profile |
 | `src/lib/data.ts` | Content types and all sample content |
 | `src/screens/Onboard.tsx` | First visit, joining and profile editing, all one flow |
@@ -45,6 +49,13 @@ npm run build
 | `src/lib/map.json` | Metro lines and stations |
 | `tools/streets.py` | How `streets.json` was made. Needs the two source repositories named below |
 | `src/screens` | The pages that open in the sheet: asks, search, places, collections, activity and profile |
+
+## Colour rules
+
+- Components use semantic names (`bg-primary`, `text-muted-foreground`), never a raw step or a hex value. `test/contrast.test.ts` fails if one slips in.
+- Orange is the one thing to do next, with near-black text on it. Blue is second choices, links and whatever is selected. Peach is warm surfaces.
+- `bg-danger` is the fill and `text-danger` is the version that reads as words. The same goes for success and warning.
+- Using a new pair of colours? Add it to `src/design/pairs.ts`, so it is checked in both themes.
 
 ## Two versions of the same app
 

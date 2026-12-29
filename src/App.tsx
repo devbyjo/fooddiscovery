@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { IconContext } from '@phosphor-icons/react'
 import { MotionConfig, motion, useMotionValue, useTransform } from 'motion/react'
 import { StoreProvider, useRoute, useStore } from './lib/store'
@@ -16,6 +16,8 @@ import { Onboard } from './screens/Onboard'
 import { MapHome } from './screens/MapHome'
 import { Activity, Lists, Profile } from './screens/You'
 import { Passport, Reveal } from './components/progress'
+
+const Design = lazy(() => import('./design/Page'))
 
 /* The map is home. Every other page is a sheet over it, and the map always shows what the sheet is about. */
 type Page = [label: string, prefer: Snap, view: (id: string) => ReactNode]
@@ -44,10 +46,10 @@ function Shell() {
   const covered = open && !wide && snap === 'full', gone = useCallback(() => setKept(null), [])
   const page = kept && PAGES[kept.page]
   return (
-    <div className="relative h-full overflow-hidden bg-[#14121a]">
+    <div className="relative h-full overflow-hidden bg-surface-sunken">
       <motion.div inert={covered} className="absolute inset-0 origin-top overflow-hidden" style={wide ? undefined : { scale, borderRadius: radius, y: drop }}>
         <MapHome route={open ? r : { page: 'home', id: '' }} sheet={open} snap={snap} wide={wide} vh={vh} />
-        {!wide && <motion.div aria-hidden className="pointer-events-none absolute inset-0 z-50 bg-black" style={{ opacity: dim }} />}
+        {!wide && <motion.div aria-hidden className="pointer-events-none absolute inset-0 z-50 bg-paper-ink" style={{ opacity: dim }} />}
       </motion.div>
       {LIVE && r.page === 'enter' ? <Enter key={r.id} token={r.id} /> : <Onboard home={r.page === 'home'} />}
       {kept && page && <RouteSheet id={kept.page + kept.id} label={page[0]} open={open} prefer={page[1]} wide={wide} vh={vh} y={y} depth={t.length} onSnap={setSnap} onGone={gone}><div key={kept.page + kept.id}>{page[2](kept.id)}</div></RouteSheet>}
@@ -55,6 +57,12 @@ function Shell() {
   )
 }
 
+/** The design system has a page of its own at #design, with nothing of the app behind it. */
+function Root() {
+  const r = useRoute()
+  return r.page === 'design' ? <Suspense fallback={<div className="h-full bg-background" />}><Design at={r.id} /></Suspense> : <><Shell /><Composer /></>
+}
+
 export default function App() {
-  return <IconContext.Provider value={{ weight: 'bold' }}><MotionConfig reducedMotion="user"><StoreProvider><Toasts><Shell /><Composer /><Sheets /><Reveal /></Toasts></StoreProvider></MotionConfig></IconContext.Provider>
+  return <IconContext.Provider value={{ weight: 'bold' }}><MotionConfig reducedMotion="user"><StoreProvider><Toasts><Root /><Sheets /><Reveal /></Toasts></StoreProvider></MotionConfig></IconContext.Provider>
 }

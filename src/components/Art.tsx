@@ -13,8 +13,8 @@ export const Art = memo(function Art({ name, alt = '', className, floor }: { nam
 
 export const Dish = ({ kind, title, className, floor }: { kind: DishKind; title?: string; className?: string; floor?: boolean }) => <Art name={kind} alt={title} floor={floor} className={className} />
 
-/** The field behind each dish: a soft blend from the palette that lets the object's own colours stand out. */
-export const TINT: Record<DishKind, string> = { dosa: 'var(--sky)', idli: 'var(--pink)', filter: 'var(--peach)', latte: 'var(--lime)', biryani: 'var(--sky)', meals: 'var(--pink)', croissant: 'var(--lilac)', cake: 'var(--lime)', sundae: 'var(--sky)', burger: 'var(--lilac)', pizza: 'var(--sky)', beer: 'var(--lilac)', chowchow: 'var(--sky)', chaat: 'var(--peach)', pourover: 'var(--lime)', iced: 'var(--peach)', flight: 'var(--pink)' }
+/** The field behind each dish: one of the five in styles/themes.css, so the object's own colours stand out. */
+export const TINT: Record<DishKind, string> = { dosa: 'var(--field-blue)', idli: 'var(--field-orange)', filter: 'var(--field-peach)', latte: 'var(--field-sand)', biryani: 'var(--field-blue)', meals: 'var(--field-orange)', croissant: 'var(--field-sky)', cake: 'var(--field-sand)', sundae: 'var(--field-blue)', burger: 'var(--field-sky)', pizza: 'var(--field-blue)', beer: 'var(--field-sky)', chowchow: 'var(--field-blue)', chaat: 'var(--field-peach)', pourover: 'var(--field-sand)', iced: 'var(--field-peach)', flight: 'var(--field-orange)' }
 
 /** The Tindi plate: turns up when there is nothing else to show. */
 export const Plate = ({ mood = 'hungry', className }: { mood?: 'hungry' | 'lonely' | 'lost'; className?: string }) => <Art name={`plate-${mood}`} className={cn('h-auto', className)} />

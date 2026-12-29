@@ -6,7 +6,7 @@ import { KIND, kindOf, type Person, type Place } from '../lib/data'
 import { AREA_AT, BOUNDS, pin, type XY } from '../lib/geo'
 import { PLAIN, type Look } from '../lib/look'
 import map from '../lib/map.json'
-import { drawStreets } from '../lib/streets'
+import { drawStreets, inks } from '../lib/streets'
 import { Art } from './Art'
 import { Character, Face, lookOf } from './Character'
 
@@ -28,7 +28,7 @@ function Streets({ v, w, h }: { v: View; w: number; h: number }) {
     const el = ref.current, c = el?.getContext('2d'); if (!el || !c || !w) return
     const d = Math.min(2, window.devicePixelRatio || 1), W = Math.round((w + M * 2) * d), H = Math.round((h + M * 2) * d)
     if (el.width !== W || el.height !== H) { el.width = W; el.height = H }
-    drawStreets(c, w + M * 2, h + M * 2, now.current, d, !getComputedStyle(el).color.startsWith('rgb(1,'))
+    drawStreets(c, w + M * 2, h + M * 2, now.current, d, inks(el))
     was.current = now.current; el.style.transform = 'none'
   }, [w, h])
   useLayoutEffect(() => { was.current = null }, [w, h])
@@ -45,28 +45,28 @@ function Streets({ v, w, h }: { v: View; w: number; h: number }) {
     document.fonts?.load("600 12px 'Anek Latin'").then(paint, () => {})
     return () => { o.disconnect(); clearTimeout(t.current) }
   }, [paint])
-  return <canvas ref={ref} aria-hidden className="map-probe pointer-events-none absolute max-w-none" style={{ left: -M, top: -M, width: w + M * 2, height: h + M * 2 }} />
+  return <canvas ref={ref} aria-hidden className="pointer-events-none absolute max-w-none" style={{ left: -M, top: -M, width: w + M * 2, height: h + M * 2 }} />
 }
 
 /** Whoever has eaten at a place: one face in a ring, or a pill of up to three. */
 function Faces({ who, big, p }: { who: Person[]; big?: boolean; p: Place }) {
   const s = big ? 60 : who.length > 1 ? 40 : 48
   return (
-    <span className="relative flex items-center rounded-full bg-white p-[3px] shadow-float">
+    <span className="relative flex items-center rounded-full bg-surface p-[3px] shadow-float">
       {who.slice(0, 3).map((w, i) => <span key={w.id} className={cn('block', i && '-ml-2.5')} style={{ width: s, height: s, zIndex: 3 - i }}><Face look={lookOf(w)} /></span>)}
       <Sticker p={p} className="absolute -bottom-3 -left-3.5 size-10" />
-      {who.length > 3 && <span className="absolute -right-1 -bottom-1.5 rounded-full bg-[#20202b] px-1.5 text-[12px] leading-4.5 font-bold text-white">+{who.length - 3}</span>}
+      {who.length > 3 && <span className="absolute -right-1 -bottom-1.5 rounded-full bg-foreground px-1.5 text-[12px] leading-4.5 font-bold text-background">+{who.length - 3}</span>}
     </span>
   )
 }
 
-const LOUD = [['#f05b9d', '#20202b'], ['#7651d5', '#fff'], ['#9addb9', '#20202b'], ['#f5d77b', '#20202b'], ['#58c6d5', '#20202b']]
+const LOUD = ['bg-primary text-primary-foreground', 'field-peach', 'bg-secondary text-secondary-foreground', 'bg-foreground text-background', 'field-blue']
 export type Said = { who: Person; text: string }
 /** Something a member said, slapped on the map like a sticker. */
 function Bubble({ said, seed, up, left }: { said: Said; seed: number; up: number; left: boolean }) {
-  const [bg, ink] = LOUD[seed % LOUD.length], first = said.text.split(/(?<=[.!?])\s/)[0]
+  const first = said.text.split(/(?<=[.!?])\s/)[0]
   return <span className="pop pointer-events-none absolute z-25 block w-max max-w-46" style={{ bottom: up, [left ? 'right' : 'left']: -22, rotate: `${[-4, 3, -2, 4, -3][seed % 5]}deg`, transformOrigin: left ? 'calc(100% - 22px) 100%' : '22px 100%' }}>
-    <span className={cn('shout block rounded-[18px] px-3 py-2 text-[14px] leading-[1.15] shadow-float', left ? 'rounded-br-[5px]' : 'rounded-bl-[5px]')} style={{ background: bg, color: ink }}><span className="line-clamp-2">{first}</span></span></span>
+    <span className={cn('shout block rounded-[18px] px-3 py-2 text-[14px] leading-[1.15] shadow-float', LOUD[seed % LOUD.length], left ? 'rounded-br-[5px]' : 'rounded-bl-[5px]')}><span className="line-clamp-2">{first}</span></span></span>
 }
 
 /** Drag up or down along either edge of the screen to zoom with one thumb. The edge bulges towards your finger. */
@@ -75,7 +75,7 @@ function Bulge({ at }: { at: { side: 'l' | 'r'; y: number } | null }) {
   useEffect(() => { if (at) { if (w.get() < 1) y.jump(at.y); else y.set(at.y); w.set(30) } else w.set(0) }, [at, w, y])
   const d = useTransform([y, w], ([c, x]: number[]) => `M0 ${c - 92}C0 ${c - 44} ${x} ${c - 40} ${x} ${c}C${x} ${c + 40} 0 ${c + 44} 0 ${c + 92}Z`)
   const side = useRef<'l' | 'r'>('r'); if (at) side.current = at.side
-  return <svg aria-hidden className={cn('pointer-events-none absolute inset-y-0 z-40 h-full w-12 overflow-visible', side.current === 'l' ? 'left-0' : 'right-0 -scale-x-100')}><motion.path d={d} fill="#20202b" /></svg>
+  return <svg aria-hidden className={cn('pointer-events-none absolute inset-y-0 z-40 h-full w-12 overflow-visible', side.current === 'l' ? 'left-0' : 'right-0 -scale-x-100')}><motion.path d={d} fill="var(--foreground)" /></svg>
 }
 
 /** The place you picked stands up on a lit spot, with its name underneath. */
@@ -220,12 +220,12 @@ export function CityMap({ places, active, onPick, you, onTap, ref, pad = { t: 0,
         {you && <span aria-hidden className="map-ring pointer-events-none absolute top-0 left-0 rounded-full" style={{ ...at({ x: you.x - 100, y: you.y - 100 }), width: 200 * v.k, height: 200 * v.k }} />}
         {v.k < 2 && areas.map(({ n, at: p, dy }) => seen(p) && <span key={n} aria-hidden className="map-area absolute top-0 left-0" style={at(p)}><span className="block -translate-1/2 text-[13px] font-semibold tracking-[0.07em] whitespace-nowrap uppercase" style={{ marginTop: dy }}>{n}</span></span>)}
         {v.k > 0.7 && TREES.map((p, i) => seen(p) && <span key={i} aria-hidden className="absolute top-0 left-0" style={at(p)}><span className="absolute bottom-2.5 left-0 block -translate-x-1/2"><Art name="tree" className="h-11 w-auto max-w-none" /></span></span>)}
-        {v.k > 1.3 && map.stations.map(([n, x, y]) => { const p = { x: +x, y: +y }; return seen(p) && <span key={n} aria-hidden className="absolute top-0 left-0" style={at(p)}><span className="absolute grid size-4 -translate-1/2 place-items-center rounded-[5px] bg-[#7651d5] text-[10px] leading-none font-bold text-white">M</span></span> })}
+        {v.k > 1.3 && map.stations.map(([n, x, y]) => { const p = { x: +x, y: +y }; return seen(p) && <span key={n} aria-hidden className="absolute top-0 left-0" style={at(p)}><span className="absolute grid size-4 -translate-1/2 place-items-center rounded-[5px] bg-secondary text-[10px] leading-none font-bold text-secondary-foreground">M</span></span> })}
         {marks.map(({ p, at: g, n, full, side, dx, dy }, i) => {
           const on = p.id === active, who = people?.[p.id], q = talk[p.id] && !on && !quiet ? words?.(p) : undefined, size = who ? 56 : px
           if (!seen(g)) return null
-          const badge = numbered && <span className="absolute -top-1.5 -left-1.5 z-10 grid size-6 place-items-center rounded-full bg-ink text-[13px] leading-none font-bold text-bg shadow-float">{n}</span>
-          const face = !full ? <span className={cn('pop grid place-items-center rounded-full border-2 font-bold shadow-float', numbered ? 'size-6 border-bg bg-ink text-[13px] leading-none text-bg' : 'size-4 border-white')} style={numbered ? undefined : { background: KIND[kindOf(p)] }}>{numbered && n}</span>
+          const badge = numbered && <span className="absolute -top-1.5 -left-1.5 z-10 grid size-6 place-items-center rounded-full bg-foreground text-[13px] leading-none font-bold text-background shadow-float">{n}</span>
+          const face = !full ? <span className={cn('pop grid place-items-center rounded-full border-2 font-bold shadow-float', numbered ? 'size-6 border-background bg-foreground text-[13px] leading-none text-background' : 'size-4 border-paper')} style={numbered ? undefined : { background: KIND[kindOf(p)] }}>{numbered && n}</span>
             : who ? <><Faces who={who} p={p} />{badge}</> : <><span aria-hidden className="ground absolute -bottom-[7%] h-[26%] w-[78%]" /><Sticker p={p} className="absolute inset-0" />{badge}</>
           return <span key={p.id} className={cn('absolute top-0 left-0', onTap && 'pointer-events-none opacity-45', on ? 'z-20' : q || hop === p.id ? 'z-18' : full ? 'z-10' : 'z-15')} style={at({ x: g.x + dx / v.k, y: g.y + dy / v.k })}>
             {on && tag ? <Chosen p={p} tag={tag} />

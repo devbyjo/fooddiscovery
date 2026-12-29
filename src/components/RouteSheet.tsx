@@ -61,20 +61,20 @@ export function RouteSheet({ id, label, open, prefer, wide, vh, y, depth, onSnap
     return () => { el.removeEventListener('touchstart', ts); el.removeEventListener('touchmove', tm); el.removeEventListener('touchend', end); el.removeEventListener('touchcancel', end); el.removeEventListener('mousedown', md); el.removeEventListener('wheel', wh); mu() }
   }, [wide, vh, settle, y])
 
-  const round = 'press pointer-events-auto grid place-items-center rounded-full glass-float text-ink'
+  const round = 'press pointer-events-auto grid place-items-center rounded-full glass-float text-foreground'
   const buttons = <div className={cn('pointer-events-none z-50 flex items-center justify-center gap-3', wide ? 'absolute inset-x-0 bottom-4' : 'fixed inset-x-0 bottom-[max(18px,env(safe-area-inset-bottom))]')}>
     {depth > 1 && <button type="button" aria-label="Back" onClick={() => history.back()} className={cn(round, 'pop size-12')}><ArrowLeftIcon size={21} aria-hidden /></button>}
     <button type="button" aria-label="Close" onClick={() => go('home')} className={cn(round, 'pop size-15')}><XIcon size={25} aria-hidden /></button>{depth > 1 && <span className="w-12" />}</div>
   const page = <div ref={scroll} id="scroller" className={cn('@container relative h-full overflow-y-auto overscroll-contain', !wide && snap === 'half' && 'touch-pan-x overflow-hidden')}>{children}</div>
   const shared = { ref: root, id: 'main', role: 'dialog', 'aria-label': label, tabIndex: -1, onFocus: (e: React.FocusEvent) => { if (open && !wide && at.current === 'half' && e.target !== root.current && e.target.getBoundingClientRect().bottom > innerHeight - 90) settle('full') } } as const
   if (wide) return (
-    <motion.div {...shared} initial={{ x: -500 }} animate={{ x: open ? 0 : -500 }} transition={{ type: 'spring', stiffness: 330, damping: 33 }} className="absolute inset-y-4 left-4 z-40 w-108 overflow-hidden rounded-[32px] text-ink shadow-float outline-none"><Pane />{page}{open && buttons}</motion.div>
+    <motion.div {...shared} initial={{ x: -500 }} animate={{ x: open ? 0 : -500 }} transition={{ type: 'spring', stiffness: 330, damping: 33 }} className="absolute inset-y-4 left-4 z-40 w-108 overflow-hidden rounded-[32px] text-foreground shadow-float outline-none"><Pane />{page}{open && buttons}</motion.div>
   )
   return (
     <>
-      <motion.div {...shared} style={{ y, height: vh - TOP }} className="absolute inset-x-0 top-0 z-40 mx-auto max-w-150 overflow-hidden rounded-t-[32px] text-ink shadow-[0_-6px_30px_rgb(24_22_31/0.16)] outline-none">
+      <motion.div {...shared} style={{ y, height: vh - TOP }} className="absolute inset-x-0 top-0 z-40 mx-auto max-w-150 overflow-hidden rounded-t-[32px] text-foreground shadow-[0_-6px_30px_var(--shade-2)] outline-none">
         <Pane lip={snap === 'full' ? 96 : 68} />
-        <div data-grab className="absolute inset-x-0 top-0 z-30 flex h-8 cursor-grab justify-center pt-2.5 active:cursor-grabbing"><span aria-hidden className="h-1.5 w-11 rounded-full bg-[light-dark(rgb(0_0_0/0.18),rgb(255_255_255/0.28))]" /></div>
+        <div data-grab className="absolute inset-x-0 top-0 z-30 flex h-8 cursor-grab justify-center pt-2.5 active:cursor-grabbing"><span aria-hidden className="h-1.5 w-11 rounded-full bg-foreground/25" /></div>
         {page}
       </motion.div>
       {open && buttons}

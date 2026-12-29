@@ -23,12 +23,12 @@ import { useDidYouGo, useNotices } from './You'
 
 type Route = { page: string; id: string }
 const DOCK: Record<Cat, [string, DishKind]> = { breakfast: ['Breakfast', 'dosa'], cafes: ['Cafes', 'latte'], meals: ['Meals', 'biryani'], dessert: ['Dessert', 'sundae'], western: ['Burgers', 'burger'], bakery: ['Bakery', 'croissant'], street: ['Street food', 'chaat'], pubs: ['Pubs', 'beer'], south: ['South Indian', 'idli'], coffee: ['Coffee', 'pourover'] }
-const float = 'press pointer-events-auto grid shrink-0 place-items-center rounded-full glass-float text-ink'
-const Round = ({ label, onClick, children, on, className }: { label: string; onClick?: () => void; children: ReactNode; on?: boolean; className?: string }) => <button type="button" aria-label={label} onClick={onClick} className={cn(float, 'size-13', on && 'border-transparent gloss grape', className)}>{children}</button>
-const Dot = ({ n }: { n: number }) => <span className="gloss rose pop absolute -top-0.5 -right-0.5 grid h-5.5 min-w-5.5 place-items-center rounded-full px-1 text-[13px] leading-none font-bold tabular-nums">{n}<span className="sr-only"> new</span></span>
+const float = 'press pointer-events-auto grid shrink-0 place-items-center rounded-full glass-float text-foreground'
+const Round = ({ label, onClick, children, on, className }: { label: string; onClick?: () => void; children: ReactNode; on?: boolean; className?: string }) => <button type="button" aria-label={label} onClick={onClick} className={cn(float, 'size-13', on && 'border-transparent solid solid-primary', className)}>{children}</button>
+const Dot = ({ n }: { n: number }) => <span className="solid solid-primary pop absolute -top-0.5 -right-0.5 grid h-5.5 min-w-5.5 place-items-center rounded-full px-1 text-[13px] leading-none font-bold tabular-nums">{n}<span className="sr-only"> new</span></span>
 
 /** What it says when the reels stop. */
-const Burst = ({ name }: { name: string }) => <span className="pointer-events-none grid -rotate-4 justify-items-center"><span className="pop strip relative z-10 text-[42px]">Go here!</span><span className="pop shout -mt-1.5 max-w-72 truncate rounded-[12px] bg-white px-4 pt-3 pb-2 text-[20px] text-[#7651d5] shadow-float" style={{ '--i': 5 } as CSSProperties}>{name}</span></span>
+const Burst = ({ name }: { name: string }) => <span className="pointer-events-none grid -rotate-4 justify-items-center"><span className="pop strip relative z-10 text-[42px]">Go here!</span><span className="pop shout -mt-1.5 max-w-72 truncate rounded-[12px] bg-surface px-4 pt-3 pb-2 text-[20px] text-foreground shadow-float" style={{ '--i': 5 } as CSSProperties}>{name}</span></span>
 
 export function MapHome({ route, sheet, snap, wide, vh }: { route: Route; sheet: boolean; snap: Snap; wide: boolean; vh: number }) {
   const s = useStore(), map = useRef<MapHandle>(null), f = s.filters, you = s.you
@@ -104,27 +104,27 @@ export function MapHome({ route, sheet, snap, wide, vh }: { route: Route; sheet:
   const chrome = !sheet && !tapping, top = chrome || (wide && !tapping), foot = !pickup.win && top, left: CSSProperties = { left: wide && sheet ? 448 : 0 }
 
   return (
-    <div className="map-land relative h-full overflow-hidden bg-(--land)">
+    <div className="relative h-full overflow-hidden bg-(--map-land)">
       <h1 className="sr-only">Tindi, a food map of Bengaluru</h1><p role="status" className="sr-only">{plural(shown.length, 'place')} on the {people ? 'people' : 'food'} map</p>
 
       <span aria-hidden className="map-sky pointer-events-none absolute inset-x-0 top-0 z-20 h-34" />
-      {tapping && <div role="status" className="gloss grape absolute inset-x-3 top-[max(12px,env(safe-area-inset-top))] z-30 mx-auto flex max-w-110 items-center gap-3 rounded-ctl py-1.5 pr-1.5 pl-5"><span className="flex-1 font-semibold">Tap where you are</span><Button look="ink" small onClick={() => setTapping(false)}>Cancel</Button></div>}
+      {tapping && <div role="status" className="solid solid-primary absolute inset-x-3 top-[max(12px,env(safe-area-inset-top))] z-30 mx-auto flex max-w-110 items-center gap-3 rounded-ctl py-1.5 pr-1.5 pl-5"><span className="flex-1 font-semibold">Tap where you are</span><Button look="inverse" small onClick={() => setTapping(false)}>Cancel</Button></div>}
 
       <div inert={!top} data-off={!top || undefined} className="chrome pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-2 px-4 pt-[max(14px,env(safe-area-inset-top))]" style={{ ...left, '--off': '-14px' } as CSSProperties}>
         <div className="grid justify-items-center gap-2.5">
           <span className="relative"><button type="button" onClick={plate} aria-label="Can't decide? Let the machine pick somewhere for you" className={cn(float, 'size-15')}><span className={cn('block size-15.5 -translate-y-0.5', pickup.wave && 'jiggle')}><Art name="pick" /></span></button>
           </span>
           <Menu.Root modal={false}>
-            <Menu.Trigger aria-label={`${people ? 'Showing people. ' : ''}${cat ? `Showing ${CATS[cat]}. Change kind of place` : 'Pick a kind of place'}`} className={cn(float, 'relative size-13')} style={cat ? { background: KIND[cat] } : undefined}>{people && <span aria-hidden className="pop absolute -right-1.5 -bottom-1.5 size-7 rounded-full bg-panel p-0.5 shadow-float"><Face look={LOOKS.farah} /></span>}{cat ? <span className="size-11"><Dish kind={DOCK[cat][1]} /></span> : f.saved ? <BookmarkSimpleIcon size={23} weight="fill" aria-hidden /> : <ForkKnifeIcon size={24} weight="fill" aria-hidden />}</Menu.Trigger>
-            <Menu.Portal><Menu.Positioner side="bottom" align="start" sideOffset={8} className="z-50"><Menu.Popup className="menu glass-frost no-bar max-h-[calc(100dvh-170px)] w-58 overflow-y-auto overscroll-contain rounded-[28px] p-1.5 text-ink outline-none">
-              <Menu.CheckboxItem checked={people} onCheckedChange={flip} closeOnClick className={cn('mb-1.5 flex h-14 w-full cursor-pointer items-center gap-3 rounded-[22px] pr-4 pl-1.5 font-semibold outline-none data-highlighted:bg-ink/8', people && 'bg-tint data-highlighted:bg-tint')}>
+            <Menu.Trigger aria-label={`${people ? 'Showing people. ' : ''}${cat ? `Showing ${CATS[cat]}. Change kind of place` : 'Pick a kind of place'}`} className={cn(float, 'relative size-13')} style={cat ? { background: KIND[cat] } : undefined}>{people && <span aria-hidden className="pop absolute -right-1.5 -bottom-1.5 size-7 rounded-full bg-surface p-0.5 shadow-float"><Face look={LOOKS.farah} /></span>}{cat ? <span className="size-11"><Dish kind={DOCK[cat][1]} /></span> : f.saved ? <BookmarkSimpleIcon size={23} weight="fill" aria-hidden /> : <ForkKnifeIcon size={24} weight="fill" aria-hidden />}</Menu.Trigger>
+            <Menu.Portal><Menu.Positioner side="bottom" align="start" sideOffset={8} className="z-50"><Menu.Popup className="menu glass-frost no-bar max-h-[calc(100dvh-170px)] w-58 overflow-y-auto overscroll-contain rounded-[28px] p-1.5 text-foreground outline-none">
+              <Menu.CheckboxItem checked={people} onCheckedChange={flip} closeOnClick className={cn('mb-1.5 flex h-14 w-full cursor-pointer items-center gap-3 rounded-[22px] pr-4 pl-1.5 font-semibold outline-none data-highlighted:bg-foreground/8', people && 'bg-secondary-subtle data-highlighted:bg-secondary-subtle')}>
                 <span aria-hidden className="flex w-11 shrink-0 justify-center"><span className="size-7"><Face look={LOOKS.farah} /></span><span className="-ml-2.5 size-7"><Face look={LOOKS.karthik} /></span></span>
                 <span className="flex-1 leading-5">Who ate where</span>{people && <CheckIcon size={18} weight="bold" aria-hidden />}
               </Menu.CheckboxItem>
-              <Menu.Separator className="mx-3 mb-1.5 h-px bg-line" />
+              <Menu.Separator className="mx-3 mb-1.5 h-px bg-border" />
               <Menu.RadioGroup value={f.saved ? 'saved' : (cat ?? 'all')} onValueChange={(v: string) => { buzz(8); s.setFilters(v === 'saved' ? { saved: true } : { ...f, saved: undefined, cat: v === 'all' || v === cat ? undefined : v }) }}>
                 {[...(cat || f.saved ? ['all'] : []), ...MAP_KINDS, 'saved'].map((k, i) => { const c = k as Cat, kind = k in DOCK, on = kind ? cat === k : k === 'saved' && !!f.saved; return (
-                  <Menu.RadioItem key={k} value={k} closeOnClick className={cn('flex h-12.5 w-full cursor-pointer items-center gap-3 rounded-[22px] pr-4 pl-1.5 font-semibold outline-none data-highlighted:bg-ink/8', on && 'bg-tint data-highlighted:bg-tint')}>
+                  <Menu.RadioItem key={k} value={k} closeOnClick className={cn('flex h-12.5 w-full cursor-pointer items-center gap-3 rounded-[22px] pr-4 pl-1.5 font-semibold outline-none data-highlighted:bg-foreground/8', on && 'bg-secondary-subtle data-highlighted:bg-secondary-subtle')}>
                     <span className="pop grid size-11 shrink-0 place-items-center" style={{ '--i': i } as CSSProperties}>{kind ? <Dish kind={DOCK[c][1]} /> : k === 'all' ? <XIcon size={22} aria-hidden /> : <BookmarkSimpleIcon size={22} weight="fill" aria-hidden />}</span>
                     <span className="flex-1">{kind ? DOCK[c][0] : k === 'all' ? 'Everything' : 'Saved'}</span>{kind && <span className="font-medium tabular-nums">{count(c)}</span>}
                   </Menu.RadioItem>) })}
@@ -132,19 +132,19 @@ export function MapHome({ route, sheet, snap, wide, vh }: { route: Route; sheet:
           </Menu.Root>
           <button type="button" onClick={() => go('buzz')} aria-label="Buzzing around town: places people are naming outside Tindi" className={cn(float, 'size-13')}><span className="block size-13"><Art name="buzz" /></span></button>
         </div>
-        {filter ? <button type="button" onClick={() => s.setFilters({})} className="press gloss grape pointer-events-auto mt-1 inline-flex h-13 min-w-0 items-center gap-2 rounded-ctl pr-3.5 pl-5 font-semibold"><span className="truncate">{filter}</span><XIcon size={18} aria-hidden /><span className="sr-only">Clear filters</span></button>
-          : hint ? <button type="button" onClick={plate} className="press pop pointer-events-auto relative mt-1 h-13 min-w-0 truncate gloss grape rounded-ctl px-4.5 text-[15px] font-semibold">Can't decide? Spin me</button>
+        {filter ? <button type="button" onClick={() => s.setFilters({})} className="press solid solid-primary pointer-events-auto mt-1 inline-flex h-13 min-w-0 items-center gap-2 rounded-ctl pr-3.5 pl-5 font-semibold"><span className="truncate">{filter}</span><XIcon size={18} aria-hidden /><span className="sr-only">Clear filters</span></button>
+          : hint ? <button type="button" onClick={plate} className="press pop pointer-events-auto relative mt-1 h-13 min-w-0 truncate solid solid-primary rounded-ctl px-4.5 text-[15px] font-semibold">Can't decide? Spin me</button>
           : <button type="button" aria-label={`${spot}. Go somewhere else`} onClick={() => setGoto(true)} className="press title pointer-events-auto mt-1 inline-flex h-13 min-w-0 items-center gap-1.5 rounded-ctl glass-frost pr-4 pl-5 text-[21px] max-[359px]:pr-3 max-[359px]:pl-4 max-[359px]:text-[17px]"><span className="truncate">{spot}</span><CaretDownIcon size={15} weight="bold" aria-hidden className="shrink-0" /></button>}
         {s.joined ? <div className="grid justify-items-center gap-2.5">
           <button type="button" onClick={() => go('profile')} aria-label={s.progress.started ? `Your profile. ${s.progress.name}` : 'Your profile'} className={cn(float, 'relative size-15')}><Avatar who={s.person('you')} size={s.progress.started ? 48 : 54} />{s.progress.started && <Ring part={s.progress.part} />}</button>
-          <Round label={news ? `Activity, ${news} new` : 'Activity'} onClick={() => go('activity')} className="relative"><BellIcon size={25} weight="fill" aria-hidden className={news ? 'swing text-[#f05b9d]' : ''} />{news > 0 && <Dot n={news} />}</Round>
+          <Round label={news ? `Activity, ${news} new` : 'Activity'} onClick={() => go('activity')} className="relative"><BellIcon size={25} weight="fill" aria-hidden className={news ? 'swing text-primary' : ''} />{news > 0 && <Dot n={news} />}</Round>
         </div> : <Button className="pointer-events-auto mt-1 h-13 px-5.5" onClick={() => s.setSheet({ kind: 'join' })}>Join</Button>}
       </div>
 
       <div className="map-blur absolute inset-0" data-on={turn === 'out' || undefined}>
         <CityMap ref={map} className="size-full" places={shown} active={active} onPick={(id) => { if (rolling.current) return; if (id) go('place-' + id); else if (sheet && !wide) go('home') }} onMove={(m, k) => setMid({ ...m, k })} you={you} onTap={tapping ? here : undefined} numbered={numbered} start={start} pad={pad}
           people={people && !numbered && !active ? eaten : undefined} words={words} quiet={sheet || tapping || !!turn || rolling.current} stir={pickup.stir} hop={pickup.hop} me={s.me.look}
-          tag={p && <span className="flex w-max max-w-66 items-baseline gap-2 rounded-ctl bg-ink px-4 py-2 text-bg shadow-float"><span className="title truncate text-[17px]">{p.name}</span><span className="shrink-0 text-[14px] opacity-80">{dist}</span></span>} />
+          tag={p && <span className="flex w-max max-w-66 items-baseline gap-2 rounded-ctl bg-foreground px-4 py-2 text-background shadow-float"><span className="title truncate text-[17px]">{p.name}</span><span className="shrink-0 text-[14px] opacity-80">{dist}</span></span>} />
       </div>
 
       {pickup.win && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-40 grid justify-items-center gap-1 pb-[max(18px,env(safe-area-inset-bottom))]" style={left}>
@@ -152,16 +152,16 @@ export function MapHome({ route, sheet, snap, wide, vh }: { route: Route; sheet:
         <span className={cn('block', pickup.wave && 'jiggle')}><Machine dish={pickup.win.dish} turn={pickup.stir} /></span>
       </div>}
 
-      {chrome && !shown.length && <div className="absolute inset-x-4 top-1/3 z-30 mx-auto max-w-90 rounded-tile bg-bg p-5 text-center shadow-float"><p className="title text-xl">Nothing here matches</p><p className="meta mt-1 mb-4">Clear the filter, or ask. Someone might know.</p><div className="flex justify-center gap-2"><Button onClick={() => s.openComposer({ kind: 'ask' })}>Ask</Button><Button look="quiet" onClick={() => s.setFilters({})}>Clear</Button></div></div>}
+      {chrome && !shown.length && <div className="absolute inset-x-4 top-1/3 z-30 mx-auto max-w-90 rounded-tile bg-background p-5 text-center shadow-float"><p className="title text-xl">Nothing here matches</p><p className="meta mt-1 mb-4">Clear the filter, or ask. Someone might know.</p><div className="flex justify-center gap-2"><Button onClick={() => s.openComposer({ kind: 'ask' })}>Ask</Button><Button look="outline" onClick={() => s.setFilters({})}>Clear</Button></div></div>}
 
       <div inert={!foot} data-off={!foot || undefined} className="chrome map-fade pointer-events-none absolute inset-x-0 bottom-0 z-30 px-4 pt-12 pb-[max(6px,env(safe-area-inset-bottom))]" style={{ ...left, '--off': '18px' } as CSSProperties}>
         <div className="relative mx-auto max-w-120">
           <div className="flex items-center gap-2.5">
             <Round label="Ask, recommend or collect" onClick={() => s.openComposer({ kind: 'pick' })}><PlusIcon size={25} weight="bold" aria-hidden /></Round>
-            <button type="button" onClick={() => go('explore')} className="press pointer-events-auto flex h-13 min-w-0 flex-1 items-center gap-2.5 rounded-ctl glass-frost px-4.5 text-left text-[17px]  font-medium text-ink"><MagnifyingGlassIcon size={22} weight="bold" aria-hidden className="shrink-0" /><span className="truncate">Search<span className="max-[359px]:hidden"> or explore</span></span></button>
-            <Round label="Use my current location" on={!!you} onClick={find}><NavigationArrowIcon size={24} weight="fill" aria-hidden className={busy ? 'skeleton' : you ? '' : 'text-leaf'} /></Round>
+            <button type="button" onClick={() => go('explore')} className="press pointer-events-auto flex h-13 min-w-0 flex-1 items-center gap-2.5 rounded-ctl glass-frost px-4.5 text-left text-[17px]  font-medium text-foreground"><MagnifyingGlassIcon size={22} weight="bold" aria-hidden className="shrink-0" /><span className="truncate">Search<span className="max-[359px]:hidden"> or explore</span></span></button>
+            <Round label="Use my current location" on={!!you} onClick={find}><NavigationArrowIcon size={24} weight="fill" aria-hidden className={busy ? 'skeleton' : you ? '' : 'text-interactive'} /></Round>
           </div>
-          <p className="pointer-events-auto mt-2 text-center text-[12px] leading-4 text-soft">{s.joined ? <button type="button" onClick={() => s.setSheet({ kind: 'proto' })} className="underline">{LIVE ? 'About Tindi' : 'Sample people and opinions'}</button> : <button type="button" onClick={() => (s.onboarded && !LIVE ? s.patch(() => ({ joined: true })) : s.setSheet({ kind: 'join' }))} className="underline">{s.onboarded ? 'Signed out. Back to my account' : 'Just looking. Make a profile'}</button>} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">© OpenStreetMap</a></p>
+          <p className="pointer-events-auto mt-2 text-center text-[12px] leading-4 text-muted-foreground">{s.joined ? <button type="button" onClick={() => s.setSheet({ kind: 'proto' })} className="underline">{LIVE ? 'About Tindi' : 'Sample people and opinions'}</button> : <button type="button" onClick={() => (s.onboarded && !LIVE ? s.patch(() => ({ joined: true })) : s.setSheet({ kind: 'join' }))} className="underline">{s.onboarded ? 'Signed out. Back to my account' : 'Just looking. Make a profile'}</button>} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">© OpenStreetMap</a></p>
         </div>
         {wide && <div className="absolute right-4 bottom-10 grid gap-2"><Round label="Zoom in" onClick={() => map.current?.zoom(1.6)}><PlusIcon size={21} aria-hidden /></Round><Round label="Zoom out" onClick={() => map.current?.zoom(1 / 1.6)}><MinusIcon size={21} aria-hidden /></Round></div>}
       </div>
@@ -169,7 +169,7 @@ export function MapHome({ route, sheet, snap, wide, vh }: { route: Route; sheet:
 
       {goto && <Sheet open onClose={() => setGoto(false)} title="Go to">
         <Button className="w-full" onClick={find}><NavigationArrowIcon size={19} weight="fill" aria-hidden />{busy ? 'Finding you…' : 'Where I am'}</Button>
-        <ul className="mt-4 grid gap-2">{AREAS.map((a: Area) => <li key={a}><button type="button" onClick={() => { setGoto(false); map.current?.go(areaAt(a), 1) }} className="press flex h-13 w-full items-center justify-between gap-3 rounded-[20px] bg-panel px-4 text-left hover:bg-line"><span className="title text-xl">{a}</span><span className="meta">{plural(s.places.filter((p) => p.area === a).length, 'place')}</span></button></li>)}</ul>
+        <ul className="mt-4 grid gap-2">{AREAS.map((a: Area) => <li key={a}><button type="button" onClick={() => { setGoto(false); map.current?.go(areaAt(a), 1) }} className="press flex h-13 w-full items-center justify-between gap-3 rounded-[20px] card px-4 text-left hover:bg-accent"><span className="title text-xl">{a}</span><span className="meta">{plural(s.places.filter((p) => p.area === a).length, 'place')}</span></button></li>)}</ul>
       </Sheet>}
       {asking && <Sheet open onClose={() => setAsking(null)} title="Where are you?">
         {asking.why && <div className="mb-5 flex items-center gap-4"><Plate mood="lost" className="w-26 shrink-0" /><p className="text-lg">{asking.why} Show Tindi yourself instead.</p></div>}

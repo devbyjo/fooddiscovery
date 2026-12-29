@@ -84,7 +84,7 @@ function useStoreValue() {
   const patch = useCallback((f: (p: Persisted) => Partial<Persisted>) => set((p) => ({ ...p, ...f(p) })), [])
 
   const places = useMemo(() => [...PLACES, ...FOUND, ...s.places], [s.places])
-  const people = useMemo<Person[]>(() => [{ id: 'you', name: !s.joined && s.me.name === 'You' ? 'A Tindi member' : s.me.name, area: s.me.areas[0] ?? 'Bengaluru', taste: s.me.taste, tags: [], color: '#12261c', followers: s.account?.followers ?? (s.onboarded ? 0 : 2), look: s.me.look }, ...(s.others ?? PEOPLE)], [s.me, s.joined, s.onboarded, s.others, s.account])
+  const people = useMemo<Person[]>(() => [{ id: 'you', name: !s.joined && s.me.name === 'You' ? 'A Tindi member' : s.me.name, area: s.me.areas[0] ?? 'Bengaluru', taste: s.me.taste, tags: [], followers: s.account?.followers ?? (s.onboarded ? 0 : 2), look: s.me.look }, ...(s.others ?? PEOPLE)], [s.me, s.joined, s.onboarded, s.others, s.account])
   const asks = useMemo(() => [...s.asks, ...ASKS], [s.asks])
   const recs = useMemo(() => [...s.recs, ...RECS], [s.recs])
   const lists = useMemo(() => [...s.lists, ...LISTS], [s.lists])

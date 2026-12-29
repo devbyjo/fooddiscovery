@@ -5,6 +5,6 @@ const KANNADA = 'M521 -1428Q773 -1428 901 -1314Q1029 -1200 1029 -981V-975Q1029 -
 export const Logo = ({ small }: { small?: boolean }) => (
   <a href="#home" aria-label="Tindi home" className="inline-flex items-center gap-2.5 rounded-xs">
     <Art name="logo" className={small ? 'h-9 w-auto' : 'h-12 w-auto'} />
-    <svg aria-hidden viewBox="54 -1573 3656 1607" className="text-soft" style={{ height: small ? 14 : 17 }} fill="currentColor"><path d={KANNADA} /></svg>
+    <svg aria-hidden viewBox="54 -1573 3656 1607" className="text-muted-foreground" style={{ height: small ? 14 : 17 }} fill="currentColor"><path d={KANNADA} /></svg>
   </a>
 )

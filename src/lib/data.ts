@@ -16,26 +16,23 @@ export const CATS: Record<Cat, string> = {
 /** What stands in for a place someone just added, until there is a photo. */
 export const CAT_DISH: Record<Cat, DishKind> = { breakfast: 'dosa', cafes: 'latte', coffee: 'pourover', south: 'idli', meals: 'biryani', street: 'chaat', bakery: 'croissant', dessert: 'sundae', western: 'burger', pubs: 'beer' }
 /** One flat colour per kind of place. On the map, on its card and in its panel it is always the same one. */
-export const KIND: Record<Cat, string> = {
-  breakfast: '#f5d77b', cafes: '#58c6d5', meals: '#f05b9d', western: '#f5a98c', bakery: '#eebc62', dessert: '#b7a1ec', street: '#9addb9', pubs: '#7651d5',
-  south: '#f9e6ab', coffee: '#97dbe5',
-}
+export const KIND = Object.fromEntries((['breakfast', 'cafes', 'meals', 'western', 'bakery', 'dessert', 'street', 'pubs', 'south', 'coffee'] as const).map((k) => [k, `var(--kind-${k})`])) as Record<Cat, string>
 /** The kinds that get a chip on the map. The other two are finer cuts of breakfast and cafes. */
 export const MAP_KINDS: Cat[] = ['breakfast', 'cafes', 'meals', 'dessert', 'western', 'bakery', 'street', 'pubs']
 export const kindOf = (p: { cats: Cat[] }): Cat => p.cats[0] ?? 'cafes'
 export const INTENTS: Record<Intent, { label: string; dish: DishKind; tint: string }> = {
-  work: { label: 'Work from cafe', dish: 'latte', tint: 'sky' },
-  date: { label: 'Date night', dish: 'pizza', tint: 'pink' },
+  work: { label: 'Work from cafe', dish: 'latte', tint: 'blue' },
+  date: { label: 'Date night', dish: 'pizza', tint: 'orange' },
   family: { label: 'With parents', dish: 'meals', tint: 'peach' },
-  solo: { label: 'Eating alone', dish: 'idli', tint: 'lilac' },
-  budget: { label: 'Under ₹300', dish: 'dosa', tint: 'lime' },
-  group: { label: 'Big table', dish: 'beer', tint: 'pink' },
+  solo: { label: 'Eating alone', dish: 'idli', tint: 'sky' },
+  budget: { label: 'Under ₹300', dish: 'dosa', tint: 'sand' },
+  group: { label: 'Big table', dish: 'beer', tint: 'orange' },
 }
 export const DIETS = { all: 'I eat everything', egg: 'Vegetarian and eggs', veg: 'Vegetarian', vegan: 'Vegan', jain: 'Jain' } as const
 export const PRICE = ['', '₹', '₹₹', '₹₹₹']
 
 export type Place = { id: string; name: string; spot: string; area: Area; cats: Cat[]; cuisine: string; price?: 1 | 2 | 3; dish: DishKind; good: Intent[]; aka?: string[]; added?: boolean }
-export type Person = { id: string; name: string; area: Area; taste: string; tags: string[]; color: string; followers: number; look?: Look; /** From the server: their level, and whether you like the same food. */ level?: number; near?: boolean }
+export type Person = { id: string; name: string; area: Area; taste: string; tags: string[]; followers: number; look?: Look; /** From the server: their level, and whether you like the same food. */ level?: number; near?: boolean }
 type Base = { id: string; by: string; at: number; photo?: string }
 export type Ask = Base & { kind: 'ask'; title: string; body?: string; area?: Area; cat?: Cat; budget?: string }
 export type Rec = Base & { kind: 'rec'; place: string; been: boolean; text: string; tags: string[]; askId?: string; link?: string; up: number; upBeen: number }
@@ -83,14 +80,14 @@ export const PLACES: Place[] = [
 ]
 
 export const PEOPLE: Person[] = [
-  { id: 'ananya', name: 'Ananya Rao', area: 'HSR Layout', taste: 'Weekend breakfasts, long ones', tags: ['Breakfast', 'Bakeries'], color: '#c2486b', followers: 84 },
-  { id: 'karthik', name: 'Karthik Shenoy', area: 'Basavanagudi', taste: 'Grew up on benne dosa. Will argue about chutney', tags: ['Dosa', 'Darshinis', 'Filter coffee'], color: '#0f5c3a', followers: 312 },
-  { id: 'farah', name: 'Farah Siddiqui', area: 'Indiranagar', taste: 'Quiet rooms, good lighting, no loud playlists', tags: ['Cafes', 'Date night'], color: '#2b4a7f', followers: 196 },
-  { id: 'nikhil', name: 'Nikhil Varghese', area: 'Koramangala', taste: 'Andhra meals at noon, biryani by night', tags: ['Biryani', 'Andhra', 'Kerala'], color: '#a13d1f', followers: 141 },
-  { id: 'sneha', name: 'Sneha Kulkarni', area: 'Malleshwaram', taste: 'Up at six for idli', tags: ['Breakfast', 'South Indian'], color: '#7a4a12', followers: 228 },
-  { id: 'arjun', name: 'Arjun Menon', area: 'HSR Layout', taste: 'I know where the plug points are', tags: ['Work from cafe', 'Coffee'], color: '#3c4d47', followers: 175 },
-  { id: 'rohan', name: "Rohan D'Souza", area: 'Central Bengaluru', taste: 'Butter, sugar, repeat', tags: ['Bakeries', 'Dessert'], color: '#8c2f4b', followers: 97 },
-  { id: 'divya', name: 'Divya Nair', area: 'Jayanagar', taste: 'New here, eating my way south', tags: ['Budget', 'Street food'], color: '#5b4a9c', followers: 23 },
+  { id: 'ananya', name: 'Ananya Rao', area: 'HSR Layout', taste: 'Weekend breakfasts, long ones', tags: ['Breakfast', 'Bakeries'], followers: 84 },
+  { id: 'karthik', name: 'Karthik Shenoy', area: 'Basavanagudi', taste: 'Grew up on benne dosa. Will argue about chutney', tags: ['Dosa', 'Darshinis', 'Filter coffee'], followers: 312 },
+  { id: 'farah', name: 'Farah Siddiqui', area: 'Indiranagar', taste: 'Quiet rooms, good lighting, no loud playlists', tags: ['Cafes', 'Date night'], followers: 196 },
+  { id: 'nikhil', name: 'Nikhil Varghese', area: 'Koramangala', taste: 'Andhra meals at noon, biryani by night', tags: ['Biryani', 'Andhra', 'Kerala'], followers: 141 },
+  { id: 'sneha', name: 'Sneha Kulkarni', area: 'Malleshwaram', taste: 'Up at six for idli', tags: ['Breakfast', 'South Indian'], followers: 228 },
+  { id: 'arjun', name: 'Arjun Menon', area: 'HSR Layout', taste: 'I know where the plug points are', tags: ['Work from cafe', 'Coffee'], followers: 175 },
+  { id: 'rohan', name: "Rohan D'Souza", area: 'Central Bengaluru', taste: 'Butter, sugar, repeat', tags: ['Bakeries', 'Dessert'], followers: 97 },
+  { id: 'divya', name: 'Divya Nair', area: 'Jayanagar', taste: 'New here, eating my way south', tags: ['Budget', 'Street food'], followers: 23 },
 ]
 
 const now = Date.now(), H = 3600e3, D = 24 * H

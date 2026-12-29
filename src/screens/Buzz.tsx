@@ -6,7 +6,7 @@ import { Art } from '../components/Art'
 import { PlaceRow, SaveAct } from '../components/posts'
 import { Button, Tabs } from '../components/ui'
 
-const Credit = ({ m, short }: { m: Mention; short?: boolean }) => <a href={m.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 py-1 text-[15px] font-semibold text-leaf underline-offset-3 hover:underline">{credit(m, short)}<ArrowSquareOutIcon size={15} aria-hidden /><span className="sr-only"> (opens the original)</span></a>
+const Credit = ({ m, short }: { m: Mention; short?: boolean }) => <a href={m.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 py-1 text-[15px] font-semibold text-interactive underline-offset-3 hover:underline">{credit(m, short)}<ArrowSquareOutIcon size={15} aria-hidden /><span className="sr-only"> (opens the original)</span></a>
 
 /** Every outside mention of one place, each with its source. */
 export function Outside({ id }: { id: string }) {
@@ -14,7 +14,7 @@ export function Outside({ id }: { id: string }) {
   if (!all.length) return null
   return (
     <section aria-labelledby="outside" className="mt-8"><h2 id="outside" className="title text-xl">Outside Tindi</h2>
-      <ul className="mt-2 divide-y divide-line">{all.map((m) => <li key={m.url + m.line} className="py-3"><p>{m.line}</p><Credit m={m} /></li>)}</ul>
+      <ul className="mt-2 divide-y divide-border">{all.map((m) => <li key={m.url + m.line} className="py-3"><p>{m.line}</p><Credit m={m} /></li>)}</ul>
       <p className="meta">Our summary, not their words. Checked {checkedOn}.</p></section>
   )
 }
@@ -24,13 +24,13 @@ export function Buzz() {
   const s = useStore(), [tab, setTab] = useState<'x' | 'new'>('x'), rows = tab === 'x' ? TALKED : OPENED
   return (
     <div className="pb-32">
-      <header className="on-sun rounded-b-tile field-buzz px-5 pt-7 pb-5 text-on-sun"><div className="flex items-end justify-between gap-3"><h1 className="display pb-1 text-[38px] @xl:text-[52px]">Buzzing around town</h1><Art name="buzz" className="-mr-1 h-auto w-26 shrink-0 @xl:w-36" /></div>
+      <header className="rounded-b-tile field-orange px-5 pt-7 pb-5 text-on-field"><div className="flex items-end justify-between gap-3"><h1 className="display pb-1 text-[38px] @xl:text-[52px]">Buzzing around town</h1><Art name="buzz" className="-mr-1 h-auto w-26 shrink-0 @xl:w-36" /></div>
         <p className="mt-2 text-[17px]">Places people named in {POSTS_READ} public posts on X and {GUIDES_READ} food guides. Checked {checkedOn}.</p></header>
       <div className="px-5">
         <Tabs className="mt-3 mb-6" label="Buzzing" value={tab} onChange={setTab} items={[['x', 'People on X', TALKED.length], ['new', 'New in town', OPENED.length]]} />
         <ol className="grid gap-8">{rows.map(({ id, hits }) => { const p = s.place(id); return (
-          <li key={id}><PlaceRow as="h2" p={p} right={<SaveAct kind="place" id={id} name={p.name} />} line={tab === 'x' && hits.length > 1 ? <span className="shout inline-block rounded-[8px] bg-leaf px-2.5 pt-1.5 pb-1 text-[15px] text-on-leaf">{plural(hits.length, 'post')}</span> : undefined} /><p className="mt-2">{hits[0].line}</p><div className="flex flex-wrap gap-x-5">{hits.map((m) => <Credit key={m.url} m={m} short />)}</div></li>) })}</ol>
-        <section className="mt-12 rounded-tile bg-panel p-5"><h2 className="title text-xl">Seen a good one on Instagram or Reddit?</h2><p className="mt-1.5 mb-4 text-soft">Tindi can't read those two by itself yet. Paste the link and tell people what you saw.</p><Button onClick={() => s.openComposer({ kind: 'rec', heard: true })}><LinkIcon size={19} aria-hidden />Share a link</Button></section>
+          <li key={id}><PlaceRow as="h2" p={p} right={<SaveAct kind="place" id={id} name={p.name} />} line={tab === 'x' && hits.length > 1 ? <span className="shout inline-block rounded-[8px] bg-secondary px-2.5 pt-1.5 pb-1 text-[15px] text-secondary-foreground">{plural(hits.length, 'post')}</span> : undefined} /><p className="mt-2">{hits[0].line}</p><div className="flex flex-wrap gap-x-5">{hits.map((m) => <Credit key={m.url} m={m} short />)}</div></li>) })}</ol>
+        <section className="mt-12 rounded-tile card p-5"><h2 className="title text-xl">Seen a good one on Instagram or Reddit?</h2><p className="mt-1.5 mb-4 text-muted-foreground">Tindi can't read those two by itself yet. Paste the link and tell people what you saw.</p><Button onClick={() => s.openComposer({ kind: 'rec', heard: true })}><LinkIcon size={19} aria-hidden />Share a link</Button></section>
         <p className="meta mt-6">This list was put together once and doesn't update by itself yet. Posts by restaurants, promoters and bots were left out.</p>
       </div>
     </div>

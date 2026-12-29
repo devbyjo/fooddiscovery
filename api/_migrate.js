@@ -17177,13 +17177,14 @@ var CATS = {
   western: "Burgers and pizza",
   pubs: "Pubs"
 };
+var KIND = Object.fromEntries(["breakfast", "cafes", "meals", "western", "bakery", "dessert", "street", "pubs", "south", "coffee"].map((k) => [k, `var(--kind-${k})`]));
 var INTENTS = {
-  work: { label: "Work from cafe", dish: "latte", tint: "sky" },
-  date: { label: "Date night", dish: "pizza", tint: "pink" },
+  work: { label: "Work from cafe", dish: "latte", tint: "blue" },
+  date: { label: "Date night", dish: "pizza", tint: "orange" },
   family: { label: "With parents", dish: "meals", tint: "peach" },
-  solo: { label: "Eating alone", dish: "idli", tint: "lilac" },
-  budget: { label: "Under \u20B9300", dish: "dosa", tint: "lime" },
-  group: { label: "Big table", dish: "beer", tint: "pink" }
+  solo: { label: "Eating alone", dish: "idli", tint: "sky" },
+  budget: { label: "Under \u20B9300", dish: "dosa", tint: "sand" },
+  group: { label: "Big table", dish: "beer", tint: "orange" }
 };
 var DIETS = { all: "I eat everything", egg: "Vegetarian and eggs", veg: "Vegetarian", vegan: "Vegan", jain: "Jain" };
 var p2 = (id2, name, spot, area, cats, cuisine, price, dish, good, aka = []) => ({ id: id2, name, spot, area, cats, cuisine, price, dish, good, aka });
@@ -17319,28 +17320,28 @@ var hood = (name, art, tint, of2, area = name) => ({ page: "hood", name, line: o
 var food = (name, line, art, tint, cats) => ({ page: "food", name, line, goal: 2, art, tint, cats });
 var STAMPS = {
   indiranagar: hood("Indiranagar", "st-metro", "peach", "For the Purple Line, and everything a walk from it"),
-  koramangala: hood("Koramangala", "st-signal", "lime", "For the signal everyone gives directions from"),
-  hsr: hood("HSR Layout", "st-duck", "pink", "For the birds on Agara Lake"),
+  koramangala: hood("Koramangala", "st-signal", "sand", "For the signal everyone gives directions from"),
+  hsr: hood("HSR Layout", "st-duck", "orange", "For the birds on Agara Lake"),
   jayanagar: hood("Jayanagar", "st-tree", "peach", "For the tree-lined blocks"),
-  basavanagudi: hood("Basavanagudi", "st-peanut", "sky", "For Kadalekai Parishe, the groundnut fair"),
-  malleshwaram: hood("Malleshwaram", "st-flowers", "lilac", "For the flower market"),
-  central: hood("Central Bengaluru", "st-bandstand", "sky", "For the bandstand in Cubbon Park"),
-  tiffin: food("Tiffin time", "Two breakfast or South Indian places", "idli", "pink", ["breakfast", "south"]),
-  coffee: food("Coffee run", "Two cafes or coffee roasters", "pourover", "lime", ["coffee", "cafes"]),
-  meals: food("Full plate", "Two places for biryani or meals", "biryani", "sky", ["meals"]),
-  street: food("Street side", "Two street food spots", "chaat", "lilac", ["street"]),
-  bakery: food("Fresh batch", "Two bakeries", "croissant", "pink", ["bakery"]),
+  basavanagudi: hood("Basavanagudi", "st-peanut", "blue", "For Kadalekai Parishe, the groundnut fair"),
+  malleshwaram: hood("Malleshwaram", "st-flowers", "sky", "For the flower market"),
+  central: hood("Central Bengaluru", "st-bandstand", "blue", "For the bandstand in Cubbon Park"),
+  tiffin: food("Tiffin time", "Two breakfast or South Indian places", "idli", "orange", ["breakfast", "south"]),
+  coffee: food("Coffee run", "Two cafes or coffee roasters", "pourover", "sand", ["coffee", "cafes"]),
+  meals: food("Full plate", "Two places for biryani or meals", "biryani", "blue", ["meals"]),
+  street: food("Street side", "Two street food spots", "chaat", "sand", ["street"]),
+  bakery: food("Fresh batch", "Two bakeries", "croissant", "orange", ["bakery"]),
   dessert: food("Sweet tooth", "Two places for dessert", "sundae", "sky", ["dessert"]),
-  western: food("Burger and slice", "Two places for burgers or pizza", "burger", "lilac", ["western"]),
-  pubs: food("Pub night", "Two pubs", "beer", "lime", ["pubs"]),
-  first: { page: "mile", name: "First find", line: "Tell people about the first place you ate at", goal: 1, won: "Your passport is open", art: "st-cloche", tint: "lime" },
-  gem: { page: "mile", name: "Hidden gem", line: "Eat somewhere only one or two people have mentioned", goal: 1, won: "Word hasn\u2019t got round about this one yet", art: "st-gem", tint: "lilac" },
+  western: food("Burger and slice", "Two places for burgers or pizza", "burger", "peach", ["western"]),
+  pubs: food("Pub night", "Two pubs", "beer", "blue", ["pubs"]),
+  first: { page: "mile", name: "First find", line: "Tell people about the first place you ate at", goal: 1, won: "Your passport is open", art: "st-cloche", tint: "sand" },
+  gem: { page: "mile", name: "Hidden gem", line: "Eat somewhere only one or two people have mentioned", goal: 1, won: "Word hasn\u2019t got round about this one yet", art: "st-gem", tint: "sky" },
   fave: { page: "mile", name: "Crowd favourite", line: "Eat at three places people here keep recommending", goal: 3, won: "Three places this city swears by", art: "st-heart", tint: "peach" },
-  trail: { page: "mile", name: "Trail finished", line: "Go to every place in someone's collection", goal: 1, won: "Every stop, start to finish", art: "st-flag", tint: "sky" },
-  curator: { page: "mile", name: "First collection", line: "Publish a collection of three places or more", goal: 1, won: "People can follow your list now", art: "lists", tint: "pink" },
-  taste: { page: "mile", name: "Trusted taste", line: "Ten people find your tips helpful", goal: 10, won: "Ten people have found your tips helpful", art: "st-spoon", tint: "sky" },
+  trail: { page: "mile", name: "Trail finished", line: "Go to every place in someone's collection", goal: 1, won: "Every stop, start to finish", art: "st-flag", tint: "blue" },
+  curator: { page: "mile", name: "First collection", line: "Publish a collection of three places or more", goal: 1, won: "People can follow your list now", art: "lists", tint: "orange" },
+  taste: { page: "mile", name: "Trusted taste", line: "Ten people find your tips helpful", goal: 10, won: "Ten people have found your tips helpful", art: "st-spoon", tint: "blue" },
   company: { page: "mile", name: "Good company", line: "Five people thank you for a comment", goal: 5, won: "Five people were glad you joined in", art: "st-talk", tint: "peach" },
-  spree: { page: "mile", name: "Up for anything", line: "Finish five challenges", goal: 5, won: "That\u2019s five challenges done", art: "st-chilli", tint: "lime" }
+  spree: { page: "mile", name: "Up for anything", line: "Finish five challenges", goal: 5, won: "That\u2019s five challenges done", art: "st-chilli", tint: "sand" }
 };
 var STAMP_IDS = Object.keys(STAMPS);
 var stamp = (id2) => STAMPS[id2];

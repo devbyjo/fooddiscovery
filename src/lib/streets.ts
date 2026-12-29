@@ -1,5 +1,6 @@
 import M from './map.json'
 import S from './streets.json'
+import { resolve, text } from './color'
 
 /* Bengaluru's real streets, lakes and parks, © OpenStreetMap contributors (ODbL).
    Everything is cut into square tiles, so drawing only touches what is on screen. */
@@ -38,15 +39,17 @@ type World = { roads: Layer[]; water: Layer; parks: Layer; rail: Layer; metro: P
 let world: World | undefined
 const load = (): World => (world ??= { roads: S.roads.map((r, i) => layer(r, i === 4 ? 90 : 220)), water: layer(S.water, 260, true), parks: layer(S.parks, 260, true), rail: layer(S.rail, 400), metro: Object.values(M.metro).map((d) => new Path2D(d)) })
 
-export const INKS = {
-  light: { land: '#edebe4', park: '#d3e8d2', water: '#b5dfe8', rail: '#d0cdc3', metro: '#c9bcec', road: ['#f7d9b0', '#f9e7c4', '#fffdf8', '#ffffff', '#ffffff'], edge: '#d8d5ca', text: '#74727f', waterText: '#2a6f85', parkText: '#3b7a52', halo: '#ffffff' },
-  dark: { land: '#1b1923', park: '#22312c', water: '#1f3a45', rail: '#33303d', metro: '#5d4d8c', road: ['#5f4f52', '#4f4650', '#3f3b4a', '#34313e', '#282530'], edge: '#1b1923', text: '#a09aae', waterText: '#86b9c6', parkText: '#86b89a', halo: '#1b1923' },
+type Inks = Record<'land' | 'park' | 'water' | 'rail' | 'metro' | 'edge' | 'text' | 'waterText' | 'parkText' | 'halo', string> & { road: string[] }
+/** The map's colours, from styles/themes.css. A canvas can't follow CSS variables by itself, so they are read each time it is painted. */
+export function inks(el: HTMLElement): Inks {
+  const v = (n: string) => text(resolve(el, `var(--map-${n})`))
+  return { land: v('land'), park: v('park'), water: v('water'), rail: v('rail'), metro: v('metro'), edge: v('edge'), text: v('text'), waterText: v('water-text'), parkText: v('park-text'), halo: v('halo'), road: [1, 2, 3, 4, 5].map((n) => v('road-' + n)) }
 }
 const FONT = "600 12px 'Anek Latin', 'Segoe UI', sans-serif"
 
 /** Draw one screenful. x,y is the middle of the canvas in map units, k is pixels per unit. */
-export function drawStreets(c: CanvasRenderingContext2D, w: number, h: number, v: { x: number; y: number; k: number }, dpr: number, dark: boolean) {
-  const { roads, water, parks, rail, metro } = load(), ink = INKS[dark ? 'dark' : 'light'], { k } = v, z = S.step
+export function drawStreets(c: CanvasRenderingContext2D, w: number, h: number, v: { x: number; y: number; k: number }, dpr: number, ink: Inks) {
+  const { roads, water, parks, rail, metro } = load(), { k } = v, z = S.step
   const x0 = (v.x - w / 2 / k) * z, x1 = (v.x + w / 2 / k) * z, y0 = (v.y - h / 2 / k) * z, y1 = (v.y + h / 2 / k) * z
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.setLineDash([]); c.fillStyle = ink.land; c.fillRect(0, 0, c.canvas.width, c.canvas.height)
   c.setTransform(dpr * k, 0, 0, dpr * k, dpr * (w / 2 - v.x * k), dpr * (h / 2 - v.y * k)); c.lineJoin = c.lineCap = 'round'
@@ -57,7 +60,7 @@ export function drawStreets(c: CanvasRenderingContext2D, w: number, h: number, v
   const f = k ** 0.62, small = Math.min(1, Math.max(0, (k - 0.5) / 0.35))
   if (small) line(roads[4], 2.7 * f, ink.road[4], small)
   if (k > 0.5) line(rail, 1.6, ink.rail)
-  if (k > 0.75 && !dark) for (const i of [3, 2, 1, 0]) line(roads[i], [8.6, 7.2, 5.8, 4.2][i] * f + 1.6, ink.edge, i === 3 ? 0.55 : 0.9)
+  if (k > 0.75 && ink.edge !== ink.land) for (const i of [3, 2, 1, 0]) line(roads[i], [8.6, 7.2, 5.8, 4.2][i] * f + 1.6, ink.edge, i === 3 ? 0.55 : 0.9)
   for (const i of [3, 2, 1, 0]) line(roads[i], Math.max(1.5, [8.6, 7.2, 5.8, 4.2][i] * f), ink.road[i])
   c.globalAlpha = 0.75; c.strokeStyle = ink.metro; c.lineWidth = 2 / k; c.setLineDash([7 / k, 6 / k]); metro.forEach((p) => c.stroke(p)); c.setLineDash([]); c.globalAlpha = 1
 

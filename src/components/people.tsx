@@ -6,7 +6,7 @@ import { Avatar, Button } from './ui'
 
 export function FollowButton({ p, small }: { p: Person; small?: boolean }) {
   const s = useStore(), on = s.following.includes(p.id)
-  return <Button small={small} look={on ? 'quiet' : 'primary'} aria-pressed={on} aria-label={(on ? 'Unfollow ' : 'Follow ') + p.name} onClick={() => s.follow(p.id)}>{on ? 'Following' : 'Follow'}</Button>
+  return <Button small={small} look={on ? 'outline' : 'primary'} aria-pressed={on} aria-label={(on ? 'Unfollow ' : 'Follow ') + p.name} onClick={() => s.follow(p.id)}>{on ? 'Following' : 'Follow'}</Button>
 }
 /** Places both of you have eaten at. A better reason to follow someone than a follower count. */
 export function useShared(id: string) {

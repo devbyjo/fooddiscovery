@@ -1,11 +1,10 @@
-import { useState } from 'react'
-import { CheckIcon, CopyIcon, EyeIcon, LinkSimpleIcon, PlusIcon } from '@phosphor-icons/react'
+import { CheckIcon, CopyIcon, EyeIcon, LinkSimpleIcon, PlusIcon, SwatchesIcon } from '@phosphor-icons/react'
 import { go, plural, say, useStore } from '../lib/store'
 import { ListCover } from './posts'
-import { AlertDialog } from '@base-ui/react/alert-dialog'
 import { LIVE, reason } from '../lib/live'
 import { LevelSheet, StampSheet } from './progress'
 import type { StampId } from '../game/rules'
+import { Confirm } from './controls'
 import { Button, Chip, Sheet } from './ui'
 
 const framed = (() => { try { return window.self !== window.top } catch { return true } })()
@@ -19,10 +18,10 @@ function Share({ to, close }: { to: string; close: () => void }) {
     : a ? a.title + '\n\nKnow a place? Answer on Tindi.' : r ? `${s.place(r.place).name}, ${s.place(r.place).area}\n${r.text}\n\n${s.person(r.by).name}, on Tindi` : p ? [`${p.name}, ${p.spot === p.area ? p.area : p.spot + ', ' + p.area}`, ...(tip ? [tip.text, '', `${s.person(tip.by).name}, on Tindi`] : ['', 'Found on Tindi'])].join('\n') : ''
   return (
     <div className="grid gap-4">
-      <div className="max-h-64 overflow-y-auto rounded-tile bg-panel p-4 whitespace-pre-wrap" tabIndex={0} aria-label="Message to share">{text}</div>
+      <div className="max-h-64 overflow-y-auto rounded-tile card p-4 whitespace-pre-wrap" tabIndex={0} aria-label="Message to share">{text}</div>
       <div className="grid gap-2"><Button onClick={() => copy(text, 'Copied. Paste it anywhere')}><CopyIcon size={20} aria-hidden />Copy as a message</Button>
-        {!framed && <Button look="quiet" onClick={() => copy(location.href.split('#')[0] + '#' + to, 'Link copied')}><LinkSimpleIcon size={20} aria-hidden />Copy link</Button>}
-        {s.joined && !LIVE && <Button look="quiet" onClick={() => { s.patch(() => ({ joined: false })); close(); go(to) }}><EyeIcon size={20} aria-hidden />See it as someone without an account</Button>}</div>
+        {!framed && <Button look="outline" onClick={() => copy(location.href.split('#')[0] + '#' + to, 'Link copied')}><LinkSimpleIcon size={20} aria-hidden />Copy link</Button>}
+        {s.joined && !LIVE && <Button look="outline" onClick={() => { s.patch(() => ({ joined: false })); close(); go(to) }}><EyeIcon size={20} aria-hidden />See it as someone without an account</Button>}</div>
       {framed && <p className="meta">Short links like tindi/… need a hosted version. For now, share it as a message.</p>}
     </div>
   )
@@ -31,9 +30,9 @@ function Share({ to, close }: { to: string; close: () => void }) {
 function Collect({ placeId, close }: { placeId: string; close: () => void }) {
   const s = useStore(), mine = s.lists.filter((l) => l.by === 'you')
   return (
-    <div className="grid gap-2 pb-2">{mine.map((l) => { const on = l.items.some((i) => i.place === placeId); return <button key={l.id} type="button" aria-pressed={on} onClick={async () => { if (on && l.items.length < 3) return say('A collection needs at least two places'); try { await s.putList({ title: l.title, desc: l.desc, photo: l.photo, items: on ? l.items.filter((i) => i.place !== placeId) : [...l.items, { place: placeId, note: '' }] }, l.id); say(on ? 'Removed from ' + l.title : 'Added to ' + l.title) } catch (e) { say(reason(e)) } }} className="flex items-center gap-3 rounded-tile p-1.5 pr-3 text-left hover:bg-panel"><span className="h-14 w-18 shrink-0 overflow-hidden rounded-tile"><ListCover l={l} className="h-14 bg-leaf-field" /></span><span className="min-w-0 flex-1"><span className="title block truncate text-lg">{l.title}</span><span className="meta">{plural(l.items.length, 'place')}</span></span>{on ? <CheckIcon size={22} aria-hidden className="text-leaf" /> : <PlusIcon size={22} aria-hidden />}</button> })}
-      {!mine.length && <p className="mb-2 text-soft">You don't have a collection yet. Start one with {s.place(placeId).name}.</p>}
-      <Button look={mine.length ? 'quiet' : 'primary'} onClick={() => { close(); s.openComposer({ kind: 'list', placeId }) }}><PlusIcon size={20} aria-hidden />New collection</Button></div>
+    <div className="grid gap-2 pb-2">{mine.map((l) => { const on = l.items.some((i) => i.place === placeId); return <button key={l.id} type="button" aria-pressed={on} onClick={async () => { if (on && l.items.length < 3) return say('A collection needs at least two places'); try { await s.putList({ title: l.title, desc: l.desc, photo: l.photo, items: on ? l.items.filter((i) => i.place !== placeId) : [...l.items, { place: placeId, note: '' }] }, l.id); say(on ? 'Removed from ' + l.title : 'Added to ' + l.title) } catch (e) { say(reason(e)) } }} className="flex items-center gap-3 rounded-tile p-1.5 pr-3 text-left hover:bg-accent"><span className="h-14 w-18 shrink-0 overflow-hidden rounded-tile"><ListCover l={l} className="h-14 bg-field-blue" /></span><span className="min-w-0 flex-1"><span className="title block truncate text-lg">{l.title}</span><span className="meta">{plural(l.items.length, 'place')}</span></span>{on ? <CheckIcon size={22} aria-hidden className="text-interactive" /> : <PlusIcon size={22} aria-hidden />}</button> })}
+      {!mine.length && <p className="mb-2 text-muted-foreground">You don't have a collection yet. Start one with {s.place(placeId).name}.</p>}
+      <Button look={mine.length ? 'outline' : 'primary'} onClick={() => { close(); s.openComposer({ kind: 'list', placeId }) }}><PlusIcon size={20} aria-hidden />New collection</Button></div>
   )
 }
 
@@ -47,14 +46,14 @@ function Proto({ close }: { close: () => void }) {
       <section><h3 className="title text-lg">Works now</h3><ul className="mt-1.5 grid list-disc gap-1 pl-5">{WORKS.map((x) => <li key={x}>{x}</li>)}</ul></section>
       <section><h3 className="title text-lg">Placeholder for now</h3><ul className="mt-1.5 grid list-disc gap-1 pl-5">{NOT.map((x) => <li key={x}>{x}</li>)}</ul></section>
       <section><h3 className="title mb-2.5 text-lg">Look at a state</h3><div className="flex flex-wrap gap-2"><Chip onClick={() => see('loading')}>Feed loading</Chip><Chip onClick={() => see('empty')}>Feed empty</Chip><Chip onClick={() => see('error')}>Feed error</Chip><Chip on={s.failNext} onClick={() => s.setFailNext(!s.failNext)}>Make my next post fail</Chip><Chip onClick={() => { s.patch(() => ({ joined: false })); close(); go('list-l1') }}>Signed-out visitor</Chip><Chip onClick={s.restart}>Welcome screens</Chip><Chip onClick={s.fill}>Fill with sample activity</Chip></div></section>
-      <section><h3 className="title text-lg">See progress later on</h3><p className="mt-0.5 mb-2.5 text-soft">Made-up histories, played through the real rules. Your own passport isn't touched.</p><div className="flex flex-wrap gap-2">{([['first', 'First few days'], ['regular', 'After ten days'], ['seasoned', 'After two months']] as const).map(([k, t]) => <Chip key={k} on={s.show === k} onClick={() => { s.setShow(s.show === k ? null : k); if (s.show !== k) { close(); go('profile') } }}>{t}</Chip>)}</div></section>
-      <Reset />
+      <section><h3 className="title text-lg">See progress later on</h3><p className="mt-0.5 mb-2.5 text-muted-foreground">Made-up histories, played through the real rules. Your own passport isn't touched.</p><div className="flex flex-wrap gap-2">{([['first', 'First few days'], ['regular', 'After ten days'], ['seasoned', 'After two months']] as const).map(([k, t]) => <Chip key={k} on={s.show === k} onClick={() => { s.setShow(s.show === k ? null : k); if (s.show !== k) { close(); go('profile') } }}>{t}</Chip>)}</div></section>
+      <div className="flex flex-wrap gap-2"><Button look="outline" onClick={() => { close(); go('design') }}><SwatchesIcon size={20} aria-hidden />Design system</Button><Reset /></div>
     </div>
   )
 }
 function Reset() {
-  const s = useStore(), [sure, setSure] = useState(false)
-  return sure ? <div role="alert" className="rounded-tile bg-panel p-4"><p>This deletes everything you added in this browser. It can't be undone.</p><div className="mt-3 flex gap-2"><Button small onClick={s.reset}>Delete and reset</Button><Button small look="plain" onClick={() => setSure(false)}>Keep it</Button></div></div> : <Button look="quiet" className="justify-self-start" onClick={() => setSure(true)}>Reset the prototype</Button>
+  const s = useStore()
+  return <Confirm trigger={<Button look="outline" />} label="Reset the prototype" title="Reset the prototype?" action="Delete and reset" onConfirm={s.reset}>This deletes everything you added in this browser. It can't be undone.</Confirm>
 }
 
 /** Live version: your account, and what Tindi does with it. */
@@ -62,31 +61,22 @@ function Account({ close }: { close: () => void }) {
   const s = useStore(), a = s.account
   return (
     <div className="grid gap-6">
-      {a && <section><h3 className="title text-lg">Signed in as</h3><p className="mt-1 break-all">{a.email}</p><div className="mt-3 flex flex-wrap gap-2"><Button look="quiet" onClick={s.signOut}>Sign out</Button><Erase /></div></section>}
+      {a && <section><h3 className="title text-lg">Signed in as</h3><p className="mt-1 break-all">{a.email}</p><div className="mt-3 flex flex-wrap gap-2"><Button look="outline" onClick={s.signOut}>Sign out</Button><Erase /></div></section>}
       <section><h3 className="title text-lg">Good to know</h3><ul className="mt-1.5 grid list-disc gap-1 pl-5"><li>Everything you post is public. Your email, your saves and your food answers are only for you.</li><li>Visits are what people tell us. We don't check that anyone was there.</li><li>Map pins and place details can be wrong. Check before a long trip.</li><li>See something off? Use the flag under any post. Three reports hide it until we've looked.</li><li>Nobody can pay to be recommended here.</li></ul></section>
       {!a && <Button onClick={() => { close(); s.setSheet({ kind: 'join' }) }}>Join Tindi</Button>}
     </div>
   )
 }
-function Erase() {
-  const s = useStore()
-  return (
-    <AlertDialog.Root><AlertDialog.Trigger render={<Button look="quiet" />}>Delete my account</AlertDialog.Trigger>
-      <AlertDialog.Portal><AlertDialog.Backdrop forceRender className="backdrop fixed inset-0 z-60 bg-black/55" /><AlertDialog.Popup className="fixed inset-x-4 top-1/2 z-60 mx-auto max-w-100 -translate-y-1/2 rounded-[28px] bg-bg p-6 text-ink outline-none">
-        <AlertDialog.Title className="title text-2xl">Delete your account?</AlertDialog.Title><AlertDialog.Description className="mt-2 text-soft">Your character, posts, photos, comments and Food Passport go for good. This can't be undone.</AlertDialog.Description>
-        <div className="mt-5 flex flex-wrap gap-2"><AlertDialog.Close render={<Button look="quiet" />}>Keep it</AlertDialog.Close><Button look="ink" className="bg-danger text-bg" onClick={s.erase}>Delete everything</Button></div>
-      </AlertDialog.Popup></AlertDialog.Portal></AlertDialog.Root>
-  )
-}
+const Erase = () => <Confirm trigger={<Button look="outline" />} label="Delete my account" title="Delete your account?" action="Delete everything" onConfirm={useStore().erase}>Your character, posts, photos, comments and Food Passport go for good. This can't be undone.</Confirm>
 const WHYS = { spam: 'Advertising or spam', unkind: 'Unkind or unsafe', untrue: "It isn't true", other: 'Something else' }
 function Report({ to, close }: { to: string; close: () => void }) {
   const s = useStore(), i = to.indexOf('-')
-  return <><p className="mb-4 text-soft">The person who posted won't know it was you.</p><ul className="grid gap-2">{Object.entries(WHYS).map(([k, t]) => <li key={k}><Button look="quiet" className="h-13 w-full justify-start" onClick={() => { close(); void s.report(to.slice(0, i), to.slice(i + 1), k) }}>{t}</Button></li>)}</ul></>
+  return <><p className="mb-4 text-muted-foreground">The person who posted won't know it was you.</p><ul className="grid gap-2">{Object.entries(WHYS).map(([k, t]) => <li key={k}><Button look="outline" className="h-13 w-full justify-start" onClick={() => { close(); void s.report(to.slice(0, i), to.slice(i + 1), k) }}>{t}</Button></li>)}</ul></>
 }
 /** For admins: what people have flagged. */
 export function Reported() {
   const s = useStore(), rows = s.account?.reports ?? []; if (!rows.length) return null
-  return <section className="mt-6" aria-labelledby="flagged"><h2 id="flagged" className="title mb-3 text-xl">Reported posts</h2><ul className="grid gap-2.5">{rows.map((r) => <li key={r.ref} className="rounded-tile bg-panel p-4"><p className="meta">{r.who} · {plural(r.n, 'report')} · {r.reasons.map((x) => WHYS[x as keyof typeof WHYS]).join(', ')}</p><p className="mt-1 line-clamp-4">{r.text || 'A photo or a visit with no words'}</p><div className="mt-3 flex gap-2"><Button small onClick={() => s.settle(r, true)}>Remove it</Button><Button small look="light" className="bg-bg text-ink hover:bg-line" onClick={() => s.settle(r, false)}>Keep it</Button></div></li>)}</ul></section>
+  return <section className="mt-6" aria-labelledby="flagged"><h2 id="flagged" className="title mb-3 text-xl">Reported posts</h2><ul className="grid gap-2.5">{rows.map((r) => <li key={r.ref} className="rounded-tile card p-4"><p className="meta">{r.who} · {plural(r.n, 'report')} · {r.reasons.map((x) => WHYS[x as keyof typeof WHYS]).join(', ')}</p><p className="mt-1 line-clamp-4">{r.text || 'A photo or a visit with no words'}</p><div className="mt-3 flex gap-2"><Button small onClick={() => s.settle(r, true)}>Remove it</Button><Button small look="outline" onClick={() => s.settle(r, false)}>Keep it</Button></div></li>)}</ul></section>
 }
 
 export function Sheets() {

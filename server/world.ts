@@ -21,7 +21,7 @@ export async function world(db: Db, s: Service, me?: string, admin = false) {
     db.q(`select 'visit' as kind, v.id, ${by('v')}, ${ms('v.at')} as at, v.place, v.verdict, v.body as text, v.tip as via, ${pic('v.photo')} as photo from visits v where ${shown('v')} order by v.at desc limit 500`, [m]),
     db.q(`select c.id, c.about as on, ${by('c')}, c.body as text, ${ms('c.at')} as at, c.parent, (select count(*)::int from comment_thanks t where t.comment = c.id and t.person <> $1) as thanks from comments c where ${shown('c')} order by c.at desc limit 1500`, [m]),
   ])
-  const all = { people: tidy(people).map((p) => ({ tags: [], color: '#7651d5', ...p })), places, asks: tidy(asks), recs: tidy(recs), lists: tidy(lists), visits: tidy(visits), comments: tidy(comments) }
+  const all = { people: tidy(people).map((p) => ({ tags: [], ...p })), places, asks: tidy(asks), recs: tidy(recs), lists: tidy(lists), visits: tidy(visits), comments: tidy(comments) }
   if (!me) return all
   const [[p], following, up, thanked, saves, been, notices, game, reports] = await Promise.all([
     db.q<{ name: string; taste: string; areas: string[]; look: unknown; eats: unknown; email: string; followers: number }>('select p.name, p.taste, p.areas, p.look, p.eats, a.email, (select count(*)::int from follows f where f.who = p.id) as followers from people p left join accounts a on a.person = p.id where p.id = $1', [me]),

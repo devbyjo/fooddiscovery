@@ -1,0 +1,268 @@
+/* Campaign Room, layers B and C: what each colour is for, in light and in dark.
+   Both themes define the same names. Put data-shade on any element to give everything inside it that theme.
+   Every pair that carries text is listed in design/pairs.ts and checked by test/contrast.test.ts. */
+
+:root, [data-shade='light'] {
+  color-scheme: light;
+
+  /* Page and surfaces */
+  --background: var(--neutral-2);
+  --background-subtle: var(--neutral-3);
+  --foreground: var(--neutral-12);
+  --surface: var(--neutral-1);
+  --surface-elevated: var(--neutral-1);
+  --surface-sunken: var(--neutral-4);
+
+  /* Orange: the one thing to do next, and discoveries. Text on it is near-black, because white only reaches 3.3 to 1 */
+  --primary: var(--orange-9);
+  --primary-hover: var(--orange-10);
+  --primary-active: var(--orange-8);
+  --primary-foreground: var(--brand-press-black);
+  --primary-subtle: var(--orange-3);
+
+  /* Blue: second choices, links, and whatever is selected */
+  --secondary: var(--blue-9);
+  --secondary-hover: var(--blue-10);
+  --secondary-active: var(--blue-11);
+  --secondary-foreground: var(--neutral-1);
+  --secondary-subtle: var(--blue-3);
+
+  /* Peach: what warms up under your finger */
+  --accent: var(--peach-3);
+  --accent-hover: var(--peach-4);
+  --accent-foreground: var(--neutral-12);
+  --muted: var(--neutral-3);
+
+  /* Words */
+  --text-primary: var(--foreground);
+  --text-secondary: var(--neutral-11);
+  --text-tertiary: var(--neutral-10);
+  --text-disabled: var(--neutral-8);
+  --text-inverse: var(--neutral-2);
+  --text-interactive: var(--blue-9);
+  --text-brand: var(--orange-11);
+  --text-success: var(--success-10);
+  --text-warning: var(--warning-10);
+  --text-danger: var(--danger-10);
+
+  /* Lines. Strong is for the edge of anything you can fill in or tick, and reaches 3 to 1 */
+  --border: var(--neutral-5);
+  --border-subtle: var(--neutral-4);
+  --border-strong: var(--neutral-9);
+  --border-interactive: var(--blue-9);
+  --border-focus: var(--blue-8);
+  --focus-ring: var(--blue-8);
+  --overlay: color-mix(in srgb, var(--neutral-12) 46%, transparent);
+  --scrim: color-mix(in srgb, var(--neutral-12) 96%, transparent);
+
+  /* How something went */
+  --success: var(--success-10);
+  --success-subtle: var(--success-3);
+  --success-foreground: var(--neutral-1);
+  --warning: var(--warning-6);
+  --warning-subtle: var(--warning-3);
+  --warning-foreground: var(--brand-press-black);
+  --danger: var(--danger-9);
+  --danger-hover: var(--danger-10);
+  --danger-subtle: var(--danger-3);
+  --danger-foreground: var(--neutral-1);
+  --info: var(--secondary);
+  --info-subtle: var(--blue-2);
+  --info-foreground: var(--secondary-foreground);
+
+  /* ---- layer C, only where a part of the app needs something of its own */
+  /* Coloured cards: asks are peach, collections blue, buzz orange */
+  --field-peach: var(--peach-4);
+  --field-orange: var(--orange-5);
+  --field-blue: var(--blue-4);
+  --field-sky: var(--blue-3);
+  --field-sand: var(--neutral-5);
+  --on-field: var(--brand-press-black);
+
+  --card-edge: var(--border);
+
+  --progress: var(--secondary);
+  --progress-track: var(--border);
+
+  /* Glass for things floating over the map. Thick enough to read whatever slides underneath */
+  --glass: color-mix(in srgb, var(--neutral-1) 85%, transparent);
+  --glass-solid: var(--neutral-1);
+  --glass-edge: color-mix(in srgb, var(--neutral-1) 92%, transparent);
+  --glass-shine: var(--neutral-1);
+  --shade-1: color-mix(in srgb, var(--neutral-12) 9%, transparent);
+  --shade-2: color-mix(in srgb, var(--neutral-12) 20%, transparent);
+  --shade-3: color-mix(in srgb, var(--neutral-12) 34%, transparent);
+
+  /* The street map. Read by lib/streets.ts */
+  --map-active: var(--orange-10);
+  --map-land: var(--neutral-4);
+  --map-park: var(--success-3);
+  --map-water: var(--blue-4);
+  --map-rail: var(--neutral-6);
+  --map-metro: var(--blue-6);
+  --map-road-1: var(--peach-5);
+  --map-road-2: var(--peach-4);
+  --map-road-3: var(--neutral-1);
+  --map-road-4: var(--neutral-1);
+  --map-road-5: var(--neutral-2);
+  --map-edge: var(--neutral-6);
+  --map-text: var(--neutral-10);
+  --map-water-text: var(--blue-11);
+  --map-park-text: var(--success-11);
+  --map-halo: var(--neutral-1);
+}
+
+[data-shade='dark'] {
+  color-scheme: dark;
+
+  --background: var(--neutral-12);
+  --background-subtle: color-mix(in srgb, var(--neutral-12) 45%, var(--brand-press-black));
+  --foreground: var(--neutral-2);
+  --surface: color-mix(in srgb, var(--neutral-11) 45%, var(--neutral-12));
+  --surface-elevated: var(--neutral-11);
+  --surface-sunken: color-mix(in srgb, var(--neutral-12) 45%, var(--brand-press-black));
+
+  --primary: var(--orange-9);
+  --primary-hover: var(--orange-8);
+  --primary-active: var(--orange-10);
+  --primary-foreground: var(--brand-press-black);
+  --primary-subtle: var(--orange-12);
+
+  --secondary: var(--blue-8);
+  --secondary-hover: var(--blue-9);
+  --secondary-active: var(--blue-10);
+  --secondary-foreground: var(--neutral-1);
+  --secondary-subtle: var(--blue-12);
+
+  --accent: var(--peach-12);
+  --accent-hover: var(--neutral-10);
+  --accent-foreground: var(--neutral-2);
+  --muted: var(--neutral-11);
+
+  --text-primary: var(--foreground);
+  --text-secondary: var(--neutral-6);
+  --text-tertiary: var(--neutral-7);
+  --text-disabled: var(--neutral-9);
+  --text-inverse: var(--neutral-12);
+  --text-interactive: var(--blue-5);
+  --text-brand: var(--orange-6);
+  --text-success: var(--success-6);
+  --text-warning: var(--warning-6);
+  --text-danger: var(--danger-5);
+
+  --border: var(--neutral-10);
+  --border-subtle: var(--neutral-11);
+  --border-strong: var(--neutral-8);
+  --border-interactive: var(--blue-6);
+  --border-focus: var(--blue-6);
+  --focus-ring: var(--blue-6);
+  --overlay: color-mix(in srgb, var(--brand-press-black) 62%, transparent);
+  --scrim: color-mix(in srgb, var(--brand-press-black) 96%, transparent);
+
+  --success: var(--success-7);
+  --success-subtle: var(--success-12);
+  --success-foreground: var(--brand-press-black);
+  --warning: var(--warning-6);
+  --warning-subtle: var(--warning-12);
+  --warning-foreground: var(--brand-press-black);
+  --danger: var(--danger-7);
+  --danger-hover: var(--danger-6);
+  --danger-subtle: var(--danger-12);
+  --danger-foreground: var(--brand-press-black);
+  --info: var(--secondary);
+  --info-subtle: var(--blue-12);
+  --info-foreground: var(--secondary-foreground);
+
+  --field-peach: var(--peach-12);
+  --field-orange: var(--orange-12);
+  --field-blue: var(--blue-12);
+  --field-sky: var(--blue-11);
+  --field-sand: var(--neutral-11);
+  --on-field: var(--neutral-2);
+
+  --card-edge: var(--border-subtle);
+
+  --progress: var(--blue-6);
+  --progress-track: var(--border-subtle);
+
+  --glass: color-mix(in srgb, var(--surface) 88%, transparent);
+  --glass-solid: var(--surface);
+  --glass-edge: color-mix(in srgb, var(--neutral-1) 14%, transparent);
+  --glass-shine: color-mix(in srgb, var(--neutral-1) 18%, transparent);
+  --shade-1: color-mix(in srgb, var(--brand-press-black) 40%, transparent);
+  --shade-2: color-mix(in srgb, var(--brand-press-black) 55%, transparent);
+  --shade-3: color-mix(in srgb, var(--brand-press-black) 72%, transparent);
+
+  --map-active: var(--orange-9);
+  --map-land: var(--neutral-12);
+  --map-park: var(--success-12);
+  --map-water: var(--blue-12);
+  --map-rail: var(--neutral-10);
+  --map-metro: var(--blue-10);
+  --map-road-1: var(--neutral-10);
+  --map-road-2: color-mix(in srgb, var(--neutral-10) 60%, var(--neutral-12));
+  --map-road-3: var(--neutral-11);
+  --map-road-4: color-mix(in srgb, var(--neutral-11) 65%, var(--neutral-12));
+  --map-road-5: color-mix(in srgb, var(--neutral-11) 45%, var(--neutral-12));
+  --map-edge: var(--neutral-12);
+  --map-text: var(--neutral-7);
+  --map-water-text: var(--blue-5);
+  --map-park-text: var(--success-5);
+  --map-halo: var(--neutral-12);
+}
+
+/* The shadcn/ui names. Each points at one of ours, so there is one value behind both.
+   background, foreground, primary, secondary, muted, accent and border already have the same name. */
+:root, [data-shade] {
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--foreground);
+  --muted-foreground: var(--text-tertiary);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--danger-foreground);
+  --input: var(--border-strong);
+  --ring: var(--focus-ring);
+  --chart-1: var(--orange-9);
+  --chart-2: var(--blue-8);
+  --chart-3: var(--peach-8);
+  --chart-4: var(--blue-6);
+  --chart-5: var(--neutral-9);
+  --sidebar-background: var(--background-subtle);
+  --sidebar-foreground: var(--text-secondary);
+  --sidebar-primary: var(--secondary);
+  --sidebar-primary-foreground: var(--secondary-foreground);
+  --sidebar-accent: var(--secondary-subtle);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--focus-ring);
+}
+
+/* The same in both themes */
+:root {
+  /* Passport stamps are printed on paper, and paper stays paper. Pale is what sits behind stamps and faces */
+  --paper: var(--neutral-1);
+  --paper-ink: var(--brand-press-black);
+  --pale-peach: var(--peach-4);
+  --pale-orange: var(--orange-5);
+  --pale-blue: var(--blue-4);
+  --pale-sky: var(--blue-3);
+  --pale-sand: var(--neutral-5);
+  /* The hot end of the chilli slider */
+  --chilli: var(--orange-11);
+  /* The dot for each kind of place on the map */
+  --kind-breakfast: var(--peach-5);
+  --kind-south: var(--peach-3);
+  --kind-cafes: var(--blue-6);
+  --kind-coffee: var(--peach-11);
+  --kind-meals: var(--orange-9);
+  --kind-western: var(--orange-6);
+  --kind-bakery: var(--peach-9);
+  --kind-dessert: var(--blue-4);
+  --kind-street: var(--neutral-9);
+  --kind-pubs: var(--blue-9);
+}
+
+/* Where the browser can't blur, or someone has asked for less see-through, glass goes solid */
+@supports not (backdrop-filter: blur(1px)) { :root, [data-shade] { --glass: var(--glass-solid); } }
+@media (prefers-reduced-transparency: reduce) { :root, [data-shade] { --glass: var(--glass-solid); } }

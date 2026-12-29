@@ -18,7 +18,7 @@ export const A = ({ to, className, children, label }: { to: string; className?: 
 export const PlaceMeta = ({ p, className }: { p: Place; className?: string }) => <span className={cn('meta', className)}>{p.spot === p.area ? p.area : `${p.spot}, ${p.area}`} · {p.added ? 'New on Tindi' : <>{p.cuisine}{p.price && `\u00a0·\u00a0${PRICE[p.price]}`}</>}</span>
 
 /** Where a second-hand tip came from. */
-export const SeenOn = ({ link }: { link?: string }) => { const site = siteOf(link); return site ? <a href={link!.trim()} target="_blank" rel="noreferrer nofollow" className="inline-flex items-center gap-1 py-1 text-[15px] font-semibold text-leaf underline-offset-3 hover:underline">Seen on {site}<ArrowSquareOutIcon size={15} aria-hidden /></a> : null }
+export const SeenOn = ({ link }: { link?: string }) => { const site = siteOf(link); return site ? <a href={link!.trim()} target="_blank" rel="noreferrer nofollow" className="inline-flex items-center gap-1 py-1 text-[15px] font-semibold text-interactive underline-offset-3 hover:underline">Seen on {site}<ArrowSquareOutIcon size={15} aria-hidden /></a> : null }
 
 /** Why is this in my feed? Every post answers that in plain words. */
 export function useReason() {
@@ -47,8 +47,8 @@ export function SaveAct({ kind, id, name, via, tone }: { kind: 'place' | 'list' 
 }
 /** One kind of thanks, for tips and comments alike. It says how many people meant it. */
 export function Helpful({ on, n, mine, what, onPress, small }: { on: boolean; n: number; mine: boolean; what: string; onPress: () => void; small?: boolean }) {
-  if (mine) return n > 0 ? <span className="inline-flex h-11 items-center gap-1.5 text-[15px] font-medium text-soft tabular-nums"><ThumbsUpIcon size={small ? 18 : 22} aria-hidden />{plural(n, 'person', 'people')} found this helpful</span> : null
-  return <Act label={`Helpful: ${what}${n > 0 ? `. ${plural(n, 'person', 'people')} so far` : ''}`} on={on} onClick={() => { if (!on) buzz(12); onPress() }} className={cn('press', on && 'text-leaf', small && 'h-9')}><span key={String(on)} className={cn('relative', on && 'thumb')}><ThumbsUpIcon size={small ? 18 : 22} weight={on ? 'fill' : 'bold'} aria-hidden /></span>Helpful{n > 0 && <span className="inline-block overflow-hidden"><span key={n} className={cn('inline-block', on && 'roll')}>{n}</span></span>}</Act>
+  if (mine) return n > 0 ? <span className="inline-flex h-11 items-center gap-1.5 text-[15px] font-medium text-muted-foreground tabular-nums"><ThumbsUpIcon size={small ? 18 : 22} aria-hidden />{plural(n, 'person', 'people')} found this helpful</span> : null
+  return <Act label={`Helpful: ${what}${n > 0 ? `. ${plural(n, 'person', 'people')} so far` : ''}`} on={on} onClick={() => { if (!on) buzz(12); onPress() }} className={cn('press', on && 'text-interactive', small && 'h-9')}><span key={String(on)} className={cn('relative', on && 'thumb')}><ThumbsUpIcon size={small ? 18 : 22} weight={on ? 'fill' : 'bold'} aria-hidden /></span>Helpful{n > 0 && <span className="inline-block overflow-hidden"><span key={n} className={cn('inline-block', on && 'roll')}>{n}</span></span>}</Act>
 }
 export function VoteAct({ rec }: { rec: Rec }) {
   const s = useStore(), on = s.joined && s.up.includes(rec.id)
@@ -67,17 +67,17 @@ function AskPost({ p }: { p: Ask }) {
   const s = useStore(), why = useReason()(p)
   const ids = [...new Set(s.recs.filter((r) => r.askId === p.id).map((r) => r.place))]
   return (
-    <div className="on-sun rounded-tile field-ask p-5 pb-3 text-on-sun @xl:p-6 @xl:pb-3.5">
+    <div className="rounded-tile field-peach p-5 pb-3 text-on-field @xl:p-6 @xl:pb-3.5">
       <Byline p={p} why={why}>asks</Byline>
       <h2 className="display mt-4 text-[30px] @xl:text-[38px]"><a href={'#ask-' + p.id} className="hover:underline hover:decoration-2 hover:underline-offset-4">{p.title}</a></h2>
       {ids.length > 0
         ? <ul className="mt-5 grid gap-2">{ids.slice(0, 2).map((id) => { const pl = s.place(id), n = s.recs.filter((r) => r.askId === p.id && r.place === id).length; return (
-            <li key={id}><a href={'#ask-' + p.id} className="flex items-center gap-3 rounded-tile bg-black/6 p-1.5 pr-3 hover:bg-black/10"><Picture place={pl} className="h-12 w-16 shrink-0" /><span className="min-w-0 flex-1 truncate font-semibold">{pl.name}</span><span className="shrink-0 text-[15px] opacity-75">{n > 1 ? `${n} people agree` : 'by ' + s.person(s.recs.find((r) => r.askId === p.id && r.place === id)!.by).name.split(' ')[0]}</span></a></li>) })}</ul>
+            <li key={id}><a href={'#ask-' + p.id} className="flex items-center gap-3 rounded-tile bg-on-field/6 p-1.5 pr-3 hover:bg-on-field/10"><Picture place={pl} className="h-12 w-16 shrink-0" /><span className="min-w-0 flex-1 truncate font-semibold">{pl.name}</span><span className="shrink-0 text-[15px] opacity-75">{n > 1 ? `${n} people agree` : 'by ' + s.person(s.recs.find((r) => r.askId === p.id && r.place === id)!.by).name.split(' ')[0]}</span></a></li>) })}</ul>
         : <p className="mt-3 text-lg">No answers yet. Know a place?</p>}
       <div className="mt-3 flex items-center gap-3">
-        <Button look="ink" small onClick={() => s.openComposer({ kind: 'rec', askId: p.id })}>Recommend a place</Button>
+        <Button look="inverse" small onClick={() => s.openComposer({ kind: 'rec', askId: p.id })}>Recommend a place</Button>
         {ids.length > 2 && <A to={'ask-' + p.id} className="px-1 text-[15px] font-semibold @max-xl:hidden">See all {ids.length} places</A>}
-        <span className="ml-auto flex gap-4"><TalkAct id={p.id} to={'ask-' + p.id} tone="text-on-sun hover:bg-black/8" /><ShareAct to={'ask-' + p.id} tone="text-on-sun hover:bg-black/8" /><DeleteAct p={p} tone="text-on-sun hover:bg-black/8" /></span>
+        <span className="ml-auto flex gap-4"><TalkAct id={p.id} to={'ask-' + p.id} tone="text-on-field hover:bg-on-field/8" /><ShareAct to={'ask-' + p.id} tone="text-on-field hover:bg-on-field/8" /><DeleteAct p={p} tone="text-on-field hover:bg-on-field/8" /></span>
       </div>
     </div>
   )
@@ -107,16 +107,16 @@ export function ListCover({ l, className }: { l: List; className?: string }) {
 export function ListTile({ l, className }: { l: List; className?: string }) {
   const s = useStore()
   return (
-    <a href={'#list-' + l.id} className={cn('on-leaf group flex flex-col overflow-hidden rounded-tile field-list text-on-sun', className)}>
+    <a href={'#list-' + l.id} className={cn('group flex flex-col overflow-hidden rounded-tile field-blue text-on-field', className)}>
       <ListCover l={l} className="h-32" />
       <span className="flex flex-1 flex-col p-4"><span className="title text-xl text-balance group-hover:underline">{l.title}</span><span className="mt-auto pt-3 text-[15px] opacity-80">{s.person(l.by).name} · {plural(l.items.length, 'place')}</span></span>
     </a>
   )
 }
 function ListPost({ p }: { p: List }) {
-  const s = useStore(), why = useReason()(p), tone = 'text-on-sun hover:bg-black/8'
+  const s = useStore(), why = useReason()(p), tone = 'text-on-field hover:bg-on-field/8'
   return (
-    <div className="on-leaf overflow-hidden rounded-tile field-list text-on-sun">
+    <div className="overflow-hidden rounded-tile field-blue text-on-field">
       <a href={'#list-' + p.id} aria-label={'Open ' + p.title} className="block focus-visible:-outline-offset-4"><ListCover l={p} className="h-44 @xl:h-52" /></a>
       <div className="p-5 pb-2 @xl:p-6 @xl:pb-3">
         <h2 className="display text-[30px] @xl:text-[38px]"><a href={'#list-' + p.id} className="hover:underline hover:decoration-2 hover:underline-offset-4">{p.title}</a></h2>
@@ -137,7 +137,7 @@ function VisitPost({ p }: { p: Visit }) {
         <Byline p={p}>went to</Byline>
         <h2 className="title mt-3 text-[22px]"><A to={'place-' + pl.id}>{pl.name}</A></h2>
         <p className="mt-1.5 flex items-center gap-2 font-semibold"><Mood v={p.verdict} className="size-8 shrink-0" />{VERDICT[p.verdict]}</p>{p.text && <p className="voice mt-1 text-lg">{p.text}</p>}
-        {tip && tip.by !== p.by && <p className="meta mt-1.5">On <A to={'rec-' + tip.id} className="font-semibold text-ink">{tip.by === 'you' ? 'your' : s.person(tip.by).name.split(' ')[0] + "'s"} tip</A></p>}
+        {tip && tip.by !== p.by && <p className="meta mt-1.5">On <A to={'rec-' + tip.id} className="font-semibold text-foreground">{tip.by === 'you' ? 'your' : s.person(tip.by).name.split(' ')[0] + "'s"} tip</A></p>}
         <div className="mt-1 flex gap-5"><SaveAct kind="place" id={pl.id} name={pl.name} via={p.via} /><DeleteAct p={p} /></div>
       </div>
       <a href={'#place-' + pl.id} tabIndex={-1} aria-hidden className="mt-1 shrink-0"><Picture photo={p.photo} place={pl} className="size-26 @xl:size-32" /></a>

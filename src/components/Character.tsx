@@ -22,7 +22,7 @@ export const Character = memo(function Character({ look, className, alt = '', bi
   return <span {...(alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true })} className={cn('relative block aspect-square select-none', className)}>{(one ? [one] : layers(look).map(src)).map((u, i) => <img key={one ? 'one' : i} src={u} alt="" draggable={false} className="pointer-events-none absolute inset-0 size-full max-w-none" />)}</span>
 })
 
-const BACK: Record<Look['color'], string> = { lime: 'var(--sky)', coral: 'var(--lime)', sky: 'var(--peach)', grape: 'var(--pink)', rose: 'var(--lime)', cream: 'var(--lilac)' }
+const BACK: Record<Look['color'], string> = { lime: 'var(--pale-blue)', coral: 'var(--pale-sand)', sky: 'var(--pale-peach)', grape: 'var(--pale-orange)', rose: 'var(--pale-sand)', cream: 'var(--pale-sky)' }
 export const lookOf = (who: { id: string; look?: Look }) => who.look ?? LOOKS[who.id] ?? PLAIN
 /** Just the face, in a circle. Hats stand a little proud of the edge, like a cut-out stuck over it. */
 export const Face = ({ look }: { look: Look }) => {

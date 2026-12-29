@@ -1,64 +1,93 @@
 @import 'tailwindcss';
+@import './styles/tokens.css';
+@import './styles/themes.css';
 
 @font-face { font-family: 'Anek Latin'; src: url('./fonts/anek-latin.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap; }
 /* One heavy family for everything loud: wide for headlines, squeezed for names and labels */
 @font-face { font-family: 'Archivo'; src: url('./fonts/archivo.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 
-/* Seven named colours on a warm, neutral canvas. Colour belongs to illustrations and to what you can press, collect or have just been told.
-   Orchid = press this. Bubblegum = new or loved. Butter = questions. Aqua = collections. Mint = earned. Lavender = where you are now. */
-:root {
-  color-scheme: light;
-  --orchid: #7651d5; --bubblegum: #f05b9d; --aqua: #58c6d5; --mint: #9addb9; --butter: #f5d77b; --lavender: #e9e2f8; --deep: #20202b;
-  --bg: light-dark(#f5f4ee, #18161f);
-  --panel: light-dark(#ffffff, #262330);
-  --ink: light-dark(#20202b, #f4f1f9);
-  --soft: light-dark(#5c5b69, #b9b3c6);
-  --line: light-dark(#e2e0d6, #3c3848);
-  --tint: light-dark(#e9e2f8, #40365f);
-  --leaf: light-dark(#6541c4, #c4b1ff);
-  --on-leaf: light-dark(#ffffff, #20202b);
-  --leaf-field: var(--aqua);
-  --sun: var(--bubblegum);
-  --on-sun: var(--deep);
-  --fill: light-dark(#7651d5, #a68af2);
-  --danger: light-dark(#b3174f, #ff9dbd);
-  /* Glass. One edge, one highlight, one shadow, three strengths */
-  --frost: light-dark(rgb(255 255 255 / 0.66), rgb(44 39 58 / 0.73));
-  --float: light-dark(rgb(255 255 255 / 0.72), rgb(50 45 66 / 0.72));
-  --smoke: light-dark(rgb(30 28 39 / 0.78), rgb(58 52 76 / 0.8));
-  --edge: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.17));
-  --shine: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.2));
-  --under: light-dark(rgb(76 60 130 / 0.24), rgb(0 0 0 / 0.5));
-  --glass-shadow: 0 0 0 0.5px light-dark(rgb(32 32 43 / 0.1), rgb(0 0 0 / 0.5)), 0 2px 4px light-dark(rgb(32 32 43 / 0.06), rgb(0 0 0 / 0.24)), 0 10px 26px -6px light-dark(rgb(32 32 43 / 0.2), rgb(0 0 0 / 0.55));
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.16'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  /* Fields behind objects: one hue each, only lighter towards the light */
-  --pink: var(--grain), linear-gradient(160deg, #fbc9dd, #f594bf);
-  --sky: var(--grain), linear-gradient(160deg, #abe5ec, #6fcdda);
-  --peach: var(--grain), linear-gradient(160deg, #fbeab8, #f5d77b);
-  --lilac: var(--grain), linear-gradient(160deg, #ded2f8, #b7a1ec);
-  --lime: var(--grain), linear-gradient(160deg, #c9efda, #9addb9);
-}
-/* Set in lib/shade.ts. !important, because the page Tindi is shown in may set a scheme of its own */
-:root[data-shade='light'] { color-scheme: light !important; }
-:root[data-shade='dark'] { color-scheme: dark !important; }
-
+/* Tailwind reads the semantic names, never the raw scales. So bg-primary, text-muted-foreground and border-border follow the theme.
+   text-* has its own versions where a colour has to be darker (or lighter) to be read as words: bg-danger is the fill, text-danger the words. */
 @theme inline {
-  --color-bg: var(--bg);
-  --color-panel: var(--panel);
-  --color-ink: var(--ink);
-  --color-soft: var(--soft);
-  --color-line: var(--line);
-  --color-leaf: var(--leaf);
-  --color-on-leaf: var(--on-leaf);
-  --color-leaf-field: var(--leaf-field);
-  --color-sun: var(--sun);
-  --color-on-sun: var(--on-sun);
+  --color-background: var(--background);
+  --color-background-subtle: var(--background-subtle);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-active: var(--secondary-active);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-subtle: var(--secondary-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-border-interactive: var(--border-interactive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+  --color-scrim: var(--scrim);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-foreground: var(--warning-foreground);
   --color-danger: var(--danger);
-  --color-tint: var(--tint);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-foreground: var(--info-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar-background);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-on-field: var(--on-field);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-progress: var(--progress);
+  --color-progress-track: var(--progress-track);
+
+  --text-color-disabled: var(--text-disabled);
+  --text-color-inverse: var(--text-inverse);
+  --text-color-interactive: var(--text-interactive);
+  --text-color-brand: var(--text-brand);
+  --text-color-success: var(--text-success);
+  --text-color-warning: var(--text-warning);
+  --text-color-danger: var(--text-danger);
+
   --font-sans: 'Anek Latin', 'Segoe UI', system-ui, sans-serif;
   --radius-tile: 24px;
   --radius-ctl: 999px;
-  --shadow-float: 0 1px 2px rgb(32 32 43 / 0.10), 0 6px 18px rgb(32 32 43 / 0.14);
+  --shadow-float: 0 1px 2px var(--shade-1), 0 6px 18px var(--shade-2);
   /* Springs: a quick one for presses and pops, a softer one for sheets */
   --ease-pop: linear(0, 0.22 7%, 0.76 17%, 1.07 26%, 1.17 33%, 1.13 41%, 1.02 54%, 0.98 65%, 0.995 80%, 1);
   --ease-glide: linear(0, 0.13 6%, 0.47 16%, 0.79 29%, 0.95 42%, 1.012 56%, 1.01 72%, 1);
@@ -67,12 +96,13 @@
 @layer base {
   * { min-width: 0; }
   html, body, #root { height: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--font-sans); overflow-x: clip; }
+  body { margin: 0; background: var(--background); color: var(--foreground); font: 400 17px/1.5 var(--font-sans); overflow-x: clip; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
   button { cursor: pointer; }
-  :focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; }
-  .on-sun :focus-visible, .on-leaf :focus-visible { outline-color: #20202b; }
+  :focus-visible { outline: 2.5px solid var(--focus-ring); outline-offset: 2px; }
+  /* A theme set part-way down the page paints its own words too */
+  [data-shade] { color: var(--foreground); }
 }
 
 @utility display { font-family: 'Archivo', 'Anek Latin', sans-serif; font-weight: 900; font-stretch: 94%; line-height: 0.98; letter-spacing: -0.018em; }
@@ -81,34 +111,40 @@
 @utility shout { font-family: 'Archivo', 'Anek Latin', sans-serif; font-weight: 900; font-stretch: 74%; line-height: 1; }
 /* Words a member wrote */
 @utility voice { font-family: 'Archivo', 'Anek Latin', sans-serif; font-weight: 500; font-stretch: 92%; line-height: 1.42; }
-@utility meta { font-size: 15px; line-height: 1.35; color: var(--soft); }
+@utility meta { font-size: 15px; line-height: 1.35; color: var(--muted-foreground); }
 /* Glass, for things that float over the map. Never on food, faces or cards you read.
    Frost: the pill, search, and menus. Float: round buttons. Smoke: messages that must be read at a glance, in either theme. */
-@utility glass-frost { background: var(--frost); backdrop-filter: blur(22px) saturate(1.5); border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--shine), inset 0 -9px 12px -10px var(--under), var(--glass-shadow); }
-@utility glass-float { background: var(--float); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--shine), inset 0 -9px 12px -10px var(--under), var(--glass-shadow); }
-@utility glass-smoke { background: var(--smoke); backdrop-filter: blur(22px) saturate(1.4); border: 1px solid rgb(255 255 255 / 0.16); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), var(--glass-shadow); color: #ffffff; }
+@utility glass-frost { background: var(--glass); backdrop-filter: blur(22px) saturate(1.4); border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-shine), 0 0 0 0.5px var(--shade-1), 0 2px 4px var(--shade-1), 0 10px 26px -6px var(--shade-2); }
+@utility glass-float { background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-shine), 0 0 0 0.5px var(--shade-1), 0 2px 4px var(--shade-1), 0 10px 26px -6px var(--shade-2); }
+/* Put data-shade="dark" on whatever wears this, so the words and buttons in it are the dark theme's */
+@utility glass-smoke { background: color-mix(in srgb, var(--background) 92%, transparent); backdrop-filter: blur(22px) saturate(1.3); border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-shine), 0 10px 26px -6px var(--shade-2); }
 /* The lit top of a sheet: glass where it meets the map, solid where you read */
-@utility glass-lip { background: linear-gradient(color-mix(in srgb, var(--bg) var(--lip, 68%), transparent), var(--bg)); backdrop-filter: blur(20px) saturate(1.5); box-shadow: inset 0 1px 0 var(--shine); }
+@utility glass-lip { background: linear-gradient(color-mix(in srgb, var(--background) var(--lip, 68%), transparent), var(--background)); backdrop-filter: blur(20px) saturate(1.4); box-shadow: inset 0 1px 0 var(--glass-shine); }
+/* A card on the page. The page and the card are nearly the same cream, so a hairline does the separating */
+@utility card { background: var(--card); box-shadow: inset 0 0 0 1px var(--card-edge); }
 @utility no-bar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 
-@supports not (backdrop-filter: blur(1px)) { :root { --frost: light-dark(#fdfdfb, #2a2636); --float: light-dark(#ffffff, #2f2a3d); --smoke: light-dark(#26242f, #3f3953); } .glass-lip { background: var(--bg); } }
-@media (prefers-reduced-transparency: reduce) { :root { --frost: light-dark(#fdfdfb, #2a2636); --float: light-dark(#ffffff, #2f2a3d); --smoke: light-dark(#26242f, #3f3953); } .glass-lip { background: var(--bg); } }
+@supports not (backdrop-filter: blur(1px)) { .glass-lip { background: var(--background); } }
+@media (prefers-reduced-transparency: reduce) { .glass-lip { background: var(--background); } }
 
-/* Questions and collections each own a field */
-.field-ask { background: var(--peach); }
-.field-list { background: var(--sky); }
-.field-buzz { background: var(--lilac); }
+/* Coloured cards. The words on them follow the theme, and so does the focus ring */
+.field-peach, .field-orange, .field-blue, .field-sky, .field-sand { color: var(--on-field); --focus-ring: var(--on-field); --muted-foreground: color-mix(in srgb, var(--on-field) 80%, transparent); }
+.field-peach { background: var(--field-peach); }
+.field-orange { background: var(--field-orange); }
+.field-blue { background: var(--field-blue); }
+.field-sky { background: var(--field-sky); }
+.field-sand { background: var(--field-sand); }
 /* A white die-cut edge for pictures that don't have one baked in */
-.cutout { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 3px 4px rgb(32 32 43 / 0.3)); }
+.cutout { filter: drop-shadow(0 0 1px var(--paper)) drop-shadow(0 0 1.5px var(--paper)) drop-shadow(0 0 1px var(--paper)) drop-shadow(0 3px 4px var(--shade-3)); }
 /* The chilli slider: cool to very hot */
 .heat { appearance: none; border-radius: 14px; height: 44px; background: transparent; cursor: pointer; }
-.heat::-webkit-slider-runnable-track { height: 18px; border-radius: 99px; background: linear-gradient(90deg, #9addb9, #f7c797, #f58a68, #d61c62); }
-.heat::-moz-range-track { height: 18px; border-radius: 99px; background: linear-gradient(90deg, #9addb9, #f7c797, #f58a68, #d61c62); }
-.heat::-webkit-slider-thumb { appearance: none; width: 38px; height: 38px; margin-top: -10px; border-radius: 99px; background: #ffffff; border: 4px solid #20202b; box-shadow: var(--shadow-float); }
-.heat::-moz-range-thumb { width: 30px; height: 30px; border-radius: 99px; background: #ffffff; border: 4px solid #20202b; }
+.heat::-webkit-slider-runnable-track { height: 18px; border-radius: 99px; background: linear-gradient(90deg, var(--pale-peach), var(--pale-orange), var(--primary), var(--chilli)); }
+.heat::-moz-range-track { height: 18px; border-radius: 99px; background: linear-gradient(90deg, var(--pale-peach), var(--pale-orange), var(--primary), var(--chilli)); }
+.heat::-webkit-slider-thumb { appearance: none; width: 38px; height: 38px; margin-top: -10px; border-radius: 99px; background: var(--surface); border: 4px solid var(--foreground); box-shadow: var(--shadow-float); }
+.heat::-moz-range-thumb { width: 30px; height: 30px; border-radius: 99px; background: var(--surface); border: 4px solid var(--foreground); }
 /* White letters on a torn strip, hugging every line */
-.strip { font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 86%; line-height: 1; color: #ffffff; background: #dd3f86; padding: 0.16em 0.42em 0.12em; border-radius: 0.26em; box-shadow: 0 6px 18px rgb(32 32 43 / 0.28); }
-.reel { background: linear-gradient(rgb(40 26 110 / 0.5), transparent 26%, transparent 74%, rgb(40 26 110 / 0.5)), #f3f5ff; }
+.strip { font-family: 'Archivo', sans-serif; font-weight: 900; font-stretch: 86%; line-height: 1; color: var(--primary-foreground); background: var(--primary); padding: 0.16em 0.42em 0.12em; border-radius: 0.26em; box-shadow: 0 6px 18px var(--shade-3); }
+.reel { background: linear-gradient(var(--overlay), transparent 26%, transparent 74%, var(--overlay)), var(--paper); }
 
 .sheet { transition: transform 420ms var(--ease-glide), opacity 160ms ease-out; }
 .sheet[data-starting-style], .sheet[data-ending-style] { transform: translateY(60px); opacity: 0; }
@@ -117,14 +153,16 @@
 .backdrop { transition: opacity 180ms ease-out; }
 .backdrop[data-starting-style], .backdrop[data-ending-style] { opacity: 0; }
 /* Everything you can press gives a little */
+.knob { transition: translate 260ms var(--ease-pop); }
 .press { transition: scale 380ms var(--ease-pop); }
 .press:active { scale: 0.93; transition-duration: 70ms; }
-/* Main actions and the big round buttons: one flat colour with a lit top edge */
-.gloss { background: linear-gradient(rgb(255 255 255 / 0.12), transparent 36%), var(--g); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 -2px 4px rgb(0 0 0 / 0.07), 0 4px 12px -2px color-mix(in srgb, var(--g) 42%, transparent); }
-.grape { --g: var(--orchid); color: #ffffff; }
-.coral { --g: var(--butter); color: var(--deep); }
-.teal { --g: var(--aqua); color: var(--deep); }
-.rose { --g: var(--bubblegum); color: var(--deep); }
+/* A solid thing you can press: flat brand colour, a lit top edge, a small shadow */
+.solid { background: var(--g); color: var(--on-g); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--neutral-1) 34%, transparent), 0 3px 10px -2px color-mix(in srgb, var(--g) 40%, transparent); }
+@media (hover: hover) { .solid:is(button, a):hover { background: var(--g-hover); } }
+.solid:is(button, a):active { background: var(--g-active); }
+.solid-primary { --g: var(--primary); --g-hover: var(--primary-hover); --g-active: var(--primary-active); --on-g: var(--primary-foreground); }
+.solid-secondary { --g: var(--secondary); --g-hover: var(--secondary-hover); --g-active: var(--secondary-active); --on-g: var(--secondary-foreground); }
+.solid-danger { --g: var(--danger); --g-hover: var(--danger-hover); --g-active: var(--danger-hover); --on-g: var(--danger-foreground); }
 .pop { animation: pop 460ms var(--ease-pop) both; animation-delay: calc(var(--i, 0) * 28ms); }
 @keyframes pop { from { scale: 0; } }
 .swing { transform-origin: 50% 8%; animation: swing 2.1s ease-in-out 3; }
@@ -139,11 +177,9 @@
 .ribbon[aria-pressed='true'] { translate: 0 0; }
 .ribbon:active { translate: 0 6px; }
 /* The passport. Paper stamps on a page; the ones still to come are only outlines */
-.stamp { container-type: inline-size; }
-:root { --dash: light-dark(#a8a4b8, #6f6983); }
-.stamp-paper { filter: drop-shadow(0 1px 1px rgb(32 32 43 / 0.22)) drop-shadow(0 3px 5px rgb(32 32 43 / 0.14)); }
-@media (prefers-color-scheme: dark) { :root:not([data-shade='light']) .dark-lift { filter: grayscale(1) brightness(1.7); } }
-:root[data-shade='dark'] .dark-lift { filter: grayscale(1) brightness(1.7); }
+.stamp { container-type: inline-size; --dash: var(--border-strong); }
+.stamp-paper { filter: drop-shadow(0 1px 1px var(--shade-2)) drop-shadow(0 3px 5px var(--shade-1)); }
+[data-shade='dark'] .dark-lift { filter: grayscale(1) brightness(1.7); }
 /* A new one comes down hard, then the postmark lands on it */
 .slam { animation: slam 420ms cubic-bezier(0.3, 0, 0.2, 1) both; animation-delay: calc(180ms + var(--i, 0) * 240ms); }
 @keyframes slam { 0% { transform: scale(2.1) translateY(-26%); opacity: 0; } 45% { opacity: 1; } 62% { transform: scale(0.93); } 82% { transform: scale(1.03); } 100% { transform: none; } }
@@ -160,6 +196,8 @@
 @keyframes drop { from { translate: 0 -9px; } }
 /* Progress fills once, from the left */
 .fill { transform-origin: 0 50%; transition: transform 600ms var(--ease-glide); }
+.spin { animation: spin 720ms linear infinite; }
+@keyframes spin { to { rotate: 360deg; } }
 .skeleton { animation: breathe 1.2s ease-in-out infinite alternate; }
 @keyframes breathe { from { opacity: 1; } to { opacity: 0.5; } }
 @media (prefers-reduced-motion: reduce) {
@@ -167,20 +205,17 @@
 }
 
 /* Map. A quiet, pale street map, so the objects, faces and speech bubbles are the loud part. */
-.map, .map-land { --land: light-dark(#edebe4, #1b1923); }
-.map { background: var(--land); }
-/* Read by the street painter to know which palette is on */
-.map-probe { color: light-dark(rgb(1, 1, 1), rgb(2, 2, 2)); }
-.map-area { color: light-dark(#6a6877, #b3adc0); paint-order: stroke; -webkit-text-stroke: 4px var(--land); }
-.map-name { color: var(--ink); paint-order: stroke; -webkit-text-stroke: 4px light-dark(#ffffff, #1b1923); }
-.map-ring { background: color-mix(in srgb, #7651d5 14%, transparent); border: 2px solid color-mix(in srgb, #7651d5 60%, transparent); }
-.ground { background: radial-gradient(closest-side, light-dark(rgb(32 32 43 / 0.36), rgb(0 0 0 / 0.7)), transparent); }
+.map { background: var(--map-land); }
+.map-area { color: var(--map-text); paint-order: stroke; -webkit-text-stroke: 4px var(--map-land); }
+.map-name { color: var(--foreground); paint-order: stroke; -webkit-text-stroke: 4px var(--map-halo); }
+.map-ring { background: color-mix(in srgb, var(--secondary) 12%, transparent); border: 2px solid color-mix(in srgb, var(--secondary) 60%, transparent); }
+.ground { background: radial-gradient(closest-side, var(--shade-3), transparent); }
 /* The chosen place: a lit spot on the ground that rings once */
-.spot { border-radius: 50%; background: color-mix(in srgb, var(--fill) 24%, transparent); border: 2.5px solid var(--fill); }
-.spot::after { content: ''; position: absolute; inset: -2.5px; border-radius: 50%; border: 2.5px solid var(--fill); animation: ring 700ms ease-out both; }
+.spot { border-radius: 50%; background: color-mix(in srgb, var(--map-active) 26%, transparent); border: 2.5px solid var(--map-active); }
+.spot::after { content: ''; position: absolute; inset: -2.5px; border-radius: 50%; border: 2.5px solid var(--map-active); animation: ring 700ms ease-out both; }
 @keyframes ring { from { opacity: 0.9; } to { opacity: 0; transform: scale(1.7); } }
-.map-fade { background: linear-gradient(to top, var(--land) 20px, color-mix(in srgb, var(--land) 40%, transparent) 48px, transparent 110px); }
-.map-sky { background: linear-gradient(light-dark(rgb(245 244 238 / 0.8), rgb(24 22 31 / 0.8)), transparent); }
+.map-fade { background: linear-gradient(to top, var(--map-land) 26px, color-mix(in srgb, var(--map-land) 40%, transparent) 52px, transparent 110px); }
+.map-sky { background: linear-gradient(color-mix(in srgb, var(--background) 80%, transparent), transparent); }
 /* The controls step back while a sheet is up, and are gone for the keyboard and screen readers too */
 .chrome { transition: opacity 220ms ease-out, translate 420ms var(--ease-glide), visibility 0s; }
 .chrome[data-off] { opacity: 0; visibility: hidden; translate: 0 var(--off, 0); transition: opacity 160ms ease-out, translate 260ms ease-in, visibility 0s 260ms; }
