@@ -3,7 +3,7 @@ import { AREAS, type Post } from '../lib/data'
 import { useStore } from '../lib/store'
 import { Plate } from '../components/Art'
 import { AskRow, PostCard } from '../components/posts'
-import { FeedLine, QuestPeek } from '../components/progress'
+import { ChallengePeek } from '../components/progress'
 import { Button, Chip, Empty, Tabs } from '../components/ui'
 
 const STARTERS = ['Quiet cafe to work from in ', 'Dinner for two under ₹1,500 in ', 'Breakfast with parents in ']
@@ -36,13 +36,12 @@ export function Home() {
     <div className="pb-32">
       <AskBox />
       <div className="px-5">
-        <FeedLine />
         <Tabs className="mt-3 mb-7" label="Feed" value={tab} onChange={setTab} items={[['all', 'Everyone'], ['follow', 'Following'], ['near', 'Near me']]} />
         {tab === 'near' && <div className="-mt-2 mb-7"><p className="mb-2 font-semibold">Your areas</p><div className="flex flex-wrap gap-2">{AREAS.map((a) => <Chip key={a} on={s.me.areas.includes(a)} onClick={() => s.setAreas(s.me.areas.includes(a) ? s.me.areas.filter((x) => x !== a) : [...s.me.areas, a])}>{a}</Chip>)}</div></div>}
         {s.preview === 'loading' ? <FeedSkeleton />
           : s.preview === 'error' ? <Empty mood="lost" title="The feed didn't load" text="You may be offline. Anything you've saved is still in your profile." action={<Button onClick={() => s.setPreview(null)}>Try again</Button>} />
             : !list.length ? <Empty title={tab === 'follow' ? "Follow a few people whose taste you trust" : 'Nothing here yet'} text={tab === 'follow' ? 'Their questions, tips and visits will show up here.' : 'Be the first to ask or recommend something in these areas.'} action={<Button onClick={() => (tab === 'follow' ? (setTab('all'), s.setPreview(null)) : s.openComposer({ kind: 'pick' }))}>{tab === 'follow' ? 'Find people to follow' : 'Share something'}</Button>} />
-              : <div className="grid gap-11">{list.map((p, i) => <div key={p.id} className="contents"><PostCard post={p} />{i === 1 && tab === 'all' && <QuestPeek />}{i === 3 && tab === 'all' && waiting.length > 0 && <section className="border-y border-line py-4"><h2 className="title text-xl">Waiting for an answer</h2><div className="divide-y divide-line">{waiting.slice(0, 3).map((a) => <AskRow key={a.id} a={a} />)}</div></section>}</div>)}</div>}
+              : <div className="grid gap-11">{list.map((p, i) => <div key={p.id} className="contents"><PostCard post={p} />{i === 1 && tab === 'all' && <ChallengePeek />}{i === 3 && tab === 'all' && waiting.length > 0 && <section className="border-y border-line py-4"><h2 className="title text-xl">Waiting for an answer</h2><div className="divide-y divide-line">{waiting.slice(0, 3).map((a) => <AskRow key={a.id} a={a} />)}</div></section>}</div>)}</div>}
         {!s.preview && list.length > 0 && <p className="meta mt-14 text-center">That's everything for now.</p>}
       </div>
     </div>

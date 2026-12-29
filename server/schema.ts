@@ -1,8 +1,8 @@
 export const SCHEMA = /* sql */ `
--- Tindi: people, what they post, and the history that XP is worked out from. Safe to run again on every deploy.
+-- Tindi: people, what they post, and the history their food passport is worked out from. Safe to run again on every deploy.
 
 create table if not exists people (
-  id text primary key, name text not null default '', taste text not null default '', areas text[] not null default '{}', look jsonb, eats jsonb, created_at timestamptz not null default now()
+  id text primary key, name text not null default '', taste text not null default '', areas text[] not null default '{}', look jsonb, eats jsonb, level int not null default 1 check (level between 1 and 5), skips int[] not null default '{0,0,0}', created_at timestamptz not null default now()
 );
 -- Email addresses live apart from profiles, so nothing that reads a profile can leak one.
 create table if not exists accounts (person text primary key references people on delete cascade, email text not null unique check (email = lower(email)));
@@ -47,7 +47,7 @@ create index if not exists comments_about on comments (about);
 create table if not exists reports (reporter text references people on delete cascade, kind text not null check (kind in ('asks', 'recs', 'lists', 'visits', 'comments')), ref uuid not null, reason text not null, at timestamptz not null default now(), closed_at timestamptz, primary key (reporter, ref));
 create or replace view hidden as select ref from reports where closed_at is null group by ref having count(*) >= 3;
 
--- One good call per person per tip, and never on your own.
+-- One "helpful" per person per tip or comment, and never on your own.
 create table if not exists endorsements (rec uuid references recs on delete cascade, person text references people on delete cascade, at timestamptz not null default now(), primary key (rec, person));
 create or replace function no_self_endorsement() returns trigger language plpgsql as $$
 begin
@@ -57,10 +57,19 @@ end $$;
 drop trigger if exists endorsements_not_own on endorsements;
 create trigger endorsements_not_own before insert on endorsements for each row execute function no_self_endorsement();
 
+create table if not exists comment_thanks (comment uuid references comments on delete cascade, person text references people on delete cascade, at timestamptz not null default now(), primary key (comment, person));
+create or replace function no_self_thanks() returns trigger language plpgsql as $$
+begin
+  if exists (select 1 from comments where id = new.comment and author = new.person) then raise exception 'own_comment' using errcode = 'check_violation'; end if;
+  return new;
+end $$;
+drop trigger if exists comment_thanks_not_own on comment_thanks;
+create trigger comment_thanks_not_own before insert on comment_thanks for each row execute function no_self_thanks();
+
 -- The history. Lines are added in order and never changed; totals are always worked out from here.
 create table if not exists xp_events (
   person text not null references people on delete cascade, n int not null check (n >= 0), at timestamptz not null,
-  kind text not null check (kind in ('rec', 'answer', 'list', 'visit', 'save', 'comment', 'endorsed', 'followed', 'quest', 'badge', 'off', 'on')),
+  kind text not null check (kind in ('rec', 'answer', 'list', 'visit', 'save', 'comment', 'endorsed', 'thanked', 'followed', 'trail', 'stamp', 'challenge', 'off', 'on')),
   ref text not null, key text not null, xp int not null check (xp between -35 and 35), counts boolean not null, reverses int, detail jsonb not null default '{}',
   primary key (person, n), check ((kind in ('off', 'on')) = (reverses is not null)), foreign key (person, reverses) references xp_events (person, n) on delete cascade
 );
@@ -71,9 +80,6 @@ create trigger xp_events_final before update on xp_events for each row execute f
 -- One standing reward per key. A second attempt fails here even if everything above it went wrong.
 create table if not exists xp_claims (person text not null, key text not null, n int not null, primary key (person, key), foreign key (person, n) references xp_events (person, n) on delete cascade);
 
-create table if not exists run_settings (person text not null references people on delete cascade, from_week int not null, days int not null check (days in (3, 5, 7)), primary key (person, from_week));
-
 create or replace view xp_totals as select person, sum(xp)::int as xp from xp_events group by person;
-create or replace view quest_awards as select e.person, e.ref as quest, split_part(e.key, ':', 2)::int as week, e.at from xp_events e join xp_claims c on c.person = e.person and c.n = e.n where e.kind = 'quest';
-create or replace view badge_awards as select e.person, e.ref as badge, e.at from xp_events e join xp_claims c on c.person = e.person and c.n = e.n where e.kind = 'badge';
+create or replace view stamp_awards as select e.person, e.ref as stamp, e.at from xp_events e join xp_claims c on c.person = e.person and c.n = e.n where e.kind = 'stamp';
 `

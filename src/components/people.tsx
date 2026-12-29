@@ -1,6 +1,7 @@
 import type { Person } from '../lib/data'
 import { useStore } from '../lib/store'
 import { A } from './posts'
+import { LevelMark } from './progress'
 import { Avatar, Button } from './ui'
 
 export function FollowButton({ p, small }: { p: Person; small?: boolean }) {
@@ -15,6 +16,6 @@ export function useShared(id: string) {
 export function PersonRow({ p }: { p: Person }) {
   const both = useShared(p.id)
   return (
-    <div className="flex items-center gap-3.5"><Avatar who={p} size={52} /><div className="min-w-0 flex-1"><A to={'person-' + p.id} className="title text-lg">{p.name}</A><p className="meta">{p.taste}</p>{both.length > 0 && <p className="text-[15px]">You've both been to {both[0].name}{both.length > 1 && ` and ${both.length - 1} more`}</p>}</div><FollowButton p={p} small /></div>
+    <div className="flex items-center gap-3.5"><Avatar who={p} size={52} /><div className="min-w-0 flex-1"><A to={'person-' + p.id} className="title text-lg">{p.name}</A> <LevelMark id={p.id} /><p className="meta">{p.taste}</p>{both.length > 0 && <p className="text-[15px]">You've both been to {both[0].name}{both.length > 1 && ` and ${both.length - 1} more`}</p>}</div><FollowButton p={p} small /></div>
   )
 }

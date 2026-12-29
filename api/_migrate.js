@@ -12347,12 +12347,12 @@ var require_mailer = __commonJS({
           this.setupProxy(this.options.proxy);
         }
       }
-      use(step, plugin) {
-        step = (step || "").toString();
-        if (!this._userPlugins.hasOwnProperty(step)) {
-          this._userPlugins[step] = [plugin];
+      use(step2, plugin) {
+        step2 = (step2 || "").toString();
+        if (!this._userPlugins.hasOwnProperty(step2)) {
+          this._userPlugins[step2] = [plugin];
         } else {
-          this._userPlugins[step].push(plugin);
+          this._userPlugins[step2].push(plugin);
         }
         return this;
       }
@@ -12458,23 +12458,23 @@ var require_mailer = __commonJS({
           this.transporter.version
         );
       }
-      _processPlugins(step, mail, callback) {
-        step = (step || "").toString();
-        if (!this._userPlugins.hasOwnProperty(step)) {
+      _processPlugins(step2, mail, callback) {
+        step2 = (step2 || "").toString();
+        if (!this._userPlugins.hasOwnProperty(step2)) {
           return callback();
         }
-        let userPlugins = this._userPlugins[step] || [];
-        let defaultPlugins = this._defaultPlugins[step] || [];
+        let userPlugins = this._userPlugins[step2] || [];
+        let defaultPlugins = this._defaultPlugins[step2] || [];
         if (userPlugins.length) {
           this.logger.debug(
             {
               tnx: "transaction",
               pluginCount: userPlugins.length,
-              step
+              step: step2
             },
             "Using %s plugins for %s",
             userPlugins.length,
-            step
+            step2
           );
         }
         if (userPlugins.length + defaultPlugins.length === 0) {
@@ -16907,10 +16907,10 @@ var require_nodemailer = __commonJS({
 var SCHEMA = (
   /* sql */
   `
--- Tindi: people, what they post, and the history that XP is worked out from. Safe to run again on every deploy.
+-- Tindi: people, what they post, and the history their food passport is worked out from. Safe to run again on every deploy.
 
 create table if not exists people (
-  id text primary key, name text not null default '', taste text not null default '', areas text[] not null default '{}', look jsonb, eats jsonb, created_at timestamptz not null default now()
+  id text primary key, name text not null default '', taste text not null default '', areas text[] not null default '{}', look jsonb, eats jsonb, level int not null default 1 check (level between 1 and 5), skips int[] not null default '{0,0,0}', created_at timestamptz not null default now()
 );
 -- Email addresses live apart from profiles, so nothing that reads a profile can leak one.
 create table if not exists accounts (person text primary key references people on delete cascade, email text not null unique check (email = lower(email)));
@@ -16955,7 +16955,7 @@ create index if not exists comments_about on comments (about);
 create table if not exists reports (reporter text references people on delete cascade, kind text not null check (kind in ('asks', 'recs', 'lists', 'visits', 'comments')), ref uuid not null, reason text not null, at timestamptz not null default now(), closed_at timestamptz, primary key (reporter, ref));
 create or replace view hidden as select ref from reports where closed_at is null group by ref having count(*) >= 3;
 
--- One good call per person per tip, and never on your own.
+-- One "helpful" per person per tip or comment, and never on your own.
 create table if not exists endorsements (rec uuid references recs on delete cascade, person text references people on delete cascade, at timestamptz not null default now(), primary key (rec, person));
 create or replace function no_self_endorsement() returns trigger language plpgsql as $$
 begin
@@ -16965,10 +16965,19 @@ end $$;
 drop trigger if exists endorsements_not_own on endorsements;
 create trigger endorsements_not_own before insert on endorsements for each row execute function no_self_endorsement();
 
+create table if not exists comment_thanks (comment uuid references comments on delete cascade, person text references people on delete cascade, at timestamptz not null default now(), primary key (comment, person));
+create or replace function no_self_thanks() returns trigger language plpgsql as $$
+begin
+  if exists (select 1 from comments where id = new.comment and author = new.person) then raise exception 'own_comment' using errcode = 'check_violation'; end if;
+  return new;
+end $$;
+drop trigger if exists comment_thanks_not_own on comment_thanks;
+create trigger comment_thanks_not_own before insert on comment_thanks for each row execute function no_self_thanks();
+
 -- The history. Lines are added in order and never changed; totals are always worked out from here.
 create table if not exists xp_events (
   person text not null references people on delete cascade, n int not null check (n >= 0), at timestamptz not null,
-  kind text not null check (kind in ('rec', 'answer', 'list', 'visit', 'save', 'comment', 'endorsed', 'followed', 'quest', 'badge', 'off', 'on')),
+  kind text not null check (kind in ('rec', 'answer', 'list', 'visit', 'save', 'comment', 'endorsed', 'thanked', 'followed', 'trail', 'stamp', 'challenge', 'off', 'on')),
   ref text not null, key text not null, xp int not null check (xp between -35 and 35), counts boolean not null, reverses int, detail jsonb not null default '{}',
   primary key (person, n), check ((kind in ('off', 'on')) = (reverses is not null)), foreign key (person, reverses) references xp_events (person, n) on delete cascade
 );
@@ -16979,11 +16988,8 @@ create trigger xp_events_final before update on xp_events for each row execute f
 -- One standing reward per key. A second attempt fails here even if everything above it went wrong.
 create table if not exists xp_claims (person text not null, key text not null, n int not null, primary key (person, key), foreign key (person, n) references xp_events (person, n) on delete cascade);
 
-create table if not exists run_settings (person text not null references people on delete cascade, from_week int not null, days int not null check (days in (3, 5, 7)), primary key (person, from_week));
-
 create or replace view xp_totals as select person, sum(xp)::int as xp from xp_events group by person;
-create or replace view quest_awards as select e.person, e.ref as quest, split_part(e.key, ':', 2)::int as week, e.at from xp_events e join xp_claims c on c.person = e.person and c.n = e.n where e.kind = 'quest';
-create or replace view badge_awards as select e.person, e.ref as badge, e.at from xp_events e join xp_claims c on c.person = e.person and c.n = e.n where e.kind = 'badge';
+create or replace view stamp_awards as select e.person, e.ref as stamp, e.at from xp_events e join xp_claims c on c.person = e.person and c.n = e.n where e.kind = 'stamp';
 `
 );
 
@@ -17281,16 +17287,16 @@ var VISITS = [
   { kind: "visit", id: "v3", by: "ananya", place: "araku", at: ago(1.9 * D), verdict: "fine", text: "Lovely room. A bit formal for us, but the coffee was great.", via: "r13" }
 ];
 var COMMENTS = [
-  { id: "c1", on: "a1", by: "sneha", text: "What time are your calls? That changes the answer.", at: ago(2.8 * H) },
+  { id: "c1", on: "a1", by: "sneha", text: "What time are your calls? That changes the answer.", at: ago(2.8 * H), thanks: 4 },
   { id: "c2", on: "a1", by: "arjun", text: "Three and four thirty. Both short.", at: ago(2.7 * H), parent: "c1" },
   { id: "c3", on: "a1", by: "nikhil", text: "Following. I need this for Koramangala too.", at: ago(1 * H) },
-  { id: "c4", on: "a2", by: "ananya", text: "Weekday morning is a different world if they can wait till Monday.", at: ago(6 * H) },
+  { id: "c4", on: "a2", by: "ananya", text: "Weekday morning is a different world if they can wait till Monday.", at: ago(6 * H), thanks: 6 },
   { id: "c5", on: "a3", by: "karthik", text: "Is it an anniversary or just a Tuesday?", at: ago(22 * H) },
-  { id: "c6", on: "r10", by: "karthik", text: "And one khara bath to share. Do not skip it.", at: ago(10 * 6e4) },
+  { id: "c6", on: "r10", by: "karthik", text: "And one khara bath to share. Do not skip it.", at: ago(10 * 6e4), thanks: 3 },
   { id: "c7", on: "r12", by: "divya", text: "Going this weekend. Is it easy to get a seat?", at: ago(1.2 * D) },
-  { id: "c8", on: "r12", by: "nikhil", text: "If you are early. After one you are queueing.", at: ago(1.1 * D), parent: "c7" },
+  { id: "c8", on: "r12", by: "nikhil", text: "If you are early. After one you are queueing.", at: ago(1.1 * D), parent: "c7", thanks: 7 },
   { id: "c9", on: "l3", by: "divya", text: "Did this in one day. Skipped dinner. No regrets.", at: ago(2 * D) },
-  { id: "c10", on: "r14", by: "ananya", text: "The chutney really is the point.", at: ago(2.8 * D) }
+  { id: "c10", on: "r14", by: "ananya", text: "The chutney really is the point.", at: ago(2.8 * D), thanks: 5 }
 ];
 var NOTICES = [
   { id: "n1", type: "follow", by: "sneha", to: "person-sneha", line: "followed you", at: ago(40 * 6e4) },
@@ -17307,6 +17313,40 @@ var MOODS = { happy: "Well fed", hungry: "Hungry", spicy: "Too spicy", sweet: "S
 var GLASSES = { goggles: "Goggles", shades: "Shades", round: "Round", hearts: "Hearts", stars: "Stars" };
 var HATS = { leaf: "Curry leaf", chef: "Chef", cap: "Cap", beanie: "Beanie", party: "Party", crown: "Crown" };
 var SNACKS = { kaapi: "Kaapi", dosa: "Dosa", vada: "Vada", chilli: "Chilli", cone: "Ice cream", pizza: "Pizza" };
+
+// ../src/game/rules.ts
+var hood = (name, art, tint, of2, area = name) => ({ page: "hood", name, line: of2, goal: 2, art, tint, area });
+var food = (name, line, art, tint, cats) => ({ page: "food", name, line, goal: 2, art, tint, cats });
+var STAMPS = {
+  indiranagar: hood("Indiranagar", "st-metro", "peach", "For the Purple Line, and everything a walk from it"),
+  koramangala: hood("Koramangala", "st-signal", "lime", "For the signal everyone gives directions from"),
+  hsr: hood("HSR Layout", "st-duck", "pink", "For the birds on Agara Lake"),
+  jayanagar: hood("Jayanagar", "st-tree", "peach", "For the tree-lined blocks"),
+  basavanagudi: hood("Basavanagudi", "st-peanut", "sky", "For Kadalekai Parishe, the groundnut fair"),
+  malleshwaram: hood("Malleshwaram", "st-flowers", "lilac", "For the flower market"),
+  central: hood("Central Bengaluru", "st-bandstand", "sky", "For the bandstand in Cubbon Park"),
+  tiffin: food("Tiffin time", "Two breakfast or South Indian places", "idli", "pink", ["breakfast", "south"]),
+  coffee: food("Coffee run", "Two cafes or coffee roasters", "pourover", "lime", ["coffee", "cafes"]),
+  meals: food("Full plate", "Two places for biryani or meals", "biryani", "sky", ["meals"]),
+  street: food("Street side", "Two street food spots", "chaat", "lilac", ["street"]),
+  bakery: food("Fresh batch", "Two bakeries", "croissant", "pink", ["bakery"]),
+  dessert: food("Sweet tooth", "Two places for dessert", "sundae", "sky", ["dessert"]),
+  western: food("Burger and slice", "Two places for burgers or pizza", "burger", "lilac", ["western"]),
+  pubs: food("Pub night", "Two pubs", "beer", "lime", ["pubs"]),
+  first: { page: "mile", name: "First find", line: "Tell people about the first place you ate at", goal: 1, won: "Your passport is open", art: "st-cloche", tint: "lime" },
+  gem: { page: "mile", name: "Hidden gem", line: "Eat somewhere only one or two people have mentioned", goal: 1, won: "Word hasn\u2019t got round about this one yet", art: "st-gem", tint: "lilac" },
+  fave: { page: "mile", name: "Crowd favourite", line: "Eat at three places people here keep recommending", goal: 3, won: "Three places this city swears by", art: "st-heart", tint: "peach" },
+  trail: { page: "mile", name: "Trail finished", line: "Go to every place in someone's collection", goal: 1, won: "Every stop, start to finish", art: "st-flag", tint: "sky" },
+  curator: { page: "mile", name: "First collection", line: "Publish a collection of three places or more", goal: 1, won: "People can follow your list now", art: "lists", tint: "pink" },
+  taste: { page: "mile", name: "Trusted taste", line: "Ten people find your tips helpful", goal: 10, won: "Ten people have found your tips helpful", art: "st-spoon", tint: "sky" },
+  company: { page: "mile", name: "Good company", line: "Five people thank you for a comment", goal: 5, won: "Five people were glad you joined in", art: "st-talk", tint: "peach" },
+  spree: { page: "mile", name: "Up for anything", line: "Finish five challenges", goal: 5, won: "That\u2019s five challenges done", art: "st-chilli", tint: "lime" }
+};
+var STAMP_IDS = Object.keys(STAMPS);
+var stamp = (id2) => STAMPS[id2];
+
+// ../src/game/engine.ts
+var FOODS = STAMP_IDS.filter((id2) => stamp(id2).page === "food");
 
 // service.ts
 var Refused = class extends Error {
@@ -17375,7 +17415,7 @@ var SHAPES_IN = {
   saves: { kind: of(["place", "list", "ask"]), ref: placeId, via: maybe(placeId) },
   comments: { id, about: id, text: text(400), parent: maybe(id) },
   reports: { kind: of(KINDS), ref: id, reason: of(["spam", "unkind", "untrue", "other"]) },
-  pace: { days: of([3, 5, 7]) }
+  swap: { group: of([0, 1, 2]) }
 };
 
 // mail.ts

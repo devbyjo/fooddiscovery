@@ -2,11 +2,11 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { Toast } from '@base-ui/react/toast'
 import { FOUND } from './buzz'
 import type { XY } from './geo'
-import { fresh, read, record, setPace, stageOf, takeBack, putBack, judge, total, type Action, type Game, type Result } from '../game/engine'
-import { facts, fromPosts, trial, winsOf, type Trial, type World } from '../game/play'
+import { fresh, read, swap, takeBack, putBack, live as standing, type Action, type Game, type Result } from '../game/engine'
+import { facts, fromPosts, step, trial, winsOf, type Trial, type World } from '../game/play'
 import { call, Failed, LIVE, reason, tidy, upload, type Reported, type World as Remote } from './live'
 import type { Look } from './look'
-import type { Taste } from './taste'
+import { alike, type Taste } from './taste'
 import * as sampleData from './data'
 import { CAT_DISH, PLACES, type Area, type Ask, type Cat, type Comment, type List, type Notice, type Person, type Place, type Post, type Rec, type Verdict, type Visit } from './data'
 
@@ -18,16 +18,16 @@ type Saved = { id: string; at: number; via?: string }
 type Account = { email: string; admin: boolean; followers: number; notices: Notice[]; reports: Reported[] }
 export type Me = { name: string; taste: string; areas: Area[]; look?: Look; eats?: Taste }
 type Persisted = {
-  me: Me; joined: boolean; onboarded?: boolean; toured?: boolean; following: string[]; up: string[]; saved: Record<SaveKind, Saved[]>; been: string[]; seen: string[]; skipped: string[]
+  me: Me; joined: boolean; onboarded?: boolean; toured?: boolean; following: string[]; up: string[]; thanked: string[]; saved: Record<SaveKind, Saved[]>; been: string[]; seen: string[]; skipped: string[]
   places: Place[]; asks: Ask[]; recs: Rec[]; lists: List[]; visits: Visit[]; comments: Comment[]; drafts: Record<string, unknown>
-  /** Everything that ever earned or lost XP. Totals are worked out from this, never stored. */
+  /** Everything that ever counted, and everything taken back. Stamps and levels are worked out from this, never stored. */
   game?: Game
   /** From the server, live version only */
   others?: Person[]; account?: Account
 }
 /** A brand-new visitor: nothing saved, nobody followed, everything readable. */
 const START: Persisted = {
-  me: { name: 'You', taste: '', areas: [] }, joined: false, following: [], up: [], been: [], seen: [], skipped: [], saved: { place: [], list: [], ask: [] },
+  me: { name: 'You', taste: '', areas: [] }, joined: false, following: [], up: [], thanked: [], been: [], seen: [], skipped: [], saved: { place: [], list: [], ask: [] },
   places: [], asks: [], recs: [], lists: [], visits: [], comments: [], drafts: {},
 }
 /** Made-up history for showing the app in use. Loaded from "About this prototype", never by default. */
@@ -42,28 +42,35 @@ function load(): Persisted {
   if (LIVE) try { const { seen, skipped, toured, drafts } = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Persisted>; return { ...START, game: fresh('you'), seen: seen ?? [], skipped: skipped ?? [], drafts: drafts ?? {}, toured } } catch { return START }
   try { const s = localStorage.getItem(KEY); if (!s) return START
     const p: Persisted = { ...START, ...JSON.parse(s) }; if (p.me.taste.startsWith('Add a line about')) p.me.taste = '' // an old placeholder
-    if (!p.game) p.game = p.joined ? fromPosts(worldOf(p), 'you', p.saved.place.filter((x) => !sample().saved.place.some((y) => y.id === x.id && y.via === x.via))) : fresh('you') // here before XP was
+    if (p.game?.v !== 2) p.game = p.joined ? fromPosts(worldOf(p), 'you', p.saved.place.filter((x) => !sample().saved.place.some((y) => y.id === x.id && y.via === x.via))) : fresh('you') // here before the passport was
     return p } catch { return START }
 }
 
-export type Win = Pick<Result, 'xp' | 'moments'> & { first?: boolean }
+export type Win = Pick<Result, 'moments' | 'moved'>
 export const toasts = Toast.createToastManager<{ win?: Win }>()
-/** One message at a time. If the thing just done earned something, the same message says so. */
-export const say = (title: string, action?: { label: string; run: () => void }, win?: Win) =>
-  toasts.add({ title, timeout: action || win?.moments.length || win?.first ? 7000 : 4000, data: { win }, actionProps: action ? { children: action.label, onClick: action.run } : undefined })
+/** A new stamp or level gets a moment of its own instead of a line in a message. */
+export type News = Win & { title: string; action?: { label: string; run: () => void } }
+const listeners = new Set<(n: News) => void>()
+export const onReveal = (f: (n: News) => void) => { listeners.add(f); return () => { listeners.delete(f) } }
+/** One message at a time. If the thing just done moved something along, the same message says so. */
+export const say = (title: string, action?: News['action'], win?: Win) => {
+  if (win?.moments.some((m) => m.kind !== 'challenge') && listeners.size) { toasts.close(); listeners.forEach((f) => f({ ...win, title, action })); return }
+  toasts.add({ title, timeout: action || win?.moments.length ? 7000 : win?.moved ? 5000 : 4000, data: { win }, actionProps: action ? { children: action.label, onClick: () => { toasts.close(); action.run() } } : undefined })
+}
 
 export type Composer = { kind: 'ask' | 'rec' | 'list' | 'visit' | 'pick'; askId?: string; placeId?: string; text?: string; listId?: string; via?: string; heard?: boolean } | null
 export type Filters = { q?: string; area?: Area; cat?: string; good?: string; saved?: boolean; tab?: 'places' | 'asks' | 'lists' | 'people' }
 
 const placeFrom = (p: { id: string; name: string; area: string; cats: string[] }): Place => ({ ...p, cats: p.cats as Cat[], spot: p.area, cuisine: 'Not added yet', dish: CAT_DISH[p.cats[0] as Cat] ?? 'filter', good: [], added: true })
 const NEW = fresh('you')
+const counted = (g: Game) => standing(g.log).filter((e) => e.counts).length
 const newId = (k: string) => k + Date.now().toString(36) + Math.floor(Math.random() * 99)
 const cut = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter((y) => y !== x) : [...xs, x])
 
 function useStoreValue() {
   const [s, set] = useState<Persisted>(load)
   const [composer, putComposer] = useState<Composer>(null)
-  const [sheet, putSheet] = useState<{ kind: 'share' | 'collect' | 'join' | 'edit' | 'proto' | 'progress' | 'report'; id?: string; then?: () => void } | null>(null)
+  const [sheet, putSheet] = useState<{ kind: 'share' | 'collect' | 'join' | 'edit' | 'proto' | 'progress' | 'stamp' | 'report'; id?: string; then?: () => void } | null>(null)
   // A message never sits on top of a form
   const openComposer = (c: Composer) => { if (c) toasts.close(); putComposer(c) }
   const setSheet = (x: typeof sheet) => { if (x) toasts.close(); putSheet(x) }
@@ -84,15 +91,20 @@ function useStoreValue() {
   const visits = useMemo(() => [...s.visits, ...VISITS], [s.visits])
   const comments = useMemo(() => [...COMMENTS, ...s.comments], [s.comments])
 
-  // ---- XP. Actions go through the rules one at a time; the latest history is kept in a ref so two in a row both count.
-  const world: World = { places, asks, recs, lists, visits, comments }, about = facts(world)
+  // ---- progress. Actions go through the rules one at a time; the latest history is kept in a ref so two in a row both count.
+  /** People who like what you like. Only once you've said what that is. */
+  const near = useMemo(() => (LIVE ? (s.others ?? []).filter((p) => p.near).map((p) => p.id) : s.me.eats?.likes.length ? alike(people, s.me.eats, s.me.areas).filter((x) => x.both.length > 0).map((x) => x.p.id) : []), [people, s.me])
+  const world: World = { places, asks, recs, lists, visits, comments, near }, about = facts(world)
   const mine = s.game ?? NEW, game = useRef(mine); game.current = mine
   const keep = (g: Game) => { game.current = g; patch(() => ({ game: g })) }
-  const play = (a: Action): Win => { const first = !game.current.log.some((e) => e.xp > 0), r = record(game.current, a); keep(r.game); return { xp: r.xp, moments: r.moments.filter((m) => m.kind !== 'badge' || stageOf(r.game.log) >= 5), first: first && r.xp > 0 } }
-  const [show, setShow] = useState<Trial | null>(null), shown = useMemo(() => (show ? trial(show, world, Date.now()) : mine), [show, mine])
-  const today = new Date().toDateString(), progress = useMemo(() => read(shown, Date.now()), [shown, today]), wins = useMemo(() => winsOf(shown).map((w) => (show ? { ...w, id: show + w.id } : w)), [shown])
-  /** What a post would earn if it went up now, or what's missing. */
-  const worth = (f: (a: typeof about) => Action) => { if (!s.joined) return; const e = judge(mine.log, f(about)); return { xp: e.xp, why: e.why } }
+  const play = (a: Action): Win => { const r = step(game.current, a, lists); keep(r.game); return { moments: r.moments, moved: r.moved } }
+  const [show, putShow] = useState<Trial | null>(null), [skips, setSkips] = useState<number[]>(), setShow = (x: Trial | null) => { setSkips(undefined); putShow(x) }
+  const sampled = useMemo(() => (show ? trial(show, world, Date.now()) : null), [show]), shown = useMemo(() => (sampled ? { ...sampled, skips } : mine), [sampled, skips, mine])
+  const progress = useMemo(() => read(shown), [shown]), wins = useMemo(() => winsOf(shown).map((w) => (show ? { ...w, id: show + w.id } : w)), [shown])
+  /** Everyone's level, by the same rules as yours. */
+  const levels = useMemo<Record<string, number>>(() => Object.fromEntries(people.map((p) => [p.id, p.id === 'you' ? (s.joined ? progress.level : 1) : LIVE ? p.level ?? 1 : read(fromPosts(world, p.id)).level])), [people, recs, lists, visits, comments, progress.level])
+  /** What a post would count towards if it went up now, or what's missing. */
+  const worth = (f: (a: typeof about) => Action) => { if (!s.joined) return; const r = step(mine, f(about), lists); return { counts: r.counts, why: r.why, moments: r.moments, moved: r.moved } }
 
   const place = (id: string) => places.find((p) => p.id === id) ?? places[0]
   const person = (id: string) => people.find((p) => p.id === id) ?? people[0]
@@ -141,17 +153,16 @@ function useStoreValue() {
       const w = await call<Remote>('GET', 'world'); if (mine !== turn.current) return w
       const y = w.you; setStatus('ready')
       patch(() => ({ places: w.places.map(placeFrom), others: w.people, asks: w.asks, recs: w.recs, lists: w.lists, visits: w.visits, comments: w.comments,
-        ...(y ? { me: y.me, joined: !!y.me.name, onboarded: !!y.me.name, following: y.following, up: y.up, been: y.been, saved: y.saved, game: { ...y.game, user: y.game.user }, account: { email: y.email, admin: y.admin, followers: y.followers, notices: y.notices, reports: y.reports } }
-          : { me: START.me, joined: false, onboarded: false, following: [], up: [], been: [], saved: START.saved, game: fresh('you'), account: undefined }) }))
+        ...(y ? { me: y.me, joined: !!y.me.name, onboarded: !!y.me.name, following: y.following, up: y.up, thanked: y.thanked, been: y.been, saved: y.saved, game: y.game, account: { email: y.email, admin: y.admin, followers: y.followers, notices: y.notices, reports: y.reports } }
+          : { me: START.me, joined: false, onboarded: false, following: [], up: [], thanked: [], been: [], saved: START.saved, game: fresh('you'), account: undefined }) }))
       if (y?.me.name) patch((p) => { const drafts = { ...p.drafts }; delete drafts.onboard; return { drafts } })
       return w
     } catch (e) { if (mine === turn.current) setStatus((x) => (x === 'ready' ? x : 'error')); throw e }
   }, [])
   const act = async (method: string, path: string, body?: unknown): Promise<Win & { lost?: number }> => {
-    const had = game.current.log.some((e) => e.xp > 0)
     try {
-      const r = await call(method, path, body), w = await refresh().catch(() => undefined), late = stageOf(w?.you?.game.log ?? []) >= 5
-      return { xp: r.xp ?? 0, moments: (r.moments ?? []).filter((m) => m.kind !== 'badge' || late), first: !had && (r.xp ?? 0) > 0, lost: r.lost }
+      const r = await call(method, path, body); await refresh().catch(() => undefined)
+      return { moments: r.moments ?? [], moved: r.moved, lost: r.lost }
     } catch (e) { if (e instanceof Failed && e.status === 401) { refresh().catch(() => {}); setSheet({ kind: 'join' }) } throw e }
   }
   useEffect(() => {
@@ -164,12 +175,13 @@ function useStoreValue() {
   const base = () => ({ by: 'you', at: Date.now() })
   const KIND_OF = { ask: 'asks', rec: 'recs', list: 'lists', visit: 'visits' } as const
   const local = {
-    ...s, notices: s.account?.notices ?? NOTICES, progress, wins, history: shown.log, worth, show, setShow, setPace: (days: number) => keep(setPace(game.current, days, Date.now())), world, places, people, asks, recs, lists, visits, comments, place, person, beenTo, isSaved, gate, save, send, patch, tour, finish,
+    ...s, notices: s.account?.notices ?? NOTICES, progress, wins, history: shown.log, worth, show, setShow, near, levels, known: about.known, swap: (group: 0 | 1 | 2) => (show ? setSkips(swap({ ...sampled!, skips }, group).skips) : keep(swap(game.current, group))), world, places, people, asks, recs, lists, visits, comments, place, person, beenTo, isSaved, gate, save, send, patch, tour, finish,
     fill: () => { patch(() => ({ ...sample(), joined: true, onboarded: true })); setSheet(null); say('Sample activity added') },
     restart: () => { setSheet(null); go('home'); patch(() => ({ onboarded: false, toured: false })) },
     composer, openComposer: (c: Composer) => (c ? gate(() => openComposer(c)) : openComposer(null)), sheet, setSheet, filters, setFilters, you, setYou, failNext, setFailNext, preview, setPreview,
     follow: (id: string) => gate(() => patch((p) => ({ following: cut(p.following, id) }))),
     vote: (id: string) => gate(() => patch((p) => ({ up: cut(p.up, id) }))),
+    thank: (id: string) => gate(() => patch((p) => ({ thanked: cut(p.thanked, id) }))),
     addAsk: async (a: Omit<Ask, 'id' | 'by' | 'at' | 'kind'>) => { const x: Ask = { ...a, ...base(), kind: 'ask', id: newId('a') }; patch((p) => ({ asks: [x, ...p.asks] })); return { id: x.id } },
     addRec: async (r: Omit<Rec, 'id' | 'by' | 'at' | 'kind' | 'up' | 'upBeen'>) => { const x: Rec = { ...r, ...base(), kind: 'rec', id: newId('r'), up: 0, upBeen: 0 }; patch((p) => ({ recs: [x, ...p.recs], been: r.been ? [...new Set([...p.been, r.place])] : p.been })); return { id: x.id, win: play(about.rec(x)) } },
     putList: async (l: Omit<List, 'by' | 'at' | 'kind' | 'saves' | 'id'>, id?: string) => {
@@ -179,10 +191,10 @@ function useStoreValue() {
     addVisit: async (v: { place: string; verdict: Verdict; text: string; via?: string; photo?: string }) => { const x: Visit = { ...v, ...base(), kind: 'visit', id: newId('v') }; patch((p) => ({ visits: [x, ...p.visits], been: [...new Set([...p.been, v.place])], skipped: [...p.skipped, v.place] })); return play(about.visit(x)) },
     addPlace: async (name: string, area: Area, cat?: Cat) => { const x: Place = { id: newId('p'), name, spot: area, area, cats: cat ? [cat] : [], cuisine: 'Not added yet', price: 2, dish: cat ? CAT_DISH[cat] : 'filter', good: [], added: true }; patch((p) => ({ places: [...p.places, x] })); return x },
     addComment: async (on: string, text: string, parent?: string) => { const x: Comment = { id: newId('c'), on, text, parent, ...base() }; patch((p) => ({ comments: [...p.comments, x] })); return play(about.comment(x)) },
-    /** XP goes with the post, and comes back if you undo. */
+    /** What a post counted towards goes with it, and comes back if you undo. */
     removePost: (post: Post) => {
-      const k = KIND_OF[post.kind], was = total(game.current.log); patch((p) => ({ [k]: (p[k] as Post[]).filter((x) => x.id !== post.id) })); keep(takeBack(game.current, post.id, Date.now())); const lost = was - total(game.current.log)
-      say(lost > 0 ? `Post deleted, along with its ${lost} XP` : 'Post deleted', { label: 'Undo', run: () => { patch((p) => ({ [k]: [post, ...p[k]] })); keep(putBack(game.current, post.id, Date.now())) } })
+      const k = KIND_OF[post.kind], was = counted(game.current); patch((p) => ({ [k]: (p[k] as Post[]).filter((x) => x.id !== post.id) })); keep(takeBack(game.current, post.id, Date.now())); const lost = was - counted(game.current)
+      say(lost > 0 ? 'Post deleted. It no longer counts in your passport' : 'Post deleted', { label: 'Undo', run: () => { patch((p) => ({ [k]: [post, ...p[k]] })); keep(putBack(game.current, post.id, Date.now())) } })
     },
     draft: (k: string, v?: unknown) => patch((p) => { const d = { ...p.drafts }; if (v === undefined) delete d[k]; else d[k] = v; return { drafts: d } }),
     reset: () => { set(START); setShow(null); setSheet(null); setPreview(null); say('Prototype reset') },
@@ -204,7 +216,8 @@ function useStoreValue() {
     }),
     follow: (who) => gate(() => { void soon(() => patch((p) => ({ following: cut(p.following, who) })), s.following.includes(who) ? 'DELETE' : 'PUT', `people/${who}/follow`) }),
     vote: (rec) => gate(() => { void soon(() => patch((p) => ({ up: cut(p.up, rec) })), s.up.includes(rec) ? 'DELETE' : 'PUT', `recs/${rec}/good-call`) }),
-    setPace: (days) => { void soon(() => keep(setPace(game.current, days, Date.now())), 'PUT', 'pace', { days }) },
+    thank: (c) => gate(() => { void soon(() => patch((p) => ({ thanked: cut(p.thanked, c) })), s.thanked.includes(c) ? 'DELETE' : 'PUT', `comments/${c}/thanks`) }),
+    swap: (group) => { void soon(() => keep(swap(game.current, group)), 'PUT', 'swap', { group }) },
     setAreas: (areas) => { void soon(() => patch((p) => ({ me: { ...p.me, areas } })), 'PUT', 'me', { ...s.me, areas }) },
     addAsk: async (a) => { const x = { ...a, id: id(), photo: await upload(a.photo) }; await act('POST', 'asks', tidy(x)); return { id: x.id } },
     addRec: async ({ askId, ...r }) => { const x = { ...r, ask: askId, id: id(), photo: await upload(r.photo) }; return { id: x.id, win: await act('POST', 'recs', tidy(x)) } },
@@ -213,7 +226,7 @@ function useStoreValue() {
     addPlace: async (name, area, cat) => { const x = { id: 'p-' + id(), name, area: String(area), cats: cat ? [cat] : [] }; await act('POST', 'places', tidy({ id: x.id, name, area, cat })); return placeFrom(x) },
     addComment: (about, text, parent) => act('POST', 'comments', tidy({ id: id(), about, text, parent })),
     removePost: async (post) => {
-      const path = `${KIND_OF[post.kind]}/${post.id}`; try { const { lost } = await act('DELETE', path); say(lost ? `Post deleted, along with its ${lost} XP` : 'Post deleted', { label: 'Undo', run: () => { act('POST', path + '/restore').catch((e) => say(reason(e))) } }) } catch (e) { say(reason(e)) }
+      const path = `${KIND_OF[post.kind]}/${post.id}`; try { const { lost } = await act('DELETE', path); say(lost ? 'Post deleted. It no longer counts in your passport' : 'Post deleted', { label: 'Undo', run: () => { act('POST', path + '/restore').catch((e) => say(reason(e))) } }) } catch (e) { say(reason(e)) }
     },
     finish: async (me, follow, mode) => { try { await act('PUT', 'me', { ...me, ...(follow.length ? { follow } : {}) }); putSheet(null); say(mode === 'taste' ? 'Your picks are updated' : 'Profile saved') } catch (e) { say(reason(e)) } },
     signIn: async (email, profile) => { await call('POST', 'sign-in', tidy({ email, profile })) },

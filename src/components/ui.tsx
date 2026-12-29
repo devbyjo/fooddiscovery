@@ -7,7 +7,7 @@ import { Plate } from './Art'
 import { Face, lookOf } from './Character'
 import type { Person } from '../lib/data'
 import { say, toasts, type Win } from '../lib/store'
-import { Moment, Xp } from './progress'
+import { Moment } from './progress'
 import { motion } from 'motion/react'
 
 const LOOK = {
@@ -16,6 +16,7 @@ const LOOK = {
   quiet: 'bg-panel text-ink inset-ring inset-ring-line hover:bg-line',
   plain: 'text-ink hover:bg-panel',
   light: 'bg-white text-on-sun hover:bg-white/85',
+  glass: 'bg-white/14 text-white hover:bg-white/22',
 }
 export function Button({ look = 'primary', small, className, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { look?: keyof typeof LOOK; small?: boolean }) {
   return <button type="button" {...p} className={cn('inline-flex shrink-0 items-center justify-center gap-2 rounded-ctl font-semibold whitespace-nowrap press', small ? 'h-10 px-3.5 text-[15px]' : 'h-11 px-4.5 text-base', LOOK[look], 'aria-disabled:cursor-not-allowed aria-disabled:opacity-45', className)} />
@@ -123,7 +124,7 @@ function ToastList() {
   const { toasts: ts } = Toast.useToastManager()
   return ts.map((t) => { const win = (t.data as { win?: Win } | undefined)?.win; return (
     <Toast.Root key={t.id} toast={t} className="sheet pointer-events-auto mt-2 w-full glass-smoke rounded-[26px] data-limited:hidden">
-      <Toast.Content className="py-1.5 pr-2 pl-5"><div className="flex min-h-10 items-center gap-3"><Toast.Title className="flex-1 text-base leading-5 font-medium" />{win && win.xp > 0 && <Xp n={win.xp} className="pop mr-1" />}<Toast.Action className="h-10 shrink-0 rounded-ctl px-3 font-semibold text-[#9addb9] hover:bg-white/10" /></div>{win && <Moment win={win} />}</Toast.Content>
+      <Toast.Content className="py-1.5 pr-2 pl-5"><div className="flex min-h-10 items-center gap-3"><Toast.Title className="flex-1 text-base leading-5 font-medium" /><Toast.Action className="h-10 shrink-0 rounded-ctl px-3 font-semibold text-[#9addb9] hover:bg-white/10" /></div>{win && <Moment win={win} />}</Toast.Content>
     </Toast.Root>
   ) })
 }

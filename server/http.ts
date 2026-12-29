@@ -30,7 +30,7 @@ const SHAPES_IN: Record<string, Shape> = {
   lists: { id, title: text(60), desc: maybe(text(180, 0)), items: (v) => some(shape({ place: placeId, note: text(200, 0) }), 40)(v) && (v as unknown[]).length >= 2, photo: maybe(id) },
   visits: { id, place: placeId, verdict: of(['loved', 'fine', 'no']), text: maybe(text(400, 0)), photo: maybe(id), tip: maybe(id) },
   places: { id: like(/^p-[0-9a-f-]{36}$/), name: text(60, 2), area: of(AREAS), cat: maybe(key(CATS)) }, saves: { kind: of(['place', 'list', 'ask']), ref: placeId, via: maybe(placeId) },
-  comments: { id, about: id, text: text(400), parent: maybe(id) }, reports: { kind: of(KINDS), ref: id, reason: of(['spam', 'unkind', 'untrue', 'other']) }, pace: { days: of([3, 5, 7]) },
+  comments: { id, about: id, text: text(400), parent: maybe(id) }, reports: { kind: of(KINDS), ref: id, reason: of(['spam', 'unkind', 'untrue', 'other']) }, swap: { group: of([0, 1, 2]) },
 }
 async function json(req: Request, kind: string) { const t = await req.text(); if (t.length > 40_000) throw new Refused(413, 'too_big'); let b: unknown; try { b = JSON.parse(t || '{}') } catch { throw new Refused(400, 'not_json') } return shaped(SHAPES_IN[kind], b) }
 
@@ -66,7 +66,9 @@ export function api(db: Db, s: Service, auth: SignIn, { site, admins = [], perMi
         case 'POST saves': return send(await s.save(me, await b('saves')), 201)
         case 'POST comments': return send(await s.comment(me, await b('comments')), 201)
         case 'POST reports': return send(await s.report(me, await b('reports')), 201)
-        case 'PUT pace': return send(await s.pace(me, (await b<{ days: number }>('pace')).days))
+        case 'PUT swap': return send(await s.swap(me, (await b<{ group: 0 | 1 | 2 }>('swap')).group))
+        case 'PUT comments/:id/thanks': return send(await s.thank(me, ref))
+        case 'DELETE comments/:id/thanks': return send(await s.unthank(me, ref))
         case 'PUT people/:id/follow': case 'DELETE people/:id/follow': return send(await s.follow(me, ref, req.method === 'PUT'))
         case 'PUT recs/:id/good-call': return send(await s.endorse(me, ref))
         case 'DELETE recs/:id/good-call': return send(await s.unendorse(me, ref))

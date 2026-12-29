@@ -4,7 +4,8 @@ import { go, plural, say, useStore } from '../lib/store'
 import { ListCover } from './posts'
 import { AlertDialog } from '@base-ui/react/alert-dialog'
 import { LIVE, reason } from '../lib/live'
-import { ProgressSheet } from './progress'
+import { LevelSheet, StampSheet } from './progress'
+import type { StampId } from '../game/rules'
 import { Button, Chip, Sheet } from './ui'
 
 const framed = (() => { try { return window.self !== window.top } catch { return true } })()
@@ -36,8 +37,8 @@ function Collect({ placeId, close }: { placeId: string; close: () => void }) {
   )
 }
 
-const WORKS = ['A profile, a character to dress up, and food questions that change your map, picks and suggestions', 'Asking, recommending, collections, comments, votes, follows, saves and visits', 'Search, filters, spelling mistakes and old place names', 'Duplicate checks for places and questions', 'The map: drag, pinch, one-thumb zoom at the edges, nearest places, spin or shake to pick', 'Buzzing: real places named in public posts on X and in food guides, with links', 'XP, levels, streaks, weekly quests and badges, worked out from what you really do here', 'Photo upload and draft keeping', 'Everything you add, kept in this browser only']
-const NOT = ['Other people. Everyone else here is invented, and nobody will reply, so nobody can go on your tips or mark them a good call yet', 'XP lives in this browser, so someone who knows how could change it. The server that checks it is written and tested, but not running', 'Buzzing is a one-time snapshot. It does not refresh, and it cannot read Instagram or Reddit', 'Accounts, a shared database and live notifications', 'Short public links and link previews', 'Reporting, blocking and moderation', 'Food models stand in for members\u2019 photos', 'Place details are samples and map pins are approximate. Check them before launch']
+const WORKS = ['A profile, a character to dress up, and food questions that change your map, picks and suggestions', 'Asking, recommending, collections, comments, votes, follows, saves and visits', 'Search, filters, spelling mistakes and old place names', 'Duplicate checks for places and questions', 'The map: drag, pinch, one-thumb zoom at the edges, nearest places, spin or shake to pick', 'Buzzing: real places named in public posts on X and in food guides, with links', 'A Food Passport with stamps, levels and open-ended challenges, worked out from what you really do here', 'Photo upload and draft keeping', 'Everything you add, kept in this browser only']
+const NOT = ['Other people. Everyone else here is invented, along with their levels and how many found them helpful, and nobody can find your own tips helpful yet', 'Your passport lives in this browser, so someone who knows how could change it. The server that checks it is written and tested, but not running', 'Buzzing is a one-time snapshot. It does not refresh, and it cannot read Instagram or Reddit', 'Accounts, a shared database and live notifications', 'Short public links and link previews', 'Reporting, blocking and moderation', 'Food models stand in for members\u2019 photos', 'Place details are samples and map pins are approximate. Check them before launch']
 function Proto({ close }: { close: () => void }) {
   const s = useStore()
   const see = (p: 'loading' | 'empty' | 'error') => { s.setPreview(p); close(); go('asks') }
@@ -46,7 +47,7 @@ function Proto({ close }: { close: () => void }) {
       <section><h3 className="title text-lg">Works now</h3><ul className="mt-1.5 grid list-disc gap-1 pl-5">{WORKS.map((x) => <li key={x}>{x}</li>)}</ul></section>
       <section><h3 className="title text-lg">Placeholder for now</h3><ul className="mt-1.5 grid list-disc gap-1 pl-5">{NOT.map((x) => <li key={x}>{x}</li>)}</ul></section>
       <section><h3 className="title mb-2.5 text-lg">Look at a state</h3><div className="flex flex-wrap gap-2"><Chip onClick={() => see('loading')}>Feed loading</Chip><Chip onClick={() => see('empty')}>Feed empty</Chip><Chip onClick={() => see('error')}>Feed error</Chip><Chip on={s.failNext} onClick={() => s.setFailNext(!s.failNext)}>Make my next post fail</Chip><Chip onClick={() => { s.patch(() => ({ joined: false })); close(); go('list-l1') }}>Signed-out visitor</Chip><Chip onClick={s.restart}>Welcome screens</Chip><Chip onClick={s.fill}>Fill with sample activity</Chip></div></section>
-      <section><h3 className="title text-lg">See progress later on</h3><p className="mt-0.5 mb-2.5 text-soft">Made-up histories, played through the real rules. Your own XP isn't touched.</p><div className="flex flex-wrap gap-2">{([['first', 'First few days'], ['regular', 'After ten days'], ['seasoned', 'After two months']] as const).map(([k, t]) => <Chip key={k} on={s.show === k} onClick={() => { s.setShow(s.show === k ? null : k); if (s.show !== k) { close(); go('profile') } }}>{t}</Chip>)}</div></section>
+      <section><h3 className="title text-lg">See progress later on</h3><p className="mt-0.5 mb-2.5 text-soft">Made-up histories, played through the real rules. Your own passport isn't touched.</p><div className="flex flex-wrap gap-2">{([['first', 'First few days'], ['regular', 'After ten days'], ['seasoned', 'After two months']] as const).map(([k, t]) => <Chip key={k} on={s.show === k} onClick={() => { s.setShow(s.show === k ? null : k); if (s.show !== k) { close(); go('profile') } }}>{t}</Chip>)}</div></section>
       <Reset />
     </div>
   )
@@ -72,7 +73,7 @@ function Erase() {
   return (
     <AlertDialog.Root><AlertDialog.Trigger render={<Button look="quiet" />}>Delete my account</AlertDialog.Trigger>
       <AlertDialog.Portal><AlertDialog.Backdrop forceRender className="backdrop fixed inset-0 z-60 bg-black/55" /><AlertDialog.Popup className="fixed inset-x-4 top-1/2 z-60 mx-auto max-w-100 -translate-y-1/2 rounded-[28px] bg-bg p-6 text-ink outline-none">
-        <AlertDialog.Title className="title text-2xl">Delete your account?</AlertDialog.Title><AlertDialog.Description className="mt-2 text-soft">Your character, posts, photos, comments and XP go for good. This can't be undone.</AlertDialog.Description>
+        <AlertDialog.Title className="title text-2xl">Delete your account?</AlertDialog.Title><AlertDialog.Description className="mt-2 text-soft">Your character, posts, photos, comments and Food Passport go for good. This can't be undone.</AlertDialog.Description>
         <div className="mt-5 flex flex-wrap gap-2"><AlertDialog.Close render={<Button look="quiet" />}>Keep it</AlertDialog.Close><Button look="ink" className="bg-danger text-bg" onClick={s.erase}>Delete everything</Button></div>
       </AlertDialog.Popup></AlertDialog.Portal></AlertDialog.Root>
   )
@@ -94,7 +95,8 @@ export function Sheets() {
   if (x.kind === 'share') return <Sheet open onClose={close} title="Share"><Share to={x.id!} close={close} /></Sheet>
   if (x.kind === 'collect') return <Sheet open onClose={close} title="Add to a collection"><Collect placeId={x.id!} close={close} /></Sheet>
   if (x.kind === 'join' || x.kind === 'edit') return null
-  if (x.kind === 'progress') return <ProgressSheet tab={x.id} close={close} />
+  if (x.kind === 'progress') return <LevelSheet close={close} />
+  if (x.kind === 'stamp') return <StampSheet key={x.id} id={x.id as StampId} close={close} />
   if (x.kind === 'report') return <Sheet open onClose={close} title="What's wrong with it?"><Report to={x.id!} close={close} /></Sheet>
   if (LIVE) return <Sheet open onClose={close} title={s.account ? 'Your account' : 'About Tindi'}><Account close={close} /></Sheet>
   return <Sheet open onClose={close} title="About this prototype"><Proto close={close} /></Sheet>

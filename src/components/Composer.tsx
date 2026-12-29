@@ -8,7 +8,7 @@ import { reason } from '../lib/live'
 import { go, plural, say, useStore } from '../lib/store'
 import { Art, Mood } from './Art'
 import { Picture, PlaceMeta } from './posts'
-import { Worth, worthNote } from './progress'
+import { worthNote } from './progress'
 import { Button, Chip, Field, PhotoPicker, Sheet } from './ui'
 
 const Group = ({ label, note, children }: { label: string; note?: string; children: ReactNode }) => (
@@ -45,7 +45,7 @@ function usePost() {
   return { busy, failed, run: async (work: () => unknown) => { if (busy) return; setBusy(true); setFailed(false); try { await s.send(work) } catch { setFailed(true) } setBusy(false) } }
 }
 const Foot = ({ post, label, onSubmit, note, worth }: { post: ReturnType<typeof usePost>; label: string; onSubmit: () => void; note?: string; worth?: ReturnType<ReturnType<typeof useStore>['worth']> }) => (
-  <div className="flex items-center justify-between gap-3"><p role="status" className={cn('flex-1 text-[15px]', post.failed ? 'font-medium text-danger' : 'text-soft')}>{post.failed ? "That didn't go through. Everything you wrote is still here." : (worthNote(worth) ?? note)}</p>{!post.failed && <Worth w={worth} />}<Button aria-disabled={post.busy} onClick={onSubmit}>{post.busy ? 'Posting…' : post.failed ? 'Try again' : label}</Button></div>
+  <div className="flex items-center justify-between gap-3"><p role="status" className={cn('flex-1 text-[15px]', post.failed ? 'font-medium text-danger' : 'text-soft')}>{post.failed ? "That didn't go through. Everything you wrote is still here." : (worthNote(worth) ?? note)}</p><Button aria-disabled={post.busy} onClick={onSubmit}>{post.busy ? 'Posting…' : post.failed ? 'Try again' : label}</Button></div>
 )
 type FormProps = { frame: (body: ReactNode, foot: ReactNode) => ReactNode; close: () => void }
 

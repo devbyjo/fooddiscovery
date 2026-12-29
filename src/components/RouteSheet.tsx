@@ -66,7 +66,7 @@ export function RouteSheet({ id, label, open, prefer, wide, vh, y, depth, onSnap
     {depth > 1 && <button type="button" aria-label="Back" onClick={() => history.back()} className={cn(round, 'pop size-12')}><ArrowLeftIcon size={21} aria-hidden /></button>}
     <button type="button" aria-label="Close" onClick={() => go('home')} className={cn(round, 'pop size-15')}><XIcon size={25} aria-hidden /></button>{depth > 1 && <span className="w-12" />}</div>
   const page = <div ref={scroll} id="scroller" className={cn('@container relative h-full overflow-y-auto overscroll-contain', !wide && snap === 'half' && 'touch-pan-x overflow-hidden')}>{children}</div>
-  const shared = { ref: root, id: 'main', role: 'dialog', 'aria-label': label, tabIndex: -1, onFocus: (e: React.FocusEvent) => { if (!wide && at.current === 'half' && e.target !== root.current && e.target.getBoundingClientRect().bottom > innerHeight - 90) settle('full') } } as const
+  const shared = { ref: root, id: 'main', role: 'dialog', 'aria-label': label, tabIndex: -1, onFocus: (e: React.FocusEvent) => { if (open && !wide && at.current === 'half' && e.target !== root.current && e.target.getBoundingClientRect().bottom > innerHeight - 90) settle('full') } } as const
   if (wide) return (
     <motion.div {...shared} initial={{ x: -500 }} animate={{ x: open ? 0 : -500 }} transition={{ type: 'spring', stiffness: 330, damping: 33 }} className="absolute inset-y-4 left-4 z-40 w-108 overflow-hidden rounded-[32px] text-ink shadow-float outline-none"><Pane />{page}{open && buttons}</motion.div>
   )

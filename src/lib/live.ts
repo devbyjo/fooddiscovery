@@ -1,16 +1,16 @@
 /* The way to the server. Only used by the version built for the web; the prototype keeps everything on the device. */
 import type { Ask, Comment, List, Notice, Person, Rec, Visit } from './data'
-import type { Game, Moment } from '../game/engine'
-import type { BadgeId, Why } from '../game/rules'
+import type { Game, Moment, Moved } from '../game/engine'
+import type { StampId, Why } from '../game/rules'
 import type { Look } from './look'
 import type { Taste } from './taste'
 
 export const LIVE = import.meta.env.VITE_LIVE === '1'
 export type Reported = { kind: string; ref: string; n: number; reasons: string[]; text: string; who: string }
-export type You = { me: { name: string; taste: string; areas: string[]; look?: Look; eats?: Taste }; email: string; followers: number; admin: boolean; following: string[]; up: string[]; been: string[]; saved: Record<'place' | 'list' | 'ask', { id: string; at: number; via?: string }[]>; notices: Notice[]; game: Game; reports: Reported[] }
+export type You = { me: { name: string; taste: string; areas: string[]; look?: Look; eats?: Taste }; email: string; followers: number; admin: boolean; following: string[]; up: string[]; thanked: string[]; been: string[]; saved: Record<'place' | 'list' | 'ask', { id: string; at: number; via?: string }[]>; notices: Notice[]; game: Game; reports: Reported[] }
 export type World = { people: Person[]; places: { id: string; name: string; area: string; cats: string[] }[]; asks: Ask[]; recs: Rec[]; lists: List[]; visits: Visit[]; comments: Comment[]; you?: You }
-export type Earned = { xp?: number; why?: Why; moments?: Moment[]; lost?: number }
-export type Shown = { level: number; name: string; badges: { id: BadgeId; at: number }[] }
+export type Earned = { counts?: boolean; why?: Why; moments?: Moment[]; moved?: Moved; lost?: number }
+export type Shown = { level: number; stamps: { id: StampId; at: number }[] }
 
 export class Failed extends Error { status: number; constructor(status: number, code: string) { super(code); this.status = status } }
 export async function call<T = Earned>(method: string, path: string, body?: unknown): Promise<T> {

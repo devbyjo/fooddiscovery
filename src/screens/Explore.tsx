@@ -4,13 +4,13 @@ import { findPlaces, norm } from '../lib/guess'
 import { plural, useStore, type Filters } from '../lib/store'
 import { Art, Dish } from '../components/Art'
 import { TALKED } from '../lib/buzz'
-import { AskRow, ListTile, Picture, PlaceRow } from '../components/posts'
+import { AskRow, ListTile, Picture, PlaceRow, SaveAct } from '../components/posts'
 import { PersonRow } from '../components/people'
 import { alike, answered, because, picks } from '../lib/taste'
 import { peek } from '../components/RouteSheet'
-import { QuestPeek } from '../components/progress'
+import { ChallengePeek } from '../components/progress'
 import { cn } from '../lib/cn'
-import { Button, Chip, Empty, LIT, Tabs } from '../components/ui'
+import { Avatar, Button, Chip, Empty, LIT, Tabs } from '../components/ui'
 
 function SearchBox() {
   const s = useStore(), f = s.filters
@@ -34,7 +34,9 @@ export function Explore() {
 function Browse() {
   const s = useStore(), open = (f: Filters) => { s.setFilters(f); peek() }
   const mine = s.joined && (answered(s.me.eats) || s.me.areas.length) ? picks(s.places, s.me.eats ?? { likes: [], with: [] }, s.me.areas, 8) : []
-  const tried = s.joined && s.progress.stage >= 3 ? AREAS.filter((a) => s.progress.areas.includes(a)) : []
+  const found = new Set(s.joined ? s.progress.finds.map((f) => f.area) : []), tried = AREAS.filter((a) => found.has(String(a)))
+  // tips from people whose food answers overlap with yours, one each, for places you haven't been to or saved
+  const same = s.joined ? s.recs.filter((r, i, all) => s.near.includes(r.by) && !s.beenTo(r.place).includes('you') && !s.isSaved('place', r.place) && !mine.some((m) => m.p.id === r.place) && all.findIndex((x) => x.place === r.place) === i).sort((a, b) => b.up - a.up).filter((r, i, all) => all.findIndex((x) => x.by === r.by) === i).slice(0, 6) : []
   const waiting = s.asks.filter((a) => a.by !== 'you' && !s.recs.some((r) => r.askId === a.id))
   const busy = [...s.asks].map((a) => ({ a, n: s.recs.filter((r) => r.askId === a.id).length + s.comments.filter((c) => c.on === a.id).length })).filter((x) => x.n > 1).sort((x, y) => y.n - x.n).slice(0, 3)
   return (
@@ -43,11 +45,13 @@ function Browse() {
       <a href="#buzz" className="group on-leaf mt-2.5 flex items-center gap-4 rounded-tile field-buzz py-3 pr-5 pl-3 text-on-sun"><Art name="buzz" className="size-20 shrink-0" /><span><span className="title block text-[22px] group-hover:underline">Buzzing around town</span><span className="mt-0.5 block text-[15px]">{s.place(TALKED[0].id).name}, {s.place(TALKED[1].id).name} and {TALKED.length - 2} more, named by people on X</span></span></a>
       {mine.length > 0 && <section aria-labelledby="mine"><div className="mt-11 mb-4 flex items-baseline justify-between gap-3"><h2 id="mine" className="display text-[26px]">Picked for you</h2><button type="button" onClick={() => s.setSheet({ kind: 'edit', id: 'taste' })} className="press rounded-ctl font-semibold text-leaf hover:underline">Change</button></div>
         <ul className="no-bar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5">{mine.map(({ p, why }) => <li key={p.id} className="w-50 shrink-0 snap-start"><a href={'#place-' + p.id} className="group block"><Picture place={p} className="aspect-[4/3]" /><span className="title mt-2.5 block text-lg group-hover:underline">{p.name}</span><span className="block text-[15px] text-soft">{because(why)}</span></a></li>)}</ul></section>}
-      <QuestPeek among={['hood', 'saver', 'gem', 'morning']} className="mt-8" />
+      {same.length > 1 && <section aria-labelledby="same"><h2 id="same" className="display mt-11 text-[26px]">Same taste as you</h2><p className="mt-1.5 mb-4 text-soft">Tips from people who like the food you like.</p>
+        <ul className="no-bar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5">{same.map((r) => { const p = s.place(r.place), w = s.person(r.by); return <li key={r.id} className="flex w-68 shrink-0 snap-start flex-col rounded-tile bg-panel p-4 pb-2"><a href={'#person-' + w.id} className="flex items-center gap-2.5 font-semibold hover:underline"><Avatar who={w} size={34} />{w.name}</a><a href={'#rec-' + r.id} className="group mt-3 block flex-1"><span className="title block text-xl group-hover:underline">{p.name}</span><span className="meta block">{p.area}</span><span className="voice mt-1.5 line-clamp-3">{r.text}</span></a><span className="mt-1"><SaveAct kind="place" id={p.id} name={p.name} via={r.id} /></span></li> })}</ul></section>}
+      <ChallengePeek among={['hood', 'saver', 'gem', 'cafes', 'newfood', 'trail']} className="mt-8" />
       <H>What's the occasion?</H>
       <ul className="grid grid-cols-2 gap-2.5 @xl:grid-cols-3">{(Object.keys(INTENTS) as Intent[]).map((k) => <li key={k}><button type="button" onClick={() => open({ good: k })} className="on-leaf group flex size-full flex-col overflow-hidden rounded-tile text-left text-on-sun" style={{ background: `var(--${INTENTS[k].tint})` }}><span className="title px-4 pt-3.5 text-[22px] group-hover:underline">{INTENTS[k].label}</span><span className="mx-auto block mt-2 h-28 w-full px-4 pb-4 @xl:h-32"><Dish kind={INTENTS[k].dish} /></span></button></li>)}</ul>
       <H>By area</H>
-      {s.joined && s.progress.stage >= 3 && <p className="-mt-3 mb-3 text-soft">{tried.length ? `You've tried ${tried.length} of ${AREAS.length}.${tried.length < AREAS.length ? ' New ones are where the surprises are.' : ' The whole city, well done.'}` : "Recommend or visit somewhere and it gets a tick."}</p>}
+      {tried.length > 0 && <p className="-mt-3 mb-3 text-soft">{tried.length < AREAS.length ? `You've eaten in ${tried.length} of ${AREAS.length}.` : "You've eaten in all of them."}</p>}
       <ul className="grid grid-cols-1 border-t border-line @xl:grid-cols-2 @xl:gap-x-8">{AREAS.map((a) => <li key={a} className="border-b border-line"><button type="button" onClick={() => open({ area: a })} className="flex h-14 w-full items-center justify-between gap-3 text-left hover:underline"><span className="title flex items-center gap-2 text-xl">{a}{tried.includes(a) && <CheckCircleIcon size={20} weight="fill" className="text-leaf" aria-label="tried" />}</span><span className="meta tabular-nums">{plural(s.places.filter((p) => p.area === a).length, 'place')}</span></button></li>)}</ul>
       <H>By kind</H>
       <div className="flex flex-wrap gap-2">{(Object.keys(CATS) as Cat[]).map((k) => <Chip key={k} onClick={() => open({ cat: k })}>{CATS[k]}</Chip>)}</div>

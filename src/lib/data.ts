@@ -35,7 +35,7 @@ export const DIETS = { all: 'I eat everything', egg: 'Vegetarian and eggs', veg:
 export const PRICE = ['', '₹', '₹₹', '₹₹₹']
 
 export type Place = { id: string; name: string; spot: string; area: Area; cats: Cat[]; cuisine: string; price?: 1 | 2 | 3; dish: DishKind; good: Intent[]; aka?: string[]; added?: boolean }
-export type Person = { id: string; name: string; area: Area; taste: string; tags: string[]; color: string; followers: number; look?: Look }
+export type Person = { id: string; name: string; area: Area; taste: string; tags: string[]; color: string; followers: number; look?: Look; /** From the server: their level, and whether you like the same food. */ level?: number; near?: boolean }
 type Base = { id: string; by: string; at: number; photo?: string }
 export type Ask = Base & { kind: 'ask'; title: string; body?: string; area?: Area; cat?: Cat; budget?: string }
 export type Rec = Base & { kind: 'rec'; place: string; been: boolean; text: string; tags: string[]; askId?: string; link?: string; up: number; upBeen: number }
@@ -43,7 +43,7 @@ export type List = Base & { kind: 'list'; title: string; desc: string; items: { 
 export type Verdict = 'loved' | 'fine' | 'no'
 export type Visit = Base & { kind: 'visit'; place: string; verdict: Verdict; text: string; via?: string }
 export type Post = Ask | Rec | List | Visit
-export type Comment = { id: string; on: string; by: string; text: string; at: number; parent?: string }
+export type Comment = { id: string; on: string; by: string; text: string; at: number; parent?: string; /** People who found it helpful. */ thanks?: number }
 /** `needs` ties a sample notice to something you saved, so nobody is told about saves they never made. */
 export type Notice = { needs?: ['place' | 'list' | 'ask', string]; id: string; type: 'answer' | 'follow' | 'agree' | 'visit' | 'comment'; by: string; to: string; line: string; quote?: string; at: number }
 
@@ -149,16 +149,16 @@ export const VISITS: Visit[] = [
 ]
 
 export const COMMENTS: Comment[] = [
-  { id: 'c1', on: 'a1', by: 'sneha', text: 'What time are your calls? That changes the answer.', at: ago(2.8 * H) },
+  { id: 'c1', on: 'a1', by: 'sneha', text: 'What time are your calls? That changes the answer.', at: ago(2.8 * H), thanks: 4 },
   { id: 'c2', on: 'a1', by: 'arjun', text: 'Three and four thirty. Both short.', at: ago(2.7 * H), parent: 'c1' },
   { id: 'c3', on: 'a1', by: 'nikhil', text: 'Following. I need this for Koramangala too.', at: ago(1 * H) },
-  { id: 'c4', on: 'a2', by: 'ananya', text: 'Weekday morning is a different world if they can wait till Monday.', at: ago(6 * H) },
+  { id: 'c4', on: 'a2', by: 'ananya', text: 'Weekday morning is a different world if they can wait till Monday.', at: ago(6 * H), thanks: 6 },
   { id: 'c5', on: 'a3', by: 'karthik', text: 'Is it an anniversary or just a Tuesday?', at: ago(22 * H) },
-  { id: 'c6', on: 'r10', by: 'karthik', text: 'And one khara bath to share. Do not skip it.', at: ago(10 * 60e3) },
+  { id: 'c6', on: 'r10', by: 'karthik', text: 'And one khara bath to share. Do not skip it.', at: ago(10 * 60e3), thanks: 3 },
   { id: 'c7', on: 'r12', by: 'divya', text: 'Going this weekend. Is it easy to get a seat?', at: ago(1.2 * D) },
-  { id: 'c8', on: 'r12', by: 'nikhil', text: 'If you are early. After one you are queueing.', at: ago(1.1 * D), parent: 'c7' },
+  { id: 'c8', on: 'r12', by: 'nikhil', text: 'If you are early. After one you are queueing.', at: ago(1.1 * D), parent: 'c7', thanks: 7 },
   { id: 'c9', on: 'l3', by: 'divya', text: 'Did this in one day. Skipped dinner. No regrets.', at: ago(2 * D) },
-  { id: 'c10', on: 'r14', by: 'ananya', text: 'The chutney really is the point.', at: ago(2.8 * D) },
+  { id: 'c10', on: 'r14', by: 'ananya', text: 'The chutney really is the point.', at: ago(2.8 * D), thanks: 5 },
 ]
 
 export const NOTICES: Notice[] = [

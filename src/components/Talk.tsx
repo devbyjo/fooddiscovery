@@ -5,7 +5,8 @@ import { placeInText } from '../lib/guess'
 import { reason } from '../lib/live'
 import { say, useStore, when } from '../lib/store'
 import { LIVE } from '../lib/live'
-import { A } from './posts'
+import { A, Helpful } from './posts'
+import { LevelMark } from './progress'
 import { Avatar, Button, Field } from './ui'
 
 /** Comments, one level deep. On a question, naming a place offers to turn it into a recommendation. */
@@ -14,8 +15,10 @@ export function Talk({ on, askId, title = 'Comments' }: { on: string; askId?: st
   const mine = s.comments.filter((c) => c.on === on), tops = mine.filter((c) => !c.parent).sort((a, b) => a.at - b.at)
   const spotted = askId && text.length > 5 ? placeInText(text, s.places) : undefined
   const post = () => { if (!text.trim()) return; s.gate(() => { const said = text; setText(''); s.addComment(on, said.trim(), reply?.id).then((win) => { setReply(undefined); say(reply ? 'Reply posted' : 'Comment posted', undefined, win) }, (e) => { setText(said); say(reason(e)) }) }) }
-  const row = (c: Comment, child?: boolean) => { const w = s.person(c.by); return (
-    <div className="flex gap-3"><Avatar who={w} size={child ? 30 : 36} /><div className="min-w-0 flex-1"><div><A to={'person-' + w.id} className="font-semibold">{w.name}</A> <span className="meta">{when(c.at)}</span></div><p className="[overflow-wrap:anywhere]">{c.text}</p>{!child && <button type="button" onClick={() => { setReply(c); document.getElementById('talk-' + on)?.focus() }} className="-ml-2 h-9 rounded-ctl px-2 text-[15px] font-semibold text-soft hover:bg-panel">Reply</button>}{LIVE && c.by !== 'you' && <button type="button" aria-label={`Report ${w.name}'s comment`} onClick={() => s.gate(() => s.setSheet({ kind: 'report', id: 'comments-' + c.id }))} className="h-9 rounded-ctl px-2 text-[15px] font-semibold text-soft hover:bg-panel">Report</button>}</div></div>) }
+  /** Said by enough people about what someone writes here, it becomes something worth knowing about them. */
+  const often = (id: string) => s.comments.filter((c) => c.by === id).reduce((n, c) => n + (c.thanks ?? 0), 0) >= 5
+  const row = (c: Comment, child?: boolean) => { const w = s.person(c.by), on = s.joined && s.thanked.includes(c.id); return (
+    <div className="flex gap-3"><Avatar who={w} size={child ? 30 : 36} /><div className="min-w-0 flex-1"><div><A to={'person-' + w.id} className="font-semibold">{w.name}</A> <LevelMark id={w.id} /> <span className="meta">{often(w.id) && 'often helpful · '}{when(c.at)}</span></div><p className="[overflow-wrap:anywhere]">{c.text}</p><div className="-mt-0.5 flex flex-wrap items-center gap-x-4"><Helpful small on={on} n={(c.thanks ?? 0) + (on ? 1 : 0)} mine={c.by === 'you'} what={`${w.name}'s comment`} onPress={() => s.thank(c.id)} />{!child && <button type="button" onClick={() => { setReply(c); document.getElementById('talk-' + on)?.focus() }} className="-ml-2 h-9 rounded-ctl px-2 text-[15px] font-semibold text-soft hover:bg-panel">Reply</button>}{LIVE && c.by !== 'you' && <button type="button" aria-label={`Report ${w.name}'s comment`} onClick={() => s.gate(() => s.setSheet({ kind: 'report', id: 'comments-' + c.id }))} className="h-9 rounded-ctl px-2 text-[15px] font-semibold text-soft hover:bg-panel">Report</button>}</div></div></div>) }
   return (
     <section aria-label={title}>
       <h2 className="title text-xl">{title}{mine.length > 0 && <span className="ml-2 font-normal text-soft tabular-nums">{mine.length}</span>}</h2>

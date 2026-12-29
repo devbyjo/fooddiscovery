@@ -5,8 +5,9 @@ import { PRICE, VERDICT, type Ask, type List, type Place, type Post, type Rec, t
 import { siteOf } from '../lib/buzz'
 import { LIVE } from '../lib/live'
 import { buzz } from '../lib/feel'
-import { go, plural, say, useStore, when } from '../lib/store'
+import { go, plural, useStore, when } from '../lib/store'
 import { Dish, Mood, TINT } from './Art'
+import { LevelMark } from './progress'
 import { Act, Avatar, Been, Button } from './ui'
 
 /** A member's photo when there is one, a drawing of the dish when there isn't. */
@@ -35,18 +36,23 @@ const Byline = ({ p, children, className, why }: { p: Post; children: ReactNode;
   return (
     <div className={cn('flex items-center gap-3', className)}>
       <a href={'#person-' + who.id} aria-label={who.name} className="rounded-full"><Avatar who={who} /></a>
-      <div className="min-w-0 leading-tight"><div className="truncate"><A to={'person-' + who.id} className="font-semibold">{who.name}</A> {children}</div><div className="mt-0.5 truncate text-[15px] opacity-70">{when(p.at)}{why && ' · ' + why}</div></div>
+      <div className="min-w-0 leading-tight"><div className="truncate"><A to={'person-' + who.id} className="font-semibold">{who.name}</A> <LevelMark id={who.id} /> {children}</div><div className="mt-0.5 truncate text-[15px] opacity-70">{when(p.at)}{why && ' · ' + why}</div></div>
     </div>
   )
 }
 
 export function SaveAct({ kind, id, name, via, tone }: { kind: 'place' | 'list' | 'ask'; id: string; name: string; via?: string; tone?: string }) {
   const s = useStore(), on = s.isSaved(kind, id)
-  return <Act label={(on ? 'Remove from saved: ' : 'Save ') + name} on={on} onClick={() => s.save(kind, id, via)} className={tone}><BookmarkSimpleIcon size={22} weight={on ? 'fill' : 'bold'} aria-hidden /><span className="max-[380px]:hidden">{on ? 'Saved' : 'Save'}</span></Act>
+  return <Act label={(on ? 'Remove from saved: ' : 'Save ') + name} on={on} onClick={() => s.save(kind, id, via)} className={tone}><span key={String(on)} className={on ? 'drop' : ''}><BookmarkSimpleIcon size={22} weight={on ? 'fill' : 'bold'} aria-hidden /></span><span className="max-[380px]:hidden">{on ? 'Saved' : 'Save'}</span></Act>
+}
+/** One kind of thanks, for tips and comments alike. It says how many people meant it. */
+export function Helpful({ on, n, mine, what, onPress, small }: { on: boolean; n: number; mine: boolean; what: string; onPress: () => void; small?: boolean }) {
+  if (mine) return n > 0 ? <span className="inline-flex h-11 items-center gap-1.5 text-[15px] font-medium text-soft tabular-nums"><ThumbsUpIcon size={small ? 18 : 22} aria-hidden />{plural(n, 'person', 'people')} found this helpful</span> : null
+  return <Act label={`Helpful: ${what}${n > 0 ? `. ${plural(n, 'person', 'people')} so far` : ''}`} on={on} onClick={() => { if (!on) buzz(12); onPress() }} className={cn('press', on && 'text-leaf', small && 'h-9')}><span key={String(on)} className={cn('relative', on && 'thumb')}><ThumbsUpIcon size={small ? 18 : 22} weight={on ? 'fill' : 'bold'} aria-hidden /></span>Helpful{n > 0 && <span className="inline-block overflow-hidden"><span key={n} className={cn('inline-block', on && 'roll')}>{n}</span></span>}</Act>
 }
 export function VoteAct({ rec }: { rec: Rec }) {
-  const s = useStore(), on = s.joined && s.up.includes(rec.id), n = rec.up + (on ? 1 : 0)
-  return <Act label={`Good call, ${n}`} on={on} disabled={rec.by === 'you'} onClick={() => { s.vote(rec.id); if (s.joined && !on) { buzz(10); say(`Good call. That moves ${s.person(rec.by).name.split(' ')[0]}'s tip up`) } }}><span key={String(on)} className={on ? 'pop' : ''}><ThumbsUpIcon size={22} weight={on ? 'fill' : 'bold'} aria-hidden /></span>{n > 0 && n}<span className="max-[430px]:hidden">Good call</span></Act>
+  const s = useStore(), on = s.joined && s.up.includes(rec.id)
+  return <Helpful on={on} n={rec.up + (on ? 1 : 0)} mine={rec.by === 'you'} what={s.place(rec.place).name} onPress={() => s.vote(rec.id)} />
 }
 const ShareAct = ({ to, tone }: { to: string; tone?: string }) => { const s = useStore(); return <Act label="Share" onClick={() => s.setSheet({ kind: 'share', id: to })} className={tone}><ShareFatIcon size={22} aria-hidden /></Act> }
 export const DeleteAct = ({ p, tone }: { p: Post; tone?: string }) => {

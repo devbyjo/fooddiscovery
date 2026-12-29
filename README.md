@@ -23,10 +23,10 @@ npm run build
 | `src/lib/look.ts`, `src/components/Character.tsx` | Avatar choices, and how the layers are stacked and cropped |
 | `src/lib/taste.ts` | Food answers, and how well a place or person fits them |
 | `src/lib/buzz.ts` | Places named outside Tindi, with the source and date of each mention. A snapshot, not live |
-| `src/game/rules.ts` | Every number behind XP, levels, streaks, quests and badges, and the wording when something earns nothing |
+| `src/game/rules.ts` | Every stamp, level and challenge, what each one asks for, and the wording when something doesn't count |
 | `src/game/engine.ts` | The rules at work, on a history that is only added to. Used by the app and the server |
 | `src/game/play.ts` | Turns posts, saves and visits into facts for the engine, and makes the sample histories |
-| `src/components/progress.tsx` | Every progress part: ring, bar, XP label, week, quest, badge, history, sheet |
+| `src/components/progress.tsx` | The Food Passport and everything around it: stamps, the reveal, levels, challenges, and the line after you post |
 | `server` | The API, sign-in and Postgres database behind the live version. `api/index.js` is this folder, bundled |
 | `src/lib/guess.ts` | Area and category detection, typo-tolerant place search, similar questions |
 | `src/lib/store.tsx` | All state and actions. Replace this file's saving with an API to go live |
@@ -68,7 +68,7 @@ Open http://localhost:8920. It starts a throwaway database and mail server; emai
 ## Tests
 
 ```
-node --test test/engine.test.ts   # the XP rules
+node --test test/engine.test.ts   # the passport rules
 cd server && npm test             # the API, on a real Postgres with real emails
 ```
 
@@ -86,10 +86,10 @@ Vercel runs `vercel.json`: it builds the app, prepares the database, and serves 
 
 ## How trust works
 
-- Clients say what happened. The server looks up everything that decides XP itself, and refuses requests that carry anything extra.
-- `xp_events` only grows. Deleting a post adds a line that takes its XP back. Totals, quest awards and badges are views or sums over it.
+- Clients say what happened. The server looks up everything that decides what counts itself, and refuses requests that carry anything extra.
+- `xp_events` only grows. Deleting a post adds a line that takes back what it counted for. Stamps and levels are worked out from it. The points in it only cap how much one day can count; nobody sees them.
 - Links and sessions are stored as fingerprints. Email addresses sit in their own table and are only ever sent to their owner.
-- Three reports hide a post until an admin decides. Deleting an account deletes the posts, photos and XP with it.
+- Three reports hide a post until an admin decides. Deleting an account deletes the posts, photos and passport with it.
 
 ## Not done yet
 

@@ -138,6 +138,26 @@
 .ribbon { transition: translate 460ms var(--ease-pop), scale 460ms var(--ease-pop); translate: 0 -10px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); }
 .ribbon[aria-pressed='true'] { translate: 0 0; }
 .ribbon:active { translate: 0 6px; }
+/* The passport. Paper stamps on a page; the ones still to come are only outlines */
+.stamp { container-type: inline-size; }
+:root { --dash: light-dark(#a8a4b8, #6f6983); }
+.stamp-paper { filter: drop-shadow(0 1px 1px rgb(32 32 43 / 0.22)) drop-shadow(0 3px 5px rgb(32 32 43 / 0.14)); }
+@media (prefers-color-scheme: dark) { :root:not([data-shade='light']) .dark-lift { filter: grayscale(1) brightness(1.7); } }
+:root[data-shade='dark'] .dark-lift { filter: grayscale(1) brightness(1.7); }
+/* A new one comes down hard, then the postmark lands on it */
+.slam { animation: slam 420ms cubic-bezier(0.3, 0, 0.2, 1) both; animation-delay: calc(180ms + var(--i, 0) * 240ms); }
+@keyframes slam { 0% { transform: scale(2.1) translateY(-26%); opacity: 0; } 45% { opacity: 1; } 62% { transform: scale(0.93); } 82% { transform: scale(1.03); } 100% { transform: none; } }
+.slam .postmark { animation: mark 260ms ease-out both; animation-delay: calc(640ms + var(--i, 0) * 240ms); }
+@keyframes mark { from { transform: scale(1.7); opacity: 0; } }
+.cheer { transform-origin: 50% 100%; animation: cheer 620ms var(--ease-pop) 560ms both; }
+@keyframes cheer { from { transform: translateY(34%) scale(0.86); } }
+/* Finding something helpful, saving something */
+.thumb { transform-origin: 20% 90%; animation: thumb 420ms var(--ease-pop); }
+@keyframes thumb { from { rotate: 26deg; scale: 0.7; } }
+.roll { animation: roll 260ms ease-out; }
+@keyframes roll { from { transform: translateY(100%); opacity: 0; } }
+.drop { animation: drop 380ms var(--ease-pop); }
+@keyframes drop { from { translate: 0 -9px; } }
 /* Progress fills once, from the left */
 .fill { transform-origin: 0 50%; transition: transform 600ms var(--ease-glide); }
 .skeleton { animation: breathe 1.2s ease-in-out infinite alternate; }

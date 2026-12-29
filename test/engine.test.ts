@@ -1,16 +1,16 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { audit, dayOf, fresh, judge, live, mondayOf, putBack, questsFor, read, record, runOf, setPace, startOf, takeBack, total, weekOf, type Action, type Game } from '../src/game/engine.ts'
-import { QUESTS } from '../src/game/rules.ts'
+import { audit, dayOf, fresh, judge, live, putBack, read, record, startOf, takeBack, swap, total, type Action, type Game } from '../src/game/engine.ts'
+import { CHALLENGES, LEVELS } from '../src/game/rules.ts'
 
-const MON = mondayOf(weekOf(dayOf(Date.UTC(2026, 11, 7, 6)))), at = (day: number, hour = 10) => startOf(MON + day) + hour * 36e5
+const MON = dayOf(Date.UTC(2026, 11, 7, 6)), at = (day: number, hour = 10) => startOf(MON + day) + hour * 36e5
 const AREAS = ['Indiranagar', 'Koramangala', 'Jayanagar', 'HSR Layout', 'Malleshwaram', 'Basavanagudi']
 let n = 0
 const NOTE = ['Order the crisp masala dosa and sit upstairs', 'Filter coffee here tastes strong and never sweet', 'Quiet corner tables with plug points near windows', 'Their mutton biryani finishes before two on Sundays', 'Ghee podi idli arrives soft, steaming and generous', 'Share the thin crust pizza, skip dessert entirely', 'Weekday mornings mean short queues and fresh vada', 'Garden seats stay cool even during April afternoons']
-const rec = (day: number, x: Partial<Extract<Action, { kind: 'rec' }>> = {}): Action => { n++; return { kind: 'rec', ref: 'r' + n, at: at(day), place: 'p' + n, area: AREAS[0], cats: ['breakfast'], text: NOTE[n % 8] + ' number' + n + ' item' + n * 7 + ' extra' + n * 3, been: true, sourced: false, knownBy: 9, ...x } }
-const save = (day: number, place: string): Action => ({ kind: 'save', ref: place, at: at(day), place, area: AREAS[0], cats: [], tip: true })
-const visit = (day: number, x = {}): Action => { n++; return { kind: 'visit', ref: 'v' + n, at: at(day), place: 'p' + n, area: AREAS[0], cats: [], text: 'Loved the food here', photo: 'ph' + n, ...x } }
-const good = (ref: string, by: string, day: number, x = {}): Action => ({ kind: 'endorsed', ref, at: at(day), by, self: false, accountDays: 40, traded: 0, asker: false, ...x })
+const rec = (day: number, x: Partial<Extract<Action, { kind: 'rec' }>> = {}): Action => { n++; return { kind: 'rec', ref: 'r' + n, at: at(day), place: 'p' + n, area: AREAS[0], cats: ['breakfast'], text: NOTE[n % 8] + ' number' + n + ' item' + n * 7 + ' extra' + n * 3, been: true, sourced: false, knownBy: 5, ...x } }
+const save = (day: number, place: string): Action => ({ kind: 'save', ref: place, at: at(day), place, area: AREAS[0], cats: [], tip: true, near: false })
+const visit = (day: number, x = {}): Action => { n++; return { kind: 'visit', ref: 'v' + n, at: at(day), place: 'p' + n, area: AREAS[0], cats: [], knownBy: 5, tip: false, text: 'Loved the food here', photo: 'ph' + n, ...x } }
+const good = (ref: string, by: string, day: number, x = {}): Action => ({ kind: 'endorsed', ref, at: at(day), by, self: false, accountDays: 40, traded: 0, ...x })
 const play = (g: Game, ...as: Action[]) => as.reduce((s, a) => { const r = record(s, a).game; assert.deepEqual(audit(r.log), []); return r }, g)
 const xp = (g: Game) => total(g.log)
 
@@ -50,45 +50,47 @@ test('daily limits hold, per kind and overall', () => {
   g = play(g, { kind: 'list', ref: 'l', at: at(0), places: ['a', 'b', 'c'] }, visit(0), visit(0)); assert.equal(xp(g), 150)
   assert.equal(record(g, rec(1)).xp >= 20, true, 'the next day starts fresh')
 })
-test('levels change at the right totals', () => {
-  let g = play(fresh('me'), ...Array.from({ length: 5 }, () => rec(0)), { kind: 'list', ref: 'l', at: at(0), places: ['a', 'b', 'c'] }); assert.equal(read(g, at(0)).level, 1)
-  const r = record(g, visit(0)); assert.equal(total(r.game.log), 150); assert.deepEqual(r.moments[0], { kind: 'level', level: 2 }); assert.equal(read(r.game, at(0)).name, 'Food Explorer'); assert.equal(read(r.game, at(0)).next!.left, 250)
-})
-test('a run survives rest days, then spares, then starts again without losing the best', () => {
-  let g = play(fresh('me'), save(0, 'a'), save(1, 'b')); const run = (d: number) => runOf(g, at(d, 20))
-  assert.equal(run(1).run, 2); assert.equal(run(4).run, 2, 'two rest days a week by default'); assert.equal(run(5).run, 0); assert.equal(run(5).last, 2)
-  g = play(g, save(4, 'c')); assert.deepEqual(run(4).days.map((d) => d.mark), ['done', 'done', 'rest', 'rest', 'done', 'ahead', 'ahead'])
-  let h = play(fresh('me'), ...[0, 1, 2, 3, 4, 5, 6].map((d) => save(d, 's' + d))); assert.equal(runOf(h, at(6)).spare, 1)
-  assert.equal(runOf(h, at(10)).run, 7, 'rest, rest, spare'); assert.equal(runOf(h, at(11)).run, 0); assert.equal(runOf(h, at(11)).best, 7)
-  h = setPace(fresh('me'), 3, at(0)); h = play(h, save(0, 'a')); assert.equal(runOf(h, at(5)).run, 1, 'an easy pace gives four rest days'); assert.equal(runOf(setPace(h, 7, at(5)), at(5)).pace, 3, 'changes wait for Monday')
-})
-test('a day turns over at midnight in Bengaluru', () => { assert.equal(dayOf(Date.UTC(2026, 11, 7, 18, 29)) + 1, dayOf(Date.UTC(2026, 11, 7, 18, 30))) })
-test('quests open on the third day, stay put all week and pay once', () => {
-  let g = play(fresh('me'), save(0, 'a'), save(1, 'b')); assert.equal(read(g, at(1)).quests.length, 0)
-  g = play(g, save(2, 'c')); const q = read(g, at(2)).quests; assert.equal(q.length, 3); assert.equal(new Set(q.map((x) => QUESTS[x.id].group)).size, 3)
-  g = play(g, ...Array.from({ length: 5 }, () => rec(3, { knownBy: 0, area: 'Hebbal' })), ...[1, 2, 3].map((i) => ({ kind: 'comment' as const, ref: 'c' + i, on: 'q' + i, at: at(4), alone: false, text: NOTE[i] + ' indeed' })), rec(5, { ask: 'a1' }), visit(5), visit(6), save(5, 'd'), save(5, 'e'), { kind: 'list', ref: 'l', at: at(5), places: ['a', 'b', 'c'] })
-  const end = read(g, at(6)); assert.deepEqual(end.quests.map((x) => x.id), q.map((x) => x.id)); assert.ok(end.quests.every((x) => x.done)); assert.equal(live(g.log).filter((e) => e.kind === 'quest').length, 3)
-  assert.notDeepEqual(questsFor(g, weekOf(MON) + 1).map((x) => x.id), q.map((x) => x.id)); assert.equal(read(g, at(7)).quests.some((x) => x.done), false)
-})
-test('every quest can be finished and all of them come round', () => { const seen = new Set<string>(); for (let w = 0; w < 12; w++) questsFor(fresh('u' + (w % 3)), weekOf(MON) + w).forEach((q) => seen.add(q.id)); assert.equal(seen.size, Object.keys(QUESTS).length) })
-test('badges count different places, areas and people', () => {
-  let g = play(fresh('me'), ...AREAS.slice(0, 5).map((area, i) => rec(i, { area, cats: ['coffee'], knownBy: 0 }))); const b = (id: string) => read(g, at(9)).badges.find((x) => x.id === id)!
-  assert.ok(b('first').at && b('scout').at && b('gem').at); assert.equal(b('coffee').n, 5); assert.equal(b('coffee').at, undefined)
-  g = play(g, ...Array.from({ length: 20 }, (_, i) => ({ kind: 'followed' as const, ref: 'v' + i, at: at(6 + (i >> 3)), by: 'u' + i, self: false, rec: 'r1' }))); assert.ok(b('hero').at); assert.equal(read(g, at(9)).impact.visits, 20)
-  const same = play(fresh('me'), ...Array.from({ length: 5 }, (_, i) => ({ kind: 'followed' as const, ref: 'w' + i, at: at(i), by: 'one', self: false, rec: 'r' + i }))); assert.equal(read(same, at(6)).impact.people, 1)
-})
-test('deleting takes XP, quests and badges back; undo returns them; nothing is erased', () => {
-  const a = rec(0); let g = play(fresh('me'), a); const size = g.log.length
-  g = takeBack(g, a.ref, at(0, 11)); assert.equal(xp(g), 0); assert.equal(read(g, at(0)).badges[0].at, undefined); assert.ok(g.log.length > size); assert.deepEqual(audit(g.log), [])
-  g = putBack(g, a.ref, at(0, 12)); assert.equal(xp(g), 20); assert.ok(read(g, at(0)).badges[0].at); assert.deepEqual(audit(g.log), [])
-  for (let i = 0; i < 4; i++) { const r = rec(0, { place: 'loop' }); g = play(g, r); g = takeBack(g, r.ref, at(0, 13 + i)) } assert.equal(xp(g), 20, 'post and delete gains nothing')
-})
 test('history replays to the same total, and tampering shows', () => {
   const as = [rec(0), save(0, 'q'), visit(1), rec(2), good('r', 'z', 2)]; const a = play(fresh('me'), ...as), b = play(fresh('me'), ...as); assert.deepEqual(a.log, b.log)
   const cheat = a.log.map((e, i) => (i ? e : { ...e, xp: 5000 })); assert.ok(audit(cheat).length); assert.ok(audit([...a.log, { ...a.log[0], id: 'e' + a.log.length }]).length)
 })
-test('things appear one step at a time and never vanish', () => {
-  let g = fresh('me'); assert.equal(read(g, at(0)).stage, 0); const a = save(0, 'a'); g = play(g, a); assert.equal(read(g, at(0)).stage, 1); g = play(g, save(0, 'b'), save(0, 'c')); assert.equal(read(g, at(0)).stage, 2)
-  g = play(g, save(1, 'd')); assert.equal(read(g, at(1)).stage, 3); g = play(g, save(2, 'e')); assert.equal(read(g, at(2)).stage, 4); g = play(g, save(4, 'f'), save(5, 'g')); assert.equal(read(g, at(5)).stage, 5); assert.equal(read(takeBack(g, a.ref, at(5)), at(5)).stage, 5)
-})
 test('looking at what something would earn changes nothing', () => { const g = play(fresh('me'), rec(0)), copy = structuredClone(g); judge(g.log, rec(1)); assert.deepEqual(g, copy) })
+test('levels ask for different things, and repeating one never gets you there', () => {
+  let g = play(fresh('me'), rec(0), visit(1), visit(2)); assert.equal(read(g).name, 'Food Scout'); assert.deepEqual(read(g).next!.needs.map((x) => x.id), ['finds', 'areas', 'gems'])
+  const same = play(fresh('me'), ...Array.from({ length: 40 }, (_, i) => save(i, 's' + i)), ...Array.from({ length: 9 }, (_, i) => rec(i * 2, { been: false, sourced: true }))); assert.equal(read(same).level, 1, 'saving and hearsay are not finds')
+  const r = record(play(g, visit(3), visit(3), visit(4, { area: AREAS[1], knownBy: 1 }), visit(5, { area: AREAS[1] })), visit(6, { area: AREAS[2], knownBy: 1 })); assert.ok(r.moments.some((m) => m.kind === 'level' && m.level === 3)); assert.equal(read(r.game).name, 'Hidden Gem Hunter')
+  assert.equal(LEVELS.length, 5)
+})
+test('stamps count different places, and say how close you are', () => {
+  let g = fresh('me'); const s = (id: string) => read(g).stamps.find((x) => x.id === id)!
+  const r = record(g, visit(0, { place: 'a', cats: ['coffee'] })); assert.ok(r.moments.some((m) => m.kind === 'stamp' && m.id === 'first')); assert.deepEqual([r.moved!.n, r.moved!.goal], [1, 2]); g = r.game
+  assert.equal(s('indiranagar').n, 1); g = play(g, visit(40, { place: 'a', cats: ['coffee'] })); assert.equal(s('indiranagar').at, undefined, 'the same place twice is one find'); assert.equal(read(g).nearest!.n, 1)
+  g = play(g, visit(41, { cats: ['cafes'] })); assert.ok(s('indiranagar').at && s('coffee').at); assert.equal(s('gem').at, undefined); g = play(g, visit(42, { knownBy: 2 })); assert.ok(s('gem').at)
+  g = play(g, ...[0, 1, 2].map((i) => visit(43 + i, { knownBy: 8 + i }))); assert.ok(s('fave').at)
+})
+test('ten people finding you helpful is ten people, not ten taps', () => {
+  let g = play(fresh('me'), ...Array.from({ length: 9 }, (_, i) => good('r' + i, 'u' + (i % 3), i))); assert.equal(read(g).stamps.find((x) => x.id === 'taste')!.n, 3); assert.equal(read(g).impact.people, 3)
+  g = play(g, ...Array.from({ length: 5 }, (_, i) => ({ kind: 'thanked' as const, ref: 'c1', at: at(i), by: 'w' + i, self: false, accountDays: 9, traded: 0 }))); assert.ok(read(g).stamps.find((x) => x.id === 'company')!.at)
+  assert.equal(record(g, { kind: 'thanked', ref: 'c1', at: at(9), by: 'me', self: true, accountDays: 9, traded: 0 }).why, 'self')
+})
+test('a trail counts once, and only when it is not your own', () => {
+  const t = (own: boolean): Action => ({ kind: 'trail', ref: 'l1', at: at(1), places: ['a', 'b', 'c'], own }); let g = play(fresh('me'), visit(0, { place: 'a' }), visit(0, { place: 'b' }), visit(1, { place: 'c', ref: 'last' }))
+  assert.equal(record(g, t(true)).why, 'self'); g = play(g, t(false)); assert.ok(read(g).stamps.find((x) => x.id === 'trail')!.at); assert.equal(record(g, t(false)).why, 'repeat')
+  g = takeBack(g, 'last', at(2)); assert.equal(read(g).stamps.find((x) => x.id === 'trail')!.at, undefined); assert.deepEqual(audit(g.log), [])
+})
+test('challenges wait as long as it takes, then the next one steps in', () => {
+  let g = fresh('u1'); const first = read(g).challenges; assert.equal(new Set(first.map((c) => CHALLENGES[c.id].group)).size, 3); assert.deepEqual(read(play(g, save(0, 'a'))).challenges.map((c) => c.id), first.map((c) => c.id))
+  const doIt = (d: number): Action[] => [visit(d, { cats: ['cafes', ['bakery', 'meals', 'street', 'dessert'][d % 4]], area: AREAS[d % 6], knownBy: 1, tip: true }), rec(d, { ask: 'q' + d, area: AREAS[(d + 1) % 6], cats: [['pubs', 'breakfast', 'western'][d % 3]] }), { ...save(d, 'n' + d), near: true } as Action, { kind: 'list', ref: 'l' + d, at: at(d), places: ['x' + d, 'y' + d, 'z' + d] }, { kind: 'trail', ref: 't' + d, at: at(d), places: ['a', 'b', 'c'], own: false }]
+  const seen = new Set<string>(); for (let u = 0; u < 9; u++) { g = fresh('u' + u); for (let d = 0; d < 30; d++) for (const x of doIt(d)) { g = play(g, x); read(g).challenges.forEach((c) => { seen.add(c.id); assert.ok(c.n < c.goal) }) } }
+  assert.deepEqual(Object.keys(CHALLENGES).filter((c) => !seen.has(c)), [], 'every challenge comes round and can be finished'); assert.ok(read(g).stamps.find((x) => x.id === 'spree')!.at)
+})
+test('a challenge can be swapped, and what you did still counts', () => {
+  let g = play(fresh('u1'), visit(0, { cats: ['cafes'] })); const was = read(g).challenges[0].id; g = swap(g, 0); assert.notEqual(read(g).challenges[0].id, was); assert.equal(read(g).challenges[1].id, read(play(fresh('u1'))).challenges[1].id)
+  for (let i = 0; i < 8 && read(g).challenges[0].id !== 'cafes'; i++) g = swap(g, 0); assert.equal(read(g).challenges[0].n, 1)
+})
+test('deleting takes stamps and levels back; undo returns them; nothing is erased', () => {
+  const a = visit(0); let g = play(fresh('me'), a); const size = g.log.length
+  g = takeBack(g, a.ref, at(0, 11)); assert.equal(xp(g), 0); assert.equal(read(g).got, 0); assert.ok(g.log.length > size); assert.deepEqual(audit(g.log), [])
+  g = putBack(g, a.ref, at(0, 12)); assert.equal(xp(g), 20); assert.equal(read(g).got, 1); assert.deepEqual(audit(g.log), [])
+  for (let i = 0; i < 4; i++) { const r = rec(0, { place: 'loop' }); g = play(g, r); g = takeBack(g, r.ref, at(0, 13 + i)) } assert.equal(xp(g), 20, 'post and delete gains nothing'); assert.equal(read(g).finds.length, 1)
+})

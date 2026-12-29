@@ -1,181 +1,248 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
-import { CheckIcon, LockSimpleIcon, XIcon } from '@phosphor-icons/react'
+import { Dialog } from '@base-ui/react/dialog'
+import { ArrowsClockwiseIcon, CaretRightIcon, CheckIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from '../lib/cn'
-import type { Person } from '../lib/data'
+import type { Person, Place } from '../lib/data'
+import { buzz } from '../lib/feel'
 import { call, LIVE, type Shown } from '../lib/live'
-import { go, plural, useStore, when, type Win as Earned } from '../lib/store'
-import { read, type Entry, type Progress } from '../game/engine'
+import { match } from '../lib/taste'
+import { go, onReveal, plural, useStore, when, type News, type Win as Earned } from '../lib/store'
+import { fills, rare, read, type Challenge, type Moved, type Progress } from '../game/engine'
 import { fromPosts, type Win } from '../game/play'
-import { BADGES, DAY_LIMIT, LEVELS, PER_DAY, QUESTS, QUEST_XP, RUN, WHY, XP, type BadgeId, type QuestId, type Why } from '../game/rules'
-import { Art } from './Art'
-import { Button, Chip, Sheet, Tabs } from './ui'
+import { CHALLENGES, LEVELS, MEASURE, PAGES, STAMPS, WHY, stamp, type ChallengeId, type Measure, type StampId, type Why } from '../game/rules'
+import { Art, type ArtName } from './Art'
+import { Character, lookOf } from './Character'
+import { Button, Sheet } from './ui'
 
-/* The quiet layer: XP, levels, runs, quests, badges and who you helped. Built from these few parts, everywhere. */
+/* The quiet layer: a Food Passport, five levels and a few challenges. Built from these parts, everywhere. */
 
-export const Xp = ({ n, className }: { n: number; className?: string }) => <span className={cn('inline-flex h-7 shrink-0 items-center rounded-ctl bg-[#9addb9] px-2.5 text-[14px] leading-none font-bold whitespace-nowrap text-[#20202b] tabular-nums', className)}>{n < 0 ? '\u2212' : '+'}{Math.abs(n)} XP</span>
 export const Bar = ({ part, label, className }: { part: number; label: string; className?: string }) => (
   <span role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(part * 100)} className={cn('block h-2 overflow-hidden rounded-ctl bg-line', className)}><span className="fill block size-full rounded-ctl bg-(--fill)" style={{ transform: `scaleX(${part > 0 ? Math.max(0.03, part) : 0})` }} /></span>
 )
 /** Goes round your face on the map. The only sign of progress there. */
 export const Ring = ({ part }: { part: number }) => <svg viewBox="0 0 60 60" aria-hidden className="pointer-events-none absolute inset-0 size-full -rotate-90"><circle cx="30" cy="30" r="28" fill="none" stroke="var(--line)" strokeWidth="3.5" /><circle cx="30" cy="30" r="28" fill="none" stroke="var(--fill)" strokeWidth="3.5" strokeLinecap="round" pathLength={100} strokeDasharray={`${Math.max(2, part * 100)} 100`} /></svg>
-export const useLevel = () => { const { progress: p } = useStore(); return p.next ? `${p.next.left} XP to ${p.next.name}` : "That's the top level" }
+const day = (at: number, o: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }) => new Date(at).toLocaleDateString('en-IN', o)
 
-/** Next to the button while posting: what it earns, or what would make it earn. */
-export function Worth({ w }: { w?: { xp: number; why?: Why } }) { return w && w.xp > 0 ? <Xp n={w.xp} /> : null }
-export const worthNote = (w?: { xp: number; why?: Why }) => (w && !w.xp && w.why ? WHY[w.why] : undefined)
-
-/** Said once, where the new thing is, then gone. */
-function Intro({ id, children }: { id: string; children: ReactNode }) {
-  const s = useStore(); const key = `${s.show ?? ''}intro-${id}`; if (s.seen.includes(key)) return null
-  return <p className="mb-3 flex items-start gap-2 text-[15px] text-soft"><span className="flex-1">{children}</span><button type="button" onClick={() => s.patch((p) => ({ seen: [...p.seen, key] }))} className="-my-2 -mr-2 h-10 shrink-0 rounded-ctl px-2.5 font-semibold text-leaf hover:underline">Got it</button></p>
+// ---- the stamp
+/** A 100 by 120 sheet of paper with holes punched along every edge. */
+const EDGE = (() => {
+  const side = (n: number, dx: number, dy: number, len: number) => { const r = 2.6, gap = (len - n * 2 * r) / (n + 1); return Array.from({ length: n }, () => `l${dx * gap} ${dy * gap}a${r} ${r} 0 0 0 ${dx * 2 * r} ${dy * 2 * r}`).join('') + `l${dx * gap} ${dy * gap}` }
+  return `M0 0${side(11, 1, 0, 100)}${side(13, 0, 1, 120)}${side(11, -1, 0, 100)}${side(13, 0, -1, 120)}z`
+})()
+/** The cancellation mark that lands on a stamp when it's yours. */
+const Postmark = ({ at, className }: { at: number; className?: string }) => (
+  <svg viewBox="0 0 150 80" aria-hidden className={cn('absolute text-[#20202b] opacity-55 mix-blend-multiply', className)} fill="none" stroke="currentColor" strokeWidth="2.6">
+    <circle cx="40" cy="40" r="35" /><circle cx="40" cy="40" r="26" strokeWidth="1.6" /><path d="M78 22q9-7 18 0t18 0t18 0t18 0M80 34q9-7 18 0t18 0t18 0t18 0M80 46q9-7 18 0t18 0t18 0t18 0M78 58q9-7 18 0t18 0t18 0t18 0" strokeWidth="2.2" />
+    <text x="40" y="39" textAnchor="middle" fill="currentColor" stroke="none" className="title" fontSize="15">{day(at, { day: 'numeric' })}</text><text x="40" y="53" textAnchor="middle" fill="currentColor" stroke="none" className="title" fontSize="12">{day(at, { month: 'short' }).toUpperCase()}</text>
+  </svg>
+)
+export function StampArt({ id, at, className, named, slam, i = 0 }: { id: StampId; at?: number; className?: string; named?: boolean; slam?: boolean; i?: number }) {
+  const s = stamp(id)
+  return (
+    <span aria-hidden className={cn('stamp relative block aspect-[5/6] shrink-0', slam && 'slam', className)} style={{ '--i': i } as CSSProperties}>
+      <svg viewBox="0 0 100 120" preserveAspectRatio="none" className={cn('absolute inset-0 size-full overflow-visible', at && 'stamp-paper')}><path d={EDGE} fill={at ? '#fffdf7' : 'transparent'} stroke={at ? 'none' : 'var(--dash)'} strokeWidth="1.4" strokeDasharray={at ? undefined : '3.4 2.6'} /></svg>
+      <span className={'absolute inset-x-[9%] inset-y-[7.5%] overflow-hidden rounded-[3px]'} style={{ background: at ? `var(--${s.tint})` : undefined }}>
+        <Art name={s.art as ArtName} className={cn('absolute inset-x-[8%] w-[84%]', !at && 'opacity-30 grayscale dark-lift', named ? 'top-[7%] h-[66%]' : 'top-[10%] h-[80%]')} />
+        {named && <span className={cn('title absolute inset-x-[5%] bottom-[5.5%] text-center text-[10.5cqw] leading-none', at ? 'text-[#20202b]' : 'text-soft')}>{s.name}</span>}
+      </span>
+      {at && <Postmark at={at} className="postmark top-[2%] -right-[12%] w-[72%] rotate-[14deg]" />}
+    </span>
+  )
+}
+/** One in the passport, with its name and how far along it is. */
+function StampButton({ x, i }: { x: Progress['stamps'][number]; i: number }) {
+  const s = useStore(), t = stamp(x.id)
+  return <button type="button" onClick={() => s.setSheet({ kind: 'stamp', id: x.id })} aria-label={`${t.name} stamp, ${x.at ? `collected ${day(x.at)}` : `${x.n} of ${x.goal}`}`} className="press grid w-full justify-items-center gap-2 rounded-tile text-center"><StampArt id={x.id} at={x.at} className={cn('w-[88%]', x.at && (i % 3 === 0 ? '-rotate-2' : i % 3 === 1 ? 'rotate-1' : '-rotate-1'))} /><span className={cn('text-[15px] leading-tight font-semibold', !x.at && 'text-soft')}>{t.name}{!x.at && <span className="block font-medium tabular-nums">{x.n} of {x.goal}</span>}</span></button>
 }
 
-const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'], FULL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-const SAY = { done: 'found something', rest: 'rest day', spare: 'spare day used', missed: 'nothing', today: 'today', ahead: 'still to come', none: 'nothing' }
-function Week({ run }: { run: Progress['run'] }) {
-  return <ol className="flex justify-between gap-1" aria-label="This week">{run.days.map((d, i) => <li key={d.day} className="grid justify-items-center gap-1 text-[13px] leading-none font-semibold text-soft"><span className="sr-only">{FULL[i]}, {SAY[d.mark]}</span><span aria-hidden>{DAYS[i]}</span>
-    <span aria-hidden className={cn('grid size-8 place-items-center rounded-full', d.mark === 'done' ? 'gloss teal' : d.mark === 'today' ? 'border-[2.5px] border-[#58c6d5]' : d.mark === 'rest' || d.mark === 'spare' ? 'bg-line' : 'border-2 border-line')}>{d.mark === 'done' ? <CheckIcon size={16} /> : d.mark === 'rest' || d.mark === 'spare' ? <span className="h-0.75 w-3 rounded-full bg-soft" /> : null}</span></li>)}</ol>
+// ---- what just moved, said in one line
+export const movedName = (m: Moved) => (m.kind === 'stamp' ? `${stamp(m.id).name} stamp` : CHALLENGES[m.id].name)
+/** Under the message after a post, save or visit. */
+export function Moment({ win }: { win: Earned }) {
+  const c = win.moments.find((m) => m.kind === 'challenge'), m = win.moved
+  if (c) return <Line art={<span className="gloss teal grid size-full place-items-center rounded-full"><CheckIcon size={22} /></span>} a={`${CHALLENGES[c.id].name}, done`} b="A new challenge is waiting in your passport" />
+  if (!m) return null
+  return <Line art={m.kind === 'stamp' ? <StampArt id={m.id} className="mx-auto w-9 [--dash:#ffffff]" /> : <Art name="st-chilli" />} a={movedName(m)} b={<span className="mt-1 flex items-center gap-2.5"><Bar part={m.n / m.goal} label={`${movedName(m)}: ${m.n} of ${m.goal}`} className="max-w-40 flex-1 bg-white/25 [&>span]:bg-[#9addb9]" /><span className="font-semibold tabular-nums">{m.n} of {m.goal}</span></span>} />
 }
-function runLine(r: Progress['run']) {
-  if (!r.run) return r.last ? `Your last streak was ${plural(r.last, 'day')}. A new one starts whenever you do.` : 'One find or tip a day keeps it going.'
-  if (r.today) return r.next ? `${plural(r.next - r.run, 'more day')} to ${r.next}` : `Your best is ${r.best}`
-  return r.lastCall ? 'One small thing today keeps it going' : r.restLeft ? `${plural(r.restLeft, 'rest day')} left this week` : `${plural(r.spare, 'spare day')} saved up`
+const Line = ({ art, a, b }: { art: ReactNode; a: string; b: ReactNode }) => <span className="flex items-center gap-3 border-t border-white/12 pt-2 pr-3 pb-2"><span className="pop size-11 shrink-0">{art}</span><span className="min-w-0 flex-1"><span className="block leading-5 font-semibold">{a}</span><span className="block text-[15px]">{b}</span></span></span>
+export type Preview = { counts: boolean; why?: Why; moments: News['moments']; moved?: Moved }
+/** Next to the button while posting: what it counts towards, or what would make it count. */
+export function worthNote(w?: Preview) {
+  if (!w) return; if (!w.counts) return w.why && WHY[w.why]
+  const done = w.moments.find((m) => m.kind === 'stamp') ?? w.moments.find((m) => m.kind === 'challenge')
+  return done ? (done.kind === 'stamp' ? `This completes your ${stamp(done.id).name} stamp` : `This completes ${CHALLENGES[done.id as ChallengeId].name}`) : w.moved && `Counts towards ${w.moved.kind === 'stamp' ? `your ${movedName(w.moved)}` : movedName(w.moved)}`
 }
 
-export function QuestRow({ q, on }: { q: Progress['quests'][number]; on?: boolean }) {
-  const k = QUESTS[q.id]
-  return <div className="flex items-center gap-3.5"><div className="min-w-0 flex-1"><p className={cn('title', on ? 'text-xl' : 'text-lg')}>{k.name}</p><p className="mt-0.5 text-[15px]">{k.line(q.goal)}</p>{!q.done && <div className="mt-2 flex items-center gap-2.5"><Bar part={q.n / q.goal} label={`${k.name}: ${q.n} of ${q.goal}`} className="flex-1" /><span className="text-[14px] font-semibold tabular-nums">{q.n} of {q.goal}</span></div>}</div>{q.done ? <span className="gloss teal inline-flex h-8 items-center gap-1 rounded-ctl px-3 text-[15px] font-semibold"><CheckIcon size={16} aria-hidden />Done</span> : <Xp n={QUEST_XP} />}</div>
+// ---- the reveal: new stamps, then a new level. Only ever after something you did.
+export function Reveal() {
+  const s = useStore(), [x, set] = useState<News | null>(null), [open, setOpen] = useState(false), [page, setPage] = useState(0)
+  useEffect(() => onReveal((n) => { s.patch((p) => ({ seen: [...new Set([...p.seen, ...n.moments.flatMap((m) => (m.kind === 'stamp' ? 'g-stamp:' + m.id : m.kind === 'level' ? 'g-level' + m.level : []))])] })); setTimeout(() => { set(n); setPage(0); setOpen(true) }, 420) }), [])
+  const stamps = x?.moments.filter((m) => m.kind === 'stamp') ?? [], level = x?.moments.find((m) => m.kind === 'level')?.level, last = page === 1 || !stamps.length || !level, showLevel = !!level && (page === 1 || !stamps.length), look = lookOf(s.person('you'))
+  useEffect(() => { if (open) { const t = setTimeout(() => buzz(showLevel ? [10, 60, 20] : [0, 26, 60, 12]), 260); return () => clearTimeout(t) } }, [open, page])
+  if (!x) return null
+  const won = (id: StampId) => { const t = stamp(id), at = s.progress.finds.filter((f) => fills(id, f)).slice(0, 2).map((f) => s.place(f.place).name); return t.won ?? (at.length ? at.join(' and ') : t.line) }
+  const three = stamps.slice(0, 3), to = LEVELS[level ?? 0]
+  return (
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Portal><Dialog.Backdrop className="backdrop fixed inset-0 z-60 bg-[rgb(24_22_31/0.91)]" />
+        <Dialog.Popup data-sheet finalFocus={() => document.getElementById('main')} className="backdrop fixed inset-0 z-60 grid place-items-center overflow-y-auto p-6 text-center text-white outline-none" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false) }}>
+          {x.action && <Dialog.Close aria-label="Close" className="press absolute top-[max(12px,env(safe-area-inset-top))] right-3 grid size-12 place-items-center rounded-full bg-white/14 hover:bg-white/22"><XIcon size={21} aria-hidden /></Dialog.Close>}
+          <div key={page} className="w-full max-w-90">
+            {page === 0 && <p className="mx-auto mb-6 flex w-fit items-center gap-2 rounded-ctl bg-white/14 px-4 py-2 text-[15px] font-medium"><CheckIcon size={17} aria-hidden className="text-[#9addb9]" />{x.title}</p>}
+            {showLevel ? <><Art name={`level-${level}`} className="pop mx-auto h-40 w-auto" /><p className="mt-6 font-semibold">New level</p><Dialog.Title className="display mt-1 text-[40px]">{LEVELS[level - 1].name}</Dialog.Title><Dialog.Description className="mt-3 text-lg">{LEVELS[level - 1].line}.{to ? ` Next is ${to.name}.` : ' There is nothing above this.'}</Dialog.Description></>
+              : <><div className="relative mx-auto flex h-82 items-end justify-center">
+                <span className="cheer absolute bottom-46 left-1/2 block w-42 -translate-x-1/2"><Character big look={{ ...look, mood: 'happy' }} /></span>
+                {three.map((m, i) => <StampArt key={m.id} id={m.id} at={Date.now()} named slam i={i} className={cn(three.length === 1 ? 'w-44' : 'w-35', three.length > 1 && (i ? '-ml-9 rotate-6' : '-rotate-6'), three.length === 3 && i === 1 && 'z-10 rotate-0')} />)}</div>
+              <p className="mt-7 font-semibold">{stamps.length > 1 ? `${stamps.length} new stamps` : 'New stamp'}</p><Dialog.Title className="display mt-1 text-[36px]">{stamps.length > 1 ? stamps.map((m) => stamp(m.id).name).join(' and ') : stamp(three[0].id).name}</Dialog.Title><Dialog.Description className="mt-3 text-lg">{stamps.length > 1 ? `${s.progress.got} of ${s.progress.stamps.length} in your passport.` : won(three[0].id) + (stamp(three[0].id).won ? '.' : '')}</Dialog.Description></>}
+            <div className="mt-7 flex flex-wrap justify-center gap-2.5">{last ? <><Button look="light" onClick={() => { setOpen(false); go('passport') }}>Open passport</Button>{x.action ? <Button look="glass" onClick={() => { setOpen(false); x.action!.run() }}>{x.action.label}</Button> : <Button look="glass" onClick={() => setOpen(false)}>Carry on</Button>}</> : <Button look="light" onClick={() => setPage(1)}>There's more</Button>}</div>
+          </div>
+        </Dialog.Popup></Dialog.Portal>
+    </Dialog.Root>
+  )
 }
-const ends = (n: number) => (n === 1 ? 'Ends tonight' : `${n} days left`)
-/** Where to go to get on with a quest. */
-function useStart() {
+
+// ---- challenges
+/** Where to go to get on with one. */
+export function useStart() {
   const s = useStore()
-  return (id: QuestId) => {
-    const open = s.asks.find((a) => a.by !== 'you' && !s.recs.some((r) => r.askId === a.id && r.by === 'you'))
-    if (id === 'guru' || id === 'gem' || id === 'morning') return s.openComposer({ kind: 'rec' })
+  return (id: ChallengeId) => {
+    const ask = s.asks.find((a) => a.by !== 'you' && !s.recs.some((r) => r.askId === a.id && r.by === 'you')), went = s.saved.place.find((x) => !s.visits.some((v) => v.by === 'you' && v.place === x.id))
+    if (id === 'sharer') return s.openComposer({ kind: 'rec' })
     if (id === 'curator') return s.openComposer({ kind: 'list' })
-    if ((id === 'helper' || id === 'talker') && open) return go('ask-' + open.id)
-    if (id === 'hood') { const a = [...new Set(s.places.map((p) => p.area))].find((x) => !s.progress.areas.includes(x)); s.setFilters({ area: a, tab: 'places' }) } else s.setFilters({})
-    go('explore')
+    if (id === 'visits' && went) return s.openComposer({ kind: 'visit', placeId: went.id, via: went.via })
+    if (id === 'helper' && ask) return go('ask-' + ask.id)
+    if (id === 'trail') return go('lists')
+    if (id === 'saver' && !s.me.eats?.likes.length) return s.setSheet({ kind: 'edit', id: 'taste' })
+    const areas = new Set(s.progress.finds.map((f) => f.area))
+    s.setFilters(id === 'cafes' ? { cat: 'cafes', tab: 'places' } : id === 'hood' ? { area: ['HSR Layout', 'Malleshwaram', 'Jayanagar', 'Basavanagudi', 'Indiranagar', 'Koramangala', 'Central Bengaluru'].find((a) => !areas.has(a)), tab: 'places' } : {}); go('explore')
   }
 }
-/** One quest, tucked between posts. It can be hidden for the week. */
-export function QuestPeek({ among, className }: { among?: QuestId[]; className?: string }) {
-  const s = useStore(), start = useStart(), p = s.progress, key = `${s.show ?? ''}quest-off-${p.run.days[0].day}`
-  const q = p.quests.filter((x) => !x.done && (!among || among.includes(x.id))).sort((a, b) => b.n / b.goal - a.n / a.goal)[0]
-  if (!q || !s.joined || s.seen.includes(key)) return null
+const GO: Partial<Record<ChallengeId, string>> = { sharer: 'Recommend a place', curator: 'Start a collection', helper: 'See a question', trail: 'Pick a trail', visits: 'Share a visit', saver: 'Find tips' }
+function ChallengeRow({ c }: { c: Challenge }) {
+  const k = CHALLENGES[c.id]
+  return <div><p className="title text-lg">{k.name}</p><p className="mt-0.5 text-[15px]">{k.line(c.goal)}</p>{c.goal > 1 && <div className="mt-2 flex items-center gap-2.5"><Bar part={c.n / c.goal} label={`${k.name}: ${c.n} of ${c.goal}`} className="flex-1" /><span className="text-[14px] font-semibold tabular-nums">{c.n} of {c.goal}</span></div>}</div>
+}
+export function Challenges() {
+  const s = useStore(), start = useStart(), p = s.progress
+  return <section className="mt-10" aria-labelledby="challenges"><h2 id="challenges" className="display text-[26px]">Something to try</h2><p className="mt-1.5 text-soft">No deadlines. Swap any that don't suit you.{p.done > 0 && ` ${plural(p.done, 'challenge')} done so far.`}</p>
+    <ul className="mt-4 grid gap-2.5">{p.challenges.map((c) => <li key={c.group + c.id} className="rounded-tile bg-panel p-4"><ChallengeRow c={c} /><div className="mt-3.5 flex gap-2"><Button look="light" small className="bg-bg text-ink hover:bg-line" onClick={() => start(c.id)}>{GO[c.id] ?? 'Find places'}</Button><Button look="plain" small aria-label={`Swap ${CHALLENGES[c.id].name} for another`} onClick={() => s.swap(c.group)}><ArrowsClockwiseIcon size={17} aria-hidden />Swap</Button></div></li>)}</ul></section>
+}
+/** One challenge, tucked between posts. It can be put away. */
+export function ChallengePeek({ among, className }: { among?: ChallengeId[]; className?: string }) {
+  const s = useStore(), start = useStart(), p = s.progress, off = (c: Challenge) => `${s.show ?? ''}try-${c.group}${c.k}${c.id}`
+  const c = p.started && s.joined ? p.challenges.filter((x) => (!among || among.includes(x.id)) && !s.seen.includes(off(x))).sort((a, b) => b.n / b.goal - a.n / a.goal)[0] : undefined
+  if (!c) return null
+  return <section aria-label="Something to try" className={cn('rounded-tile bg-panel p-4', className)}><div className="-mt-2 mb-1 flex items-center justify-between"><p className="meta">Something to try</p><button type="button" aria-label="Put this away" onClick={() => s.patch((x) => ({ seen: [...x.seen, off(c)] }))} className="-mr-2 grid size-10 place-items-center rounded-ctl text-soft hover:bg-line"><XIcon size={17} aria-hidden /></button></div><ChallengeRow c={c} /><Button look="light" small className="mt-3.5 bg-bg text-ink hover:bg-line" onClick={() => start(c.id)}>{GO[c.id] ?? 'Find places'}</Button></section>
+}
+
+// ---- levels
+const need = (x: { id: Measure; n: number; goal: number }) => MEASURE[x.id](x.goal)
+/** The one thing closest to done on the way to the next level. */
+const closest = (p: Progress) => p.next?.needs.filter((x) => x.n < x.goal).sort((a, b) => b.n / b.goal - a.n / a.goal)[0]
+/** Next to a name, once someone is past the first level. */
+export function LevelMark({ id, className }: { id: string; className?: string }) {
+  const s = useStore(), l = s.levels[id] ?? 1; if (l < 2) return null
+  return <span title={LEVELS[l - 1].name} className={cn('inline-block h-4.5 w-6 translate-y-0.5', className)}><Art name={`level-${l}`} alt={LEVELS[l - 1].name} /></span>
+}
+export function LevelSheet({ close }: { close: () => void }) {
+  const s = useStore(), p = s.progress
   return (
-    <section aria-label="This week's quest" className={cn('rounded-tile bg-panel p-4', className)}>
-      <div className="-mt-2 mb-1 flex items-center justify-between"><p className="meta">This week · {ends(p.questEnds)}</p><button type="button" aria-label="Hide quests until Monday" onClick={() => s.patch((x) => ({ seen: [...x.seen, key] }))} className="-mr-2 grid size-10 place-items-center rounded-ctl text-soft hover:bg-line"><XIcon size={17} aria-hidden /></button></div>
-      <QuestRow q={q} on /><Button look="light" small className="mt-3.5 bg-bg text-ink hover:bg-line" onClick={() => start(q.id)}>{q.n ? 'Carry on' : 'Have a go'}</Button>
-    </section>
-  )
-}
-export function Quests() {
-  const s = useStore(), p = s.progress; if (!s.joined || !p.quests.length) return null
-  return <section className="mt-7" aria-labelledby="quests"><div className="mb-3 flex items-baseline justify-between"><h2 id="quests" className="title text-xl">This week's quests</h2><span className="meta">{ends(p.questEnds)}</span></div><Intro id="quests">Three small ideas every Monday. Do them, or don't. Nothing is lost.</Intro><ul className="grid gap-4 rounded-tile bg-panel p-4">{p.quests.map((q) => <li key={q.id}><QuestRow q={q} /></li>)}</ul></section>
-}
-
-type B = { id: BadgeId; n: number; goal: number; at?: number }
-export function Badge({ b, size = 72, i = 0 }: { b: B; size?: number; i?: number }) {
-  return <span className="relative block shrink-0" style={{ width: size, height: size, '--i': i * 2 } as CSSProperties}><Art name={`badge-${b.id}`} alt="" className={b.at ? 'pop' : 'opacity-35 grayscale'} />{!b.at && <span className="absolute inset-x-0 -bottom-1 mx-auto flex h-6 w-fit items-center gap-1 rounded-ctl bg-bg px-2 text-[13px] font-semibold tabular-nums"><LockSimpleIcon size={12} weight="fill" aria-hidden />{b.n}/{b.goal}</span>}</span>
-}
-/** Earned first, then whatever is closest. */
-const order = (a: B, b: B) => Number(!!b.at) - Number(!!a.at) || b.n / b.goal - a.n / a.goal
-const open = (s: ReturnType<typeof useStore>, id: string) => s.setSheet({ kind: 'progress', id })
-
-/** One slim line at the top of the feed. */
-export function FeedLine() {
-  const s = useStore(), p = s.progress; if (!s.joined || !p.stage) return null
-  return <button type="button" onClick={() => open(s, 'level')} aria-label={`${p.name}, ${p.xp} XP. See your progress`} className="press mt-4 flex w-full items-center gap-3 rounded-ctl py-1 pr-1 text-left"><Art name={`level-${p.level}`} className="h-9 w-11 shrink-0" /><span className="shrink-0 font-semibold tabular-nums">{p.xp} XP</span><Bar part={p.part} label="Progress to the next level" className="flex-1" />{p.stage >= 3 && p.run.run > 0 && <span className="flex shrink-0 items-center gap-1.5 font-semibold tabular-nums"><span aria-hidden className="gloss teal grid size-6 place-items-center rounded-full"><CheckIcon size={13} /></span>{plural(p.run.run, 'day')}</span>}</button>
-}
-
-/** Before the first XP: what this is, and what starts it. */
-function NotYet() {
-  const s = useStore()
-  return (
-    <section aria-label="Your progress" className="mt-6 rounded-tile bg-panel p-4">
-      <button type="button" onClick={() => open(s, 'level')} className="press flex w-full items-center gap-4 text-left"><Art name="level-1" className="h-16 w-21 shrink-0" /><span className="min-w-0 flex-1"><span className="title block text-[21px]">{LEVELS[0].name}</span><Bar part={0} label="Progress to the next level" className="mt-2" /><span className="mt-1.5 flex flex-wrap justify-between gap-x-3 text-[15px] tabular-nums"><span className="font-semibold">0 XP</span><span className="text-soft">{LEVELS[1].at} to {LEVELS[1].name}</span></span></span></button>
-      <p className="mt-3 text-[15px]">Recommend a place, or share a visit with a photo, to earn your first {XP.rec} XP. Streaks, weekly quests and badges open up as you go.</p>
-      {!LIVE && <Button small look="light" className="mt-3 bg-bg text-ink hover:bg-line" onClick={() => s.setShow('seasoned')}>See it after two months</Button>}
-    </section>
-  )
-}
-/** On your own profile. Grows as you do. */
-export function MyProgress() {
-  const s = useStore(), p = s.progress, next = useLevel(); if (!s.joined) return null
-  if (!p.stage) return <NotYet />
-  const i = p.impact, help = [[i.people, i.people === 1 ? 'person helped' : 'people helped'], [i.visits, i.visits === 1 ? 'visit inspired' : 'visits inspired'], [i.calls, i.calls === 1 ? 'good call' : 'good calls']] as const, got = p.badges.filter((b) => b.at).length
-  return (
-    <section aria-label="Your progress" className="mt-6">
-      {s.show && <p className="mb-3 flex items-center gap-3 rounded-tile border-2 border-dashed border-line py-2 pr-2 pl-4 text-[15px]"><span className="flex-1">Sample progress, not yours.</span><Button small look="quiet" onClick={() => s.setShow(null)}>Back to mine</Button></p>}
-      <div className="rounded-tile bg-panel p-4">
-        <button type="button" onClick={() => open(s, 'level')} className="press flex w-full items-center gap-4 text-left"><Art name={`level-${p.level}`} className="h-16 w-21 shrink-0" /><span className="min-w-0 flex-1"><span className="title block text-[21px]">{p.name}</span><Bar part={p.part} label="Progress to the next level" className="mt-2" /><span className="mt-1.5 flex flex-wrap justify-between gap-x-3 text-[15px] tabular-nums"><span className="font-semibold">{p.xp} XP</span><span className="text-soft">{p.next ? `${p.next.left} to ${p.next.name}` : next}</span></span></span></button>
-        {p.stage < 2 && <p className="mt-3 text-[15px] text-soft">You earn a little for helping people eat well. Nothing for scrolling.</p>}
-        {p.stage >= 3 && <div className="mt-4 border-t border-line pt-4"><Intro id="run">A streak counts the days you find or share something. Rest days are built in, so real life doesn't break it.</Intro><button type="button" onClick={() => open(s, 'week')} className="press mb-3 flex w-full items-baseline justify-between gap-3 text-left"><span className="title text-lg tabular-nums">{p.run.run ? `${p.run.run}-day streak` : 'Your week'}</span><span className="meta text-right">{runLine(p.run)}</span></button><Week run={p.run} /></div>}
-      </div>
-      {p.stage >= 5 && <><div className="mt-6 mb-1 flex items-baseline justify-between"><h2 className="title text-xl">Badges <span className="font-normal text-soft tabular-nums">{got}</span></h2><button type="button" onClick={() => open(s, 'badges')} className="press rounded-ctl font-semibold text-leaf hover:underline">See all</button></div>
-        <ul className="no-bar -mx-5 flex gap-4 overflow-x-auto px-5 pt-2 pb-3">{[...p.badges].sort(order).map((b, i) => <li key={b.id} className="shrink-0"><button type="button" onClick={() => open(s, 'badges')} aria-label={`${BADGES[b.id].name}, ${b.at ? 'earned' : `${b.n} of ${b.goal}`}`} className="press block rounded-full"><Badge b={b} i={i} /></button></li>)}</ul>
-        {i.people + i.visits + i.calls > 0 ? <dl className="mt-3 flex gap-6">{help.map(([n, t]) => <div key={t} className="flex flex-col-reverse"><dt className="meta">{t}</dt><dd className="m-0 display text-[26px] tabular-nums">{n}</dd></div>)}</dl> : <p className="meta mt-3">When someone goes somewhere on your tip, you'll see it here.</p>}</>}
-    </section>
-  )
-}
-/** On other people's profiles: only what they've earned, worked out from their posts by the same rules. */
-export function TheirProgress({ p }: { p: Person }) {
-  const s = useStore(), [r, set] = useState<Shown | undefined>(() => { if (LIVE) return; const x = read(fromPosts(s.world, p.id), Date.now()); return { ...x, badges: x.badges.filter((b) => b.at).map((b) => ({ id: b.id, at: b.at! })) } })
-  useEffect(() => { if (LIVE) call<Shown>('GET', `people/${p.id}/progress`).then(set, () => {}) }, [p.id])
-  if (!r) return null; const got = r.badges.map((b) => ({ ...b, n: 1, goal: 1 }))
-  return <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2"><span className="flex items-center gap-2"><Art name={`level-${r.level}`} className="h-8 w-10" /><span className="font-semibold">{r.name}</span></span>{got.map((b) => <span key={b.id} className="flex items-center gap-1.5 text-[15px]"><Badge b={b} size={34} />{BADGES[b.id].name}</span>)}</p>
-}
-
-// ---- Activity
-const winLook = (w: Win): [ReactNode, string, string] => {
-  if (w.kind === 'level') return [<Art name={`level-${w.level}`} />, `You're a ${LEVELS[w.level - 1].name} now`, LEVELS[w.level] ? `Next is ${LEVELS[w.level].name}, at ${LEVELS[w.level].at} XP` : 'The top level. Thank you for feeding the city']
-  if (w.kind === 'badge') return [<Art name={`badge-${w.badge}`} />, `${BADGES[w.badge].name}, earned`, BADGES[w.badge].line]
-  if (w.kind === 'quest') return [<span className="gloss teal grid size-full place-items-center rounded-full"><CheckIcon size={20} aria-hidden /></span>, `${QUESTS[w.quest].name}, done`, `Weekly quest, +${QUEST_XP} XP`]
-  if (w.kind === 'run') return [<span className="gloss teal grid size-full place-items-center rounded-full text-[17px] font-bold tabular-nums">{w.days}</span>, `${w.days} days of finding good food`, 'Rest days included']
-  return [<Art name={w.stage === 5 ? 'badge-first' : 'level-1'} />, { 3: 'Your week now has a page', 4: 'Weekly quests are open', 5: 'Your badges have a shelf' }[w.stage as 3], { 3: 'See your streak on your profile', 4: 'Three small ideas every Monday, at the top of Activity', 5: 'On your profile, with the people you have helped' }[w.stage as 3]]
-}
-export function WinRow({ w, isNew, onOpen }: { w: Win; isNew: boolean; onOpen: () => void }) {
-  const [art, title, line] = winLook(w)
-  return <button type="button" onClick={onOpen} className="flex w-full items-center gap-3.5 rounded-tile p-3 text-left hover:bg-panel"><span className="size-11 shrink-0">{art}</span><span className="min-w-0 flex-1"><span className="block font-semibold">{title}</span><span className="block text-[15px] text-soft">{line}</span><span className="meta">{when(w.at)}</span></span>{isNew && <span className="size-2.5 shrink-0 rounded-full bg-sun ring-[1.75px] ring-ink"><span className="sr-only">New</span></span>}</button>
-}
-/** Every line that earned, didn't, or was taken back. */
-export function History() {
-  const s = useStore(), [n, setN] = useState(20), at = (e: Entry) => (e.place && s.places.find((p) => p.id === e.place)?.name) || 'a place', who = (id?: string) => s.people.find((p) => p.id === id)?.name.split(' ')[0] ?? 'Someone'
-  const rows = s.history.filter((e) => e.kind !== 'badge' && !(e.kind === 'off' && !e.xp)), line = (e: Entry): string => ({ rec: `Recommended ${at(e)}`, answer: `Answered a question with ${at(e)}`, list: 'Published a collection', visit: `Went to ${at(e)}`, save: `Saved ${at(e)}`, comment: 'Joined a conversation', endorsed: `Good call from ${who(e.by)}`, followed: `${who(e.by)} says they went on your tip`, quest: `Quest: ${QUESTS[e.ref as QuestId]?.name}`, off: 'Post deleted', on: 'Post restored', badge: '' })[e.kind]
-  if (!rows.length) return <p className="py-6 text-soft">Recommend a place, answer someone or save a tip, and it will be listed here.</p>
-  return <><div className="mb-2 flex items-baseline justify-between"><p className="font-semibold tabular-nums">{s.progress.today} XP today</p><button type="button" onClick={() => open(s, 'level')} className="press rounded-ctl font-semibold text-leaf hover:underline">How XP works</button></div><ul className="divide-y divide-line">{[...rows].reverse().slice(0, n).map((e) => <li key={e.id} className="flex items-center gap-3 py-3"><span className="min-w-0 flex-1"><span className="block">{line(e)}</span><span className="meta">{when(e.at)}{!e.xp && e.why ? ` · ${WHY[e.why]}` : ''}</span></span>{e.xp ? <Xp n={e.xp} className={e.xp < 0 ? 'bg-panel text-soft' : ''} /> : null}</li>)}</ul>{rows.length > n && <Button look="quiet" className="mt-3 w-full" onClick={() => setN(n + 40)}>Show earlier</Button>}</>
-}
-
-// ---- the one place that explains it all
-const EARN: [keyof typeof XP, string][] = [['list', 'Publish a collection of three or more'], ['rec', 'Recommend a place'], ['visit', 'Share a visit with a photo'], ['answer', "Answer someone's question"], ['endorsed', 'Someone marks your tip a good call'], ['comment', 'Add something useful to a conversation'], ['save', 'Save a recommendation']]
-export function ProgressSheet({ tab: first, close }: { tab?: string; close: () => void }) {
-  const s = useStore(), p = s.progress, next = useLevel(), [tab, setTab] = useState<'level' | 'week' | 'badges'>((first as 'level') ?? 'level'), at = (t: number) => new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
-  return (
-    <Sheet open onClose={close} title="Your progress">
-      {p.stage >= 3 && <Tabs className="-mt-1 mb-4" label="Progress" value={tab} onChange={setTab} items={[['level', 'Level'], ['week', 'Your week'], ...(p.stage >= 5 ? [['badges', 'Badges'] as ['badges', string]] : [])]} />}
-      {tab === 'level' && <div className="grid gap-7">
-        <div className="text-center"><Art name={`level-${p.level}`} className="pop mx-auto h-28 w-auto" /><p className="display mt-3 text-[28px]">{p.name}</p><p className="mt-1 tabular-nums">{p.xp} XP</p><Bar part={p.part} label="Progress to the next level" className="mx-auto mt-3 max-w-70" /><p className="meta mt-2 tabular-nums">{next}</p></div>
-        <ol className="grid gap-1">{LEVELS.map((l, i) => <li key={l.name} aria-current={i + 1 === p.level ? 'step' : undefined} className={cn('flex items-center gap-3.5 rounded-tile px-3 py-1.5', i + 1 === p.level && 'bg-panel')}><Art name={`level-${i + 1}`} className={cn('h-10 w-13 shrink-0', i + 1 > p.level && 'opacity-40 grayscale')} /><span className="title flex-1 text-lg">{l.name}</span><span className="meta tabular-nums">{l.at ? `${l.at} XP` : 'Start'}</span></li>)}</ol>
-        <section><h3 className="title mb-1 text-xl">What earns XP</h3><ul className="divide-y divide-line">{EARN.map(([k, t]) => <li key={k} className="flex items-center gap-3 py-2.5"><span className="flex-1">{t}<span className="meta block">Up to {PER_DAY[k]} a day</span></span><Xp n={XP[k]} /></li>)}{p.stage >= 4 && <li className="flex items-center gap-3 py-2.5"><span className="flex-1">Finish a weekly quest</span><Xp n={QUEST_XP} /></li>}</ul>
-          <p className="meta mt-3">Never for scrolling, and never twice for the same thing. Up to {DAY_LIMIT} XP a day, plus quests. XP doesn't change who sees your tips.</p></section>
-      </div>}
-      {tab === 'week' && <div className="grid gap-6">
-        <div className="text-center"><p className="display text-[56px] tabular-nums">{p.run.run}</p><p className="font-semibold">{p.run.run === 1 ? 'day in this streak' : 'days in this streak'}</p><p className="meta mt-1">{runLine(p.run)}</p></div>
-        <div className="rounded-tile bg-panel p-4"><Week run={p.run} /></div>
-        <dl className="grid grid-cols-3 gap-2 text-center">{([[p.run.best, 'Longest streak'], [p.run.restLeft, 'Rest days left'], [p.run.spare, 'Spare days']] as const).map(([n, t]) => <div key={t} className="flex flex-col-reverse rounded-tile bg-panel py-3"><dt className="text-[14px] text-soft">{t}</dt><dd className="m-0 display text-[26px] tabular-nums">{n}</dd></div>)}</dl>
-        <fieldset className="m-0 min-w-0 border-0 p-0"><legend className="mb-2 p-0 font-semibold">Your pace</legend><div className="flex flex-wrap gap-2">{RUN.paces.map((n) => <Chip key={n} on={p.run.nextPace === n} onClick={() => s.setPace(n)}>{n === 7 ? 'Every day' : `${n} days a week`}</Chip>)}</div><p className="meta mt-2">{p.run.nextPace !== p.run.pace ? 'Starts on Monday.' : 7 - p.run.pace ? `Leaves you ${7 - p.run.pace} rest days a week.` : 'No rest days, only spares.'}</p></fieldset>
-        <section><h3 className="title text-xl">What counts as a day</h3><p className="mt-1">One recommendation, answer, visit, collection, saved tip or useful comment, before midnight. Every {RUN.spareEvery} days you earn a spare, up to {RUN.maxSpare}, used for you when rest days run out.</p></section>
-      </div>}
-      {tab === 'badges' && <ul className="grid gap-2">{[...p.badges].sort(order).map((b, i) => <li key={b.id} className="flex items-center gap-4 py-1.5"><Badge b={b} size={76} i={i} /><span className="min-w-0 flex-1"><span className="title block text-lg">{BADGES[b.id].name}</span><span className="block text-[15px]">{BADGES[b.id].line}</span>{b.at ? <span className="meta">Earned {at(b.at)}</span> : <Bar part={b.n / b.goal} label={`${b.n} of ${b.goal}`} className="mt-2" />}</span></li>)}<li className="meta mt-2">Visits and help are what people tell us. We don't check that anyone was there.</li></ul>}
+    <Sheet open onClose={close} title="Your level">
+      <div className="text-center"><Art name={`level-${p.level}`} className="pop mx-auto h-28 w-auto" /><p className="display mt-3 text-[30px]">{p.name}</p><p className="mt-1.5 text-soft">{LEVELS[p.level - 1].line}</p></div>
+      <ol className="mt-7 grid gap-1">{LEVELS.map((l, i) => { const n = i + 1, now = n === p.level + 1; return (
+        <li key={l.name} aria-current={n === p.level ? 'step' : undefined} className={cn('flex gap-3.5 rounded-tile px-3 py-2.5', now && 'bg-panel')}><Art name={`level-${n}`} className={cn('h-10 w-13 shrink-0', n > p.level && 'opacity-40 grayscale')} /><div className="min-w-0 flex-1"><p className="title flex items-center gap-2 text-lg">{l.name}{n <= p.level && <CheckIcon size={18} className="text-leaf" aria-label="reached" />}</p>
+          {now ? <ul className="mt-2 grid gap-2.5 pb-1">{p.next!.needs.map((x) => <li key={x.id} className="text-[15px]"><span className="flex justify-between gap-3"><span>{need(x)}</span><span className="font-semibold tabular-nums">{x.n >= x.goal ? <CheckIcon size={18} className="text-leaf" aria-label="done" /> : `${x.n} of ${x.goal}`}</span></span>{x.n < x.goal && <Bar part={x.n / x.goal} label={need(x)} className="mt-1.5 h-1.5" />}</li>)}</ul>
+            : <p className="text-[15px] text-soft">{n === 1 ? 'Where everyone starts' : (Object.entries(l.needs) as [Measure, number][]).map(([id, goal]) => MEASURE[id](goal)).join(', ').replace(/, ([A-Z])/g, (_, c: string) => ', ' + c.toLowerCase())}</p>}</div></li>) })}</ol>
+      <p className="meta mt-5">Saving, scrolling and voting never count, and neither does the same place twice. Your level doesn't change who sees your tips.</p>
     </Sheet>
   )
 }
 
-/** The second line of a message, for the rare moments that deserve one. */
-export function Moment({ win }: { win: Earned }) {
-  const m = win.moments[0]; if (!m && !win.first) return null
-  const [art, a, b] = m ? winLook(m.kind === 'level' ? { id: '', at: 0, ...m } : m.kind === 'badge' ? { id: '', at: 0, kind: 'badge', badge: m.id } : m.kind === 'quest' ? { id: '', at: 0, kind: 'quest', quest: m.id } : { id: '', at: 0, ...m }) : [null, 'Your first XP', 'You get a little for helping people eat well']
-  return <span className="flex items-center gap-3 pt-1 pr-3 pb-2">{art && <span className="pop size-13 shrink-0">{art}</span>}<span className="min-w-0"><span className="title block text-lg">{a}</span><span className="block text-[15px] opacity-80">{b}</span></span></span>
+// ---- where a stamp points you
+function useIdeas() {
+  const s = useStore(), been = new Set(s.progress.finds.map((f) => f.place))
+  return (id: StampId, n: number): Place[] => {
+    const t = stamp(id), fit = (p: Place) => (t.page === 'mile' ? id === 'first' || (id === 'gem' ? rare(p.id, s.known(p.id)) : id === 'fave' && s.known(p.id) >= 8) : fills(id, { area: String(p.area), cats: p.cats }))
+    return s.places.filter((p) => !been.has(p.id) && fit(p)).map((p) => ({ p, w: (s.me.eats ? match(p, s.me.eats, s.me.areas).score : 0) + Math.min(3, s.recs.filter((r) => r.place === p.id).length) + (s.isSaved('place', p.id) ? 4 : 0) })).sort((a, b) => b.w - a.w).slice(0, n).map((x) => x.p)
+  }
+}
+const Idea = ({ p }: { p: Place }) => { const s = useStore(), tip = s.recs.find((r) => r.place === p.id && r.by !== 'you'); return <a href={'#place-' + p.id} onClick={() => s.setSheet(null)} className="group flex items-center gap-3 rounded-tile py-1.5"><span className="size-13 shrink-0"><Art name={`s-${p.dish}`} /></span><span className="min-w-0 flex-1"><span className="title block truncate text-lg group-hover:underline">{p.name}</span><span className="meta block truncate">{tip ? `${s.person(tip.by).name.split(' ')[0]} says go` : p.cuisine} · {p.area}</span></span><CaretRightIcon size={18} aria-hidden className="shrink-0 text-soft" /></a> }
+export function StampSheet({ id, close }: { id: StampId; close: () => void }) {
+  const s = useStore(), t = stamp(id), x = s.progress.stamps.find((y) => y.id === id)!, ideas = useIdeas()(id, 3), counted = t.page === 'mile' ? [] : s.progress.finds.filter((f) => fills(id, f)), left = x.goal - x.n
+  const more = () => { close(); if (t.area) s.setFilters({ area: t.area, tab: 'places' }); else if (t.cats) s.setFilters({ cat: t.cats[t.cats.length - 1] === 'south' ? 'breakfast' : t.cats[t.cats.length - 1], tab: 'places' }); go('explore') }
+  const act: Partial<Record<StampId, [string, () => void]>> = { first: ["Tell people about a place", () => s.openComposer({ kind: 'rec' })], curator: ['Start a collection', () => s.openComposer({ kind: 'list' })], trail: ['Pick a trail', () => go('lists')], taste: ['Recommend a place', () => s.openComposer({ kind: 'rec' })], spree: ['See challenges', () => go('passport')], company: ['Join a conversation', () => go('asks')] }
+  return (
+    <Sheet open onClose={close} title={t.page === 'mile' ? 'Milestone' : PAGES[t.page][0]}>
+      <div className="text-center"><StampArt id={id} at={x.at} named className="mx-auto w-44 rotate-[-2deg]" /><p className="display mt-6 text-[30px]">{t.name}</p><p className="mt-1.5">{t.line}</p>
+        {x.at ? <p className="meta mt-2">Collected {day(x.at, { day: 'numeric', month: 'long', year: 'numeric' })}</p> : <><Bar part={x.n / x.goal} label={`${x.n} of ${x.goal}`} className="mx-auto mt-4 max-w-50" /><p className="mt-2 text-[15px] font-semibold tabular-nums">{t.page === 'mile' ? `${x.n} of ${x.goal}` : `${left === 1 ? 'One more place' : `${left} places`} ${t.area ? `in ${t.name}` : 'to go'}`}</p></>}</div>
+      {counted.length > 0 && <section className="mt-7"><h3 className="font-semibold">{t.area ? `You've found ${plural(counted.length, 'place')} here` : 'You counted these towards it'}</h3><p className="mt-1 text-soft">{counted.map((f) => s.place(f.place).name).join(', ')}</p></section>}
+      {ideas.length > 0 && (!x.at || t.page !== 'mile') && <section className="mt-7"><h3 className="font-semibold">{x.at ? 'More to find' : 'Places that would count'}</h3><ul className="mt-1.5">{ideas.map((p) => <li key={p.id}><Idea p={p} /></li>)}</ul></section>}
+      <div className="mt-5">{act[id] ? !x.at && <Button className="w-full" onClick={() => { close(); act[id]![1]() }}>{act[id]![0]}</Button> : (t.area || t.cats) && !ideas.length ? <><p className="mb-3 text-soft">You've been to every place we know {t.area ? 'here' : 'of this kind'}. Know another?</p><Button className="w-full" onClick={() => { close(); s.openComposer({ kind: 'rec' }) }}>Add a place</Button></> : (t.area || t.cats) && <Button look="quiet" className="w-full" onClick={more}>See all {t.area ? `in ${t.name}` : 'of this kind'}</Button>}</div>
+    </Sheet>
+  )
+}
+
+// ---- on your own profile: who you are here, and the way into your passport
+export function MyProgress() {
+  const s = useStore(), p = s.progress, c = closest(p); if (!s.joined) return null
+  const got = p.stamps.filter((x) => x.at).sort((a, b) => b.at! - a.at!), peek = [...got, ...p.stamps.filter((x) => !x.at)].slice(0, 3), i = p.impact
+  return (
+    <section aria-label="Your progress" className="mt-6">
+      {s.show && <Sample />}
+      <button type="button" onClick={() => go('passport')} aria-label={`Food Passport, ${p.got} of ${p.stamps.length} stamps`} className="press on-leaf relative flex w-full items-center gap-4 overflow-hidden rounded-tile p-4 text-left text-on-sun" style={{ background: 'var(--lilac)', '--dash': '#20202b' } as CSSProperties}>
+        <span aria-hidden className="flex shrink-0 pl-1">{peek.map((x, k) => <StampArt key={x.id} id={x.id} at={x.at} className={cn('w-14', ['-rotate-6', '-ml-6 rotate-3', '-ml-6 rotate-10'][k])} />)}</span>
+        <span className="min-w-0 flex-1"><span className="title block text-[22px]">Food Passport</span><span className="block text-[15px]">{p.got ? `${p.got} of ${p.stamps.length} stamps` : 'Your first stamp is one meal away'}</span></span><CaretRightIcon size={20} aria-hidden className="shrink-0" />
+      </button>
+      <button type="button" onClick={() => s.setSheet({ kind: 'progress' })} className="press mt-2.5 flex w-full items-center gap-4 rounded-tile bg-panel p-4 text-left"><Art name={`level-${p.level}`} className="h-13 w-17 shrink-0" /><span className="min-w-0 flex-1"><span className="title block text-xl">{p.name}</span>{p.next && <span className="mt-2 flex gap-1">{p.next.needs.map((x) => <Bar key={x.id} part={x.n / x.goal} label={need(x)} className="flex-1" />)}</span>}<span className="mt-1.5 block text-[15px] text-soft">{c ? `${need(c)}, ${c.n} so far` : LEVELS[p.level - 1].line}</span></span></button>
+      {i.people + i.visits > 0 && <p className="mt-3.5 px-1">{i.people > 0 && `Your tips helped ${plural(i.people, 'person', 'people')}.`}{i.visits > 0 && ` ${plural(i.visits, 'visit')} happened because of you.`}</p>}
+    </section>
+  )
+}
+const Sample = () => { const s = useStore(); return <p className="mb-3 flex items-center gap-3 rounded-tile border-2 border-dashed border-line py-2 pr-2 pl-4 text-[15px]"><span className="flex-1">Sample progress, not yours.</span><Button small look="quiet" onClick={() => s.setShow(null)}>Back to mine</Button></p> }
+
+/** On other people's profiles: only what they've collected, worked out from their posts by the same rules. */
+export function TheirProgress({ p }: { p: Person }) {
+  const s = useStore(), [r, set] = useState<Shown | undefined>(() => { if (LIVE) return; const x = read(fromPosts(s.world, p.id)); return { level: x.level, stamps: x.stamps.filter((y) => y.at).map((y) => ({ id: y.id, at: y.at! })), people: x.impact.people } })
+  useEffect(() => { if (LIVE) call<Shown>('GET', `people/${p.id}/progress`).then(set, () => {}) }, [p.id])
+  if (!r) return null; const l = LEVELS[r.level - 1]
+  return <section aria-label={`${p.name}'s passport`} className="mt-5 rounded-tile bg-panel p-4"><p className="flex items-center gap-3"><Art name={`level-${r.level}`} className="h-9 w-12 shrink-0" /><span><span className="title block text-lg">{l.name}</span><span className="meta block">{l.line}</span></span></p>{r.stamps.length > 0 && <ul className="no-bar -mx-4 mt-3 flex gap-3 overflow-x-auto px-4 pt-2 pb-1">{r.stamps.map((x, i) => <li key={x.id} className="w-16 shrink-0"><StampArt id={x.id} at={x.at} className={i % 2 ? 'rotate-2' : '-rotate-2'} /><span className="sr-only">{stamp(x.id).name} stamp</span></li>)}</ul>}</section>
+}
+
+// ---- the passport
+export function Passport() {
+  const s = useStore(), p = s.progress, ideas = useIdeas(), open = p.stamps.filter((x) => !x.at && x.n > 0).sort((a, b) => b.n / b.goal - a.n / a.goal), n = open.find((x) => ideas(x.id, 1).length) ?? open[0], tips = n ? ideas(n.id, 2) : [], areas = new Set(p.finds.map((f) => f.area).filter((a) => a !== 'Bengaluru')).size, you = s.person('you')
+  if (!s.joined) return <div className="px-5 pt-9 pb-32 text-center"><StampArt id="basavanagudi" at={Date.now()} named className="mx-auto mt-6 w-40 -rotate-3" /><h1 className="display mt-7 text-[34px]">Every meal leaves a mark</h1><p className="mx-auto mt-2 mb-6 max-w-80 text-soft">Join, tell people where you've eaten, and collect a stamp for every neighbourhood and kind of food.</p><Button onClick={() => s.setSheet({ kind: 'join' })}>Join</Button></div>
+  return (
+    <div className="px-5 pt-9 pb-32">
+      {s.show && <Sample />}
+      <header className="on-leaf relative overflow-hidden rounded-[28px] bg-(--orchid) p-5 pb-5 text-white">
+        <svg viewBox="0 0 200 200" aria-hidden className="absolute -right-10 -bottom-16 size-64 opacity-18" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="100" cy="100" r="96" /><circle cx="100" cy="100" r="88" strokeDasharray="3 7" /><circle cx="100" cy="100" r="62" /></svg>
+        <div className="relative flex items-start justify-between gap-3"><div className="min-w-0"><h1 className="display text-[38px]">Food<br />Passport</h1><p className="mt-3 text-lg font-semibold">{you.name}</p><button type="button" onClick={() => s.setSheet({ kind: 'progress' })} className="press -ml-1 mt-0.5 inline-flex h-10 items-center gap-2 rounded-ctl pr-2 pl-1 font-medium whitespace-nowrap hover:bg-white/12"><Art name={`level-${p.level}`} className="h-7 w-9" />{p.name}<CaretRightIcon size={15} aria-hidden /></button></div><Character big look={lookOf(you)} className="-mt-3 -mr-4 -ml-14 w-34 shrink-0 max-[359px]:mt-9 max-[359px]:w-26" /></div>
+        <dl className="relative mt-4 grid grid-cols-3 border-t border-white/25 pt-3.5">{([[p.finds.length, p.finds.length === 1 ? 'place found' : 'places found'], [areas, areas === 1 ? 'area' : 'areas'], [p.got, p.got === 1 ? 'stamp' : 'stamps']] as const).map(([v, t]) => <div key={t} className="flex flex-col-reverse"><dt className="text-[14px] leading-tight">{t}</dt><dd className="m-0 display text-[28px] tabular-nums">{v}</dd></div>)}</dl>
+      </header>
+      {!p.finds.length ? <section className="mt-5 rounded-tile bg-panel p-5"><h2 className="title text-xl">Start with somewhere you already love</h2><p className="mt-1 mb-4 text-soft">Recommend a place you've eaten at, or say how a visit went. Your first stamp lands straight away.</p><div className="flex flex-wrap gap-2"><Button onClick={() => s.openComposer({ kind: 'rec' })}>Add a place</Button>{!LIVE && <Button look="plain" onClick={() => s.setShow('seasoned')}>See a full one</Button>}</div></section>
+        : n && <section className="mt-9" aria-labelledby="next"><h2 id="next" className="display text-[26px]">{n.goal - n.n === 1 ? 'One away' : 'Coming up'}</h2><button type="button" onClick={() => s.setSheet({ kind: 'stamp', id: n.id })} className="press mt-3 flex w-full items-center gap-4 text-left"><StampArt id={n.id} className="w-19" /><span className="min-w-0"><span className="title block text-xl">{stamp(n.id).name}</span><span className="block">{stamp(n.id).page === 'mile' ? stamp(n.id).line : n.goal - n.n === 1 ? `One more place ${stamp(n.id).area ? 'here' : 'like this'} and it's yours` : stamp(n.id).line}</span></span></button>{tips.length > 0 && <ul className="mt-3 rounded-tile bg-panel px-3 py-1.5">{tips.map((x) => <li key={x.id}><Idea p={x} /></li>)}</ul>}</section>}
+      {p.started && <Challenges />}
+      {(Object.keys(PAGES) as (keyof typeof PAGES)[]).map((k) => { const on = p.stamps.filter((x) => STAMPS[x.id].page === k).sort((a, b) => Number(!!b.at) - Number(!!a.at) || b.n / b.goal - a.n / a.goal), got = on.filter((x) => x.at).length; return (
+        <section key={k} aria-labelledby={'page-' + k} className="mt-11"><div className="flex items-baseline justify-between gap-3"><h2 id={'page-' + k} className="display text-[26px]">{PAGES[k][0]}</h2><span className="meta tabular-nums">{got} of {on.length}</span></div><p className="mt-1.5 text-soft">{PAGES[k][1]}</p><ul className="mt-5 grid grid-cols-3 gap-x-2 gap-y-6 @xl:grid-cols-4">{on.map((x, i) => <li key={x.id}><StampButton x={x} i={i} /></li>)}</ul></section>) })}
+      <p className="meta mt-11">Visits are what people tell us. We don't check that anyone was there. Deleting a post takes back what it counted towards.</p>
+    </div>
+  )
+}
+
+/** On a place you haven't been to: only when it's the last one a stamp needs. */
+export function LastOne({ p }: { p: Place }) {
+  const s = useStore(); if (!s.joined || s.progress.finds.some((f) => f.place === p.id)) return null
+  const x = s.progress.stamps.find((y) => !y.at && y.goal > 1 && y.goal - y.n === 1 && stamp(y.id).page !== 'mile' && fills(y.id, { area: String(p.area), cats: p.cats })); if (!x) return null
+  return <button type="button" onClick={() => s.setSheet({ kind: 'stamp', id: x.id })} className="press mt-3 flex w-full items-center gap-3 rounded-tile bg-panel py-2 pr-4 pl-3 text-left"><StampArt id={x.id} className="w-9" /><span className="flex-1 text-[15px]">Eat here and your <strong className="font-semibold">{stamp(x.id).name}</strong> stamp is complete</span><CaretRightIcon size={17} aria-hidden className="text-soft" /></button>
+}
+
+// ---- Activity
+const winLook = (w: Win): [ReactNode, string, string] => {
+  if (w.kind === 'level') return [<Art name={`level-${w.level}`} />, `You're a ${LEVELS[w.level - 1].name} now`, LEVELS[w.level - 1].line]
+  return [<StampArt id={w.stamp} at={w.at} className="mx-auto w-9.5 -rotate-3" />, `${stamp(w.stamp).name} stamp`, stamp(w.stamp).won ?? stamp(w.stamp).line]
+}
+export function WinRow({ w, isNew, onOpen }: { w: Win; isNew: boolean; onOpen: () => void }) {
+  const [art, title, line] = winLook(w)
+  return <button type="button" onClick={onOpen} className="flex w-full items-center gap-3.5 rounded-tile p-3 text-left hover:bg-panel"><span className="size-11 shrink-0">{art}</span><span className="min-w-0 flex-1"><span className="block font-semibold">{title}</span><span className="block text-[15px] text-soft">{line}</span><span className="meta">{when(w.at)}</span></span>{isNew && <span className="size-2.5 shrink-0 rounded-full bg-sun ring-[1.75px] ring-ink"><span className="sr-only">New</span></span>}</button>
 }

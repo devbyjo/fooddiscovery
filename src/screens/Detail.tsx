@@ -9,6 +9,7 @@ import { FollowButton } from '../components/people'
 import { far, km, pin } from '../lib/geo'
 import { Mood } from '../components/Art'
 import { Talk } from '../components/Talk'
+import { Bar, LastOne, LevelMark } from '../components/progress'
 import { because, match } from '../lib/taste'
 import { mentions } from '../lib/buzz'
 import { Outside } from './Buzz'
@@ -22,7 +23,7 @@ export function Voice({ r }: { r: Rec }) {
   const s = useStore(), w = s.person(r.by)
   return (
     <div className="flex gap-3"><a href={'#person-' + w.id} aria-label={w.name} className="self-start rounded-full"><Avatar who={w} size={36} /></a>
-      <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-x-3"><A to={'person-' + w.id} className="font-semibold">{w.name}</A><Been been={r.been} /></div>
+      <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-x-3"><A to={'person-' + w.id} className="font-semibold">{w.name}</A><LevelMark id={w.id} className="-ml-1.5" /><Been been={r.been} /></div>
         {r.photo && <img src={r.photo} alt={'Photo from ' + w.name} className="mt-2 max-h-72 rounded-tile" />}
         <p className="voice mt-0.5 text-lg">{r.text}</p><SeenOn link={r.link} />{r.tags.length > 0 && <p className="meta mt-1">{r.tags.join(' · ')}</p>}
         <div className="flex items-center gap-3"><VoteAct rec={r} />{r.upBeen > 0 && <span className="meta">{r.upBeen} of them have been</span>}<span className="ml-auto"><DeleteAct p={r} /></span></div></div></div>
@@ -83,6 +84,7 @@ export function PlacePage({ id }: { id: string }) {
       {shot && <Picture photo={shot} place={p} className="mt-2 aspect-[16/10]" />}
       <div className="no-bar -mx-5 mt-2 flex gap-2 overflow-x-auto px-5 pb-3"><Button onClick={() => s.openComposer({ kind: 'visit', placeId: id, via })}><CheckCircleIcon size={20} weight={me ? 'fill' : 'bold'} aria-hidden />{me ? 'Add a visit' : 'I went'}</Button><Button look="quiet" onClick={() => s.openComposer({ kind: 'rec', placeId: id })}>Recommend</Button>
         <a href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${p.name} ${p.spot} Bengaluru`)} target="_blank" rel="noreferrer" className={cn(pill, 'bg-panel hover:bg-line')}>Directions<ArrowSquareOutIcon size={18} aria-hidden /></a></div>
+      <LastOne p={p} />
       <Tabs className="mt-5 mb-5" label="About this place" value={tab} onChange={setTab} items={[['say', 'They say', recs.length + visits.length], ['lists', 'Collections', lists.length], ['asks', 'Questions', asks.length]]} />
       {tab === 'say' && (recs.length + visits.length ? <><div className="grid gap-6 rounded-tile bg-panel p-4 pb-2">{recs.map((r) => <Voice key={r.id} r={r} />)}{visits.map((v) => { const w = s.person(v.by); return <div key={v.id} className="flex gap-3"><Avatar who={w} size={36} /><div><A to={'person-' + w.id} className="font-semibold">{w.name}</A> <span className="meta">went {when(v.at)}</span><p className="mt-1 flex items-center gap-2 font-semibold"><Mood v={v.verdict} className="size-8 shrink-0" />{VERDICT[v.verdict]}</p>{v.text && <p className="voice text-lg">{v.text}</p>}</div></div> })}</div><Outside id={id} /></>
         : mentions(id).length ? <><div className="-mt-2 [&>section]:mt-0"><Outside id={id} /></div><div className="mt-8 rounded-tile bg-panel p-5"><p className="title text-xl">Nobody on Tindi has written about it yet</p><p className="mt-1 mb-4 text-soft">If you've eaten here, tell people what to order.</p><Button onClick={() => s.openComposer({ kind: 'rec', placeId: id })}>Be the first</Button></div></>
@@ -93,6 +95,13 @@ export function PlacePage({ id }: { id: string }) {
   )
 }
 
+/** Someone else's collection doubles as a trail: go to all of it and it's yours to keep. */
+function Trail({ items, mine, been }: { items: string[]; mine: boolean; been: number }) {
+  const s = useStore(), finds = new Set(s.progress.finds.map((f) => f.place)), n = s.joined ? items.filter((p) => finds.has(p)).length : 0, all = items.length
+  const others = s.people.filter((p) => p.id !== 'you' && items.every((x) => s.beenTo(x).includes(p.id))).length, them = others > 0 && `${plural(others, 'person has', 'people have')} been to all of it.`
+  if (mine || all < 3) return been > 0 ? <p className="mt-6">You've been to {been} of these {all}.</p> : null
+  return <section aria-label="Your way through it" className="mt-6 rounded-tile bg-panel p-4"><p className="flex items-baseline justify-between gap-3"><span className="title text-lg">{n >= all ? 'Trail finished' : n ? `${plural(all - n, 'place')} to go` : 'Make it a trail'}</span><span className="font-semibold tabular-nums">{n} of {all}</span></p><Bar part={n / all} label={`${n} of ${all} places visited`} className="mt-2.5" /><p className="mt-2.5 text-[15px] text-soft">{n >= all ? "You've been to every place here." : been > n ? 'Add a few words to a visit and it counts here.' : "Say how each visit went and you'll earn a stamp at the end."} {them}</p></section>
+}
 export function ListPage({ id }: { id: string }) {
   const s = useStore(), l = s.lists.find((x) => x.id === id)
   if (!l) return <Gone what="collection" />
@@ -105,7 +114,7 @@ export function ListPage({ id }: { id: string }) {
           <div className="mt-5 flex items-center gap-3"><Avatar who={who} className="" /><div className="min-w-0 leading-tight"><A to={'person-' + who.id} className="font-semibold">{who.name}</A><div className="mt-0.5 text-[15px] opacity-75">{plural(l.items.length, 'place')}{saves > 0 && ` · saved by ${saves}`} · updated {when(l.at)}</div></div></div>
           <div className="mt-5 flex flex-wrap gap-2"><Button look="ink" onClick={() => s.save('list', id)} aria-pressed={s.isSaved('list', id)}><BookmarkSimpleIcon size={20} weight={s.isSaved('list', id) ? 'fill' : 'bold'} aria-hidden />{s.isSaved('list', id) ? 'Saved' : 'Save'}</Button><Button look="light" className="bg-black/8 text-on-sun hover:bg-black/14" onClick={() => s.setSheet({ kind: 'share', id: 'list-' + id })}><ShareFatIcon size={20} aria-hidden />Share</Button>{mine && <Button look="light" className="bg-black/8 text-on-sun hover:bg-black/14" onClick={() => s.openComposer({ kind: 'list', listId: id })}><PencilSimpleIcon size={20} aria-hidden />Edit</Button>}<span className="ml-auto"><DeleteAct p={l} tone="text-on-sun hover:bg-black/8" /></span></div></div>
       </header>
-      {s.joined && done > 0 && <p className="mt-6">You've been to {done} of these {l.items.length}.</p>}
+      <Trail items={l.items.map((i) => i.place)} mine={mine} been={done} />
       <ol className="mt-7 grid gap-8">{l.items.map((i) => { const p = s.place(i.place); return <li key={i.place}><PlaceRow as="h2" p={p} line={<>{i.note && <p className="voice text-[17px]">{i.note}</p>}{s.joined && s.beenTo(p.id).includes('you') && <p className="mt-1 text-[15px] font-semibold text-leaf">You've been</p>}</>} right={<SaveAct kind="place" id={p.id} name={p.name} />} /></li> })}</ol>
       {!mine && s.joined && !s.following.includes(who.id) && <div className="mt-10 flex items-center gap-4 rounded-tile bg-panel p-4"><p className="flex-1">Like {who.name.split(' ')[0]}'s taste?</p><FollowButton p={who} /></div>}
       <div className="mt-12 border-t border-line pt-7"><Talk on={id} /></div>

@@ -9,7 +9,7 @@ import { Reported } from '../components/Sheets'
 import { LIVE } from '../lib/live'
 import { setShade, useShade } from '../lib/shade'
 import { Character, lookOf } from '../components/Character'
-import { History, MyProgress, Quests, TheirProgress, WinRow } from '../components/progress'
+import { MyProgress, TheirProgress, WinRow } from '../components/progress'
 
 export function useNotices() {
   const s = useStore()
@@ -26,10 +26,10 @@ export function useDidYouGo() {
 }
 
 export function Activity() {
-  const s = useStore(), { list, wins, ids, fresh } = useNotices(), [f, setF] = useState<'all' | 'answers' | 'people' | 'xp'>('all'), went = useDidYouGo()
+  const s = useStore(), { list, wins, ids, fresh } = useNotices(), [f, setF] = useState<'all' | 'answers' | 'people'>('all'), went = useDidYouGo()
   const show = list.filter((n) => (f === 'all' ? true : f === 'answers' ? ['answer', 'comment', 'visit'].includes(n.type) : n.type === 'follow'))
   const mark = (id: string) => s.patch((p) => ({ seen: [...new Set([...p.seen, id])] }))
-  const both = [...show.map((n) => ({ at: n.at, el: () => row(n) })), ...(f === 'all' ? wins : []).map((w) => ({ at: w.at, el: () => <li key={w.id}><WinRow w={w} isNew={!s.seen.includes(w.id)} onOpen={() => { mark(w.id); if (w.kind === 'step' && w.stage !== 4) go('profile'); else s.setSheet({ kind: 'progress', id: w.kind === 'badge' ? 'badges' : w.kind === 'run' ? 'week' : 'level' }) }} /></li> }))].sort((a, b) => b.at - a.at)
+  const both = [...show.map((n) => ({ at: n.at, el: () => row(n) })), ...(f === 'all' ? wins : []).map((w) => ({ at: w.at, el: () => <li key={w.id}><WinRow w={w} isNew={!s.seen.includes(w.id)} onOpen={() => { mark(w.id); s.setSheet(w.kind === 'stamp' ? { kind: 'stamp', id: w.stamp } : { kind: 'progress' }) }} /></li> }))].sort((a, b) => b.at - a.at)
   const row = (n: Notice) => { const w = s.person(n.by), Icon = ICON[n.type], isNew = !s.seen.includes(n.id); return (
     <li key={n.id}><button type="button" onClick={() => { mark(n.id); go(n.to) }} className="flex w-full gap-3.5 rounded-tile p-3 text-left hover:bg-panel"><span className="relative shrink-0 self-start"><Avatar who={w} size={44} /><span className="absolute -right-1 -bottom-1 grid size-6 place-items-center rounded-full bg-bg text-ink"><Icon size={16} weight="fill" aria-hidden /></span></span><span className="min-w-0 flex-1"><span className="block"><strong className="font-semibold">{w.name}</strong> {n.line}</span>{n.quote && <span className="line-clamp-2 text-soft">{n.quote}</span>}<span className="meta">{when(n.at)}</span></span>{isNew && <span className="mt-2 size-2.5 shrink-0 rounded-full bg-sun ring-[1.75px] ring-ink"><span className="sr-only">New</span></span>}</button></li>) }
   return (
@@ -39,9 +39,8 @@ export function Activity() {
       {went.length > 0 && <section className="mt-5" aria-labelledby="went"><h2 id="went" className="title mb-3 text-xl">Did you go?</h2><ul className="grid gap-2.5">{went.map((x) => { const p = s.place(x.id), tip = s.recs.find((r) => r.id === x.via); return (
         <li key={x.id} className="rounded-tile bg-panel p-3"><div className="flex items-center gap-3.5"><Picture place={p} className="h-18 w-24 shrink-0" /><div className="min-w-0"><A to={'place-' + p.id} className="title text-lg">{p.name}</A><p className="meta">{tip ? `Saved from ${s.person(tip.by).name.split(' ')[0]}, ` : 'Saved '}{when(x.at)}</p></div></div>
           <div className="mt-3 flex gap-2"><Button small onClick={() => s.openComposer({ kind: 'visit', placeId: p.id, via: x.via })}>I went</Button><Button small look="plain" onClick={() => { s.patch((q) => ({ skipped: [...q.skipped, p.id] })); say("Okay, we won't ask about this one again") }}>Not yet</Button></div></li>) })}</ul></section>}
-      <Quests />
-      <div className="no-bar -mx-5 mt-7 mb-2 flex gap-2 overflow-x-auto px-5"><Chip on={f === 'all'} onClick={() => setF('all')}>All</Chip><Chip on={f === 'answers'} onClick={() => setF('answers')}>Answers and replies</Chip><Chip on={f === 'people'} onClick={() => setF('people')}>Followers</Chip>{s.joined && s.progress.stage > 0 && <Chip on={f === 'xp'} onClick={() => setF('xp')}>XP</Chip>}</div>
-      {f === 'xp' ? <History /> : both.length ? <ul className="-mx-3">{both.map((x) => x.el())}</ul> : <Empty title="Quiet so far" text="Ask something or share a place and replies will land here." action={<Button onClick={() => s.openComposer({ kind: 'pick' })}>Share something</Button>} />}
+      <div className="no-bar -mx-5 mt-7 mb-2 flex gap-2 overflow-x-auto px-5"><Chip on={f === 'all'} onClick={() => setF('all')}>All</Chip><Chip on={f === 'answers'} onClick={() => setF('answers')}>Answers and replies</Chip><Chip on={f === 'people'} onClick={() => setF('people')}>Followers</Chip></div>
+      {both.length ? <ul className="-mx-3">{both.map((x) => x.el())}</ul> : <Empty title="Quiet so far" text="Ask something or share a place and replies will land here." action={<Button onClick={() => s.openComposer({ kind: 'pick' })}>Share something</Button>} />}
     </div>
   )
 }

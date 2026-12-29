@@ -15,11 +15,12 @@ import { LIVE } from './lib/live'
 import { Onboard } from './screens/Onboard'
 import { MapHome } from './screens/MapHome'
 import { Activity, Lists, Profile } from './screens/You'
+import { Passport, Reveal } from './components/progress'
 
 /* The map is home. Every other page is a sheet over it, and the map always shows what the sheet is about. */
 type Page = [label: string, prefer: Snap, view: (id: string) => ReactNode]
 const PAGES: Record<string, Page> = {
-  buzz: ['Buzzing around town', 'half', () => <Buzz />], asks: ['Asks', 'full', () => <Home />], explore: ['Search', 'full', () => <Explore />], lists: ['Collections', 'full', () => <Lists />], activity: ['Activity', 'full', () => <Activity />], profile: ['Your profile', 'full', () => <Profile id="you" />],
+  buzz: ['Buzzing around town', 'half', () => <Buzz />], asks: ['Asks', 'full', () => <Home />], explore: ['Search', 'full', () => <Explore />], lists: ['Collections', 'full', () => <Lists />], activity: ['Activity', 'full', () => <Activity />], passport: ['Food Passport', 'full', () => <Passport />], profile: ['Your profile', 'full', () => <Profile id="you" />],
   ask: ['Question', 'half', (id) => <AskPage id={id} />], rec: ['Recommendation', 'half', (id) => <RecPage id={id} />], place: ['Place', 'half', (id) => <PlacePage id={id} />], list: ['Collection', 'half', (id) => <ListPage id={id} />], person: ['Person', 'half', (id) => <Profile id={id} />],
 }
 
@@ -55,5 +56,5 @@ function Shell() {
 }
 
 export default function App() {
-  return <IconContext.Provider value={{ weight: 'bold' }}><MotionConfig reducedMotion="user"><StoreProvider><Toasts><Shell /><Composer /><Sheets /></Toasts></StoreProvider></MotionConfig></IconContext.Provider>
+  return <IconContext.Provider value={{ weight: 'bold' }}><MotionConfig reducedMotion="user"><StoreProvider><Toasts><Shell /><Composer /><Sheets /><Reveal /></Toasts></StoreProvider></MotionConfig></IconContext.Provider>
 }

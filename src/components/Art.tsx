@@ -1,13 +1,12 @@
 import { memo } from 'react'
 import type { DishKind, Verdict } from '../lib/data'
-import type { BadgeId } from '../game/rules'
 import { ART } from '#files'
 import { cn } from '../lib/cn'
 
 /* Every picture in Tindi: original 3D objects, modelled and rendered for this app, covered in made-up labels.
    The models live in /art. Files here are cut out on a clear background; the ones starting with s- are small and have a white die-cut edge for the map. */
 
-export type ArtName = DishKind | `s-${DishKind}` | `plate-${'hungry' | 'lonely' | 'lost'}` | `m-${Verdict}` | 'ask' | 'lists' | 'pick' | 'machine' | 'logo' | 'tree' | 'buzz' | `level-${number}` | `badge-${BadgeId}`
+export type ArtName = DishKind | `s-${DishKind}` | `plate-${'hungry' | 'lonely' | 'lost'}` | `m-${Verdict}` | 'ask' | 'lists' | 'pick' | 'machine' | 'logo' | 'tree' | 'buzz' | `level-${number}` | `st-${string}`
 export const Art = memo(function Art({ name, alt = '', className, floor }: { name: ArtName; alt?: string; className?: string; floor?: boolean }) {
   return <img src={ART[`./${name}.webp`]} alt={alt} draggable={false} decoding="async" className={cn('pointer-events-none block size-full object-contain select-none', floor && 'object-bottom', className)} />
 })

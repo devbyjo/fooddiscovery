@@ -12347,12 +12347,12 @@ var require_mailer = __commonJS({
           this.setupProxy(this.options.proxy);
         }
       }
-      use(step, plugin) {
-        step = (step || "").toString();
-        if (!this._userPlugins.hasOwnProperty(step)) {
-          this._userPlugins[step] = [plugin];
+      use(step2, plugin) {
+        step2 = (step2 || "").toString();
+        if (!this._userPlugins.hasOwnProperty(step2)) {
+          this._userPlugins[step2] = [plugin];
         } else {
-          this._userPlugins[step].push(plugin);
+          this._userPlugins[step2].push(plugin);
         }
         return this;
       }
@@ -12458,23 +12458,23 @@ var require_mailer = __commonJS({
           this.transporter.version
         );
       }
-      _processPlugins(step, mail, callback) {
-        step = (step || "").toString();
-        if (!this._userPlugins.hasOwnProperty(step)) {
+      _processPlugins(step2, mail, callback) {
+        step2 = (step2 || "").toString();
+        if (!this._userPlugins.hasOwnProperty(step2)) {
           return callback();
         }
-        let userPlugins = this._userPlugins[step] || [];
-        let defaultPlugins = this._defaultPlugins[step] || [];
+        let userPlugins = this._userPlugins[step2] || [];
+        let defaultPlugins = this._defaultPlugins[step2] || [];
         if (userPlugins.length) {
           this.logger.debug(
             {
               tnx: "transaction",
               pluginCount: userPlugins.length,
-              step
+              step: step2
             },
             "Using %s plugins for %s",
             userPlugins.length,
-            step
+            step2
           );
         }
         if (userPlugins.length + defaultPlugins.length === 0) {
@@ -17154,16 +17154,16 @@ var VISITS = [
   { kind: "visit", id: "v3", by: "ananya", place: "araku", at: ago(1.9 * D), verdict: "fine", text: "Lovely room. A bit formal for us, but the coffee was great.", via: "r13" }
 ];
 var COMMENTS = [
-  { id: "c1", on: "a1", by: "sneha", text: "What time are your calls? That changes the answer.", at: ago(2.8 * H) },
+  { id: "c1", on: "a1", by: "sneha", text: "What time are your calls? That changes the answer.", at: ago(2.8 * H), thanks: 4 },
   { id: "c2", on: "a1", by: "arjun", text: "Three and four thirty. Both short.", at: ago(2.7 * H), parent: "c1" },
   { id: "c3", on: "a1", by: "nikhil", text: "Following. I need this for Koramangala too.", at: ago(1 * H) },
-  { id: "c4", on: "a2", by: "ananya", text: "Weekday morning is a different world if they can wait till Monday.", at: ago(6 * H) },
+  { id: "c4", on: "a2", by: "ananya", text: "Weekday morning is a different world if they can wait till Monday.", at: ago(6 * H), thanks: 6 },
   { id: "c5", on: "a3", by: "karthik", text: "Is it an anniversary or just a Tuesday?", at: ago(22 * H) },
-  { id: "c6", on: "r10", by: "karthik", text: "And one khara bath to share. Do not skip it.", at: ago(10 * 6e4) },
+  { id: "c6", on: "r10", by: "karthik", text: "And one khara bath to share. Do not skip it.", at: ago(10 * 6e4), thanks: 3 },
   { id: "c7", on: "r12", by: "divya", text: "Going this weekend. Is it easy to get a seat?", at: ago(1.2 * D) },
-  { id: "c8", on: "r12", by: "nikhil", text: "If you are early. After one you are queueing.", at: ago(1.1 * D), parent: "c7" },
+  { id: "c8", on: "r12", by: "nikhil", text: "If you are early. After one you are queueing.", at: ago(1.1 * D), parent: "c7", thanks: 7 },
   { id: "c9", on: "l3", by: "divya", text: "Did this in one day. Skipped dinner. No regrets.", at: ago(2 * D) },
-  { id: "c10", on: "r14", by: "ananya", text: "The chutney really is the point.", at: ago(2.8 * D) }
+  { id: "c10", on: "r14", by: "ananya", text: "The chutney really is the point.", at: ago(2.8 * D), thanks: 5 }
 ];
 var NOTICES = [
   { id: "n1", type: "follow", by: "sneha", to: "person-sneha", line: "followed you", at: ago(40 * 6e4) },
@@ -17222,47 +17222,65 @@ var HATS = { leaf: "Curry leaf", chef: "Chef", cap: "Cap", beanie: "Beanie", par
 var SNACKS = { kaapi: "Kaapi", dosa: "Dosa", vada: "Vada", chilli: "Chilli", cone: "Ice cream", pizza: "Pizza" };
 
 // ../src/game/rules.ts
-var XP = { rec: 20, answer: 15, list: 35, visit: 20, save: 2, comment: 5, endorsed: 5, followed: 0 };
-var QUEST_XP = 30;
-var PER_DAY = { rec: 5, answer: 5, list: 2, visit: 3, save: 5, comment: 3, endorsed: 10, followed: 99 };
+var XP = { rec: 20, answer: 15, list: 35, visit: 20, save: 2, comment: 5, endorsed: 5, thanked: 0, followed: 0, trail: 0 };
+var PER_DAY = { rec: 5, answer: 5, list: 2, visit: 3, save: 5, comment: 3, endorsed: 10, thanked: 99, followed: 99, trail: 99 };
 var DAY_LIMIT = 150;
-var LEVELS = [
-  { at: 0, name: "Curious Eater" },
-  { at: 150, name: "Food Explorer" },
-  { at: 400, name: "Food Enthusiast" },
-  { at: 800, name: "Local Connoisseur" },
-  { at: 1500, name: "Food Insider" }
-];
-var ENOUGH = { recWords: 5, listPlaces: 3, commentWords: 6, visitWords: 3, gemKnownBy: 2, sameText: 0.8, sameList: 0.7, visitAgainDays: 30 };
+var ENOUGH = { recWords: 5, listPlaces: 3, commentWords: 6, visitWords: 3, gem: 2, fave: 8, sameText: 0.8, sameList: 0.7, visitAgainDays: 30 };
 var TRUST = { minAccountDays: 1, fromSamePerson: 3, traded: 3, windowDays: 30 };
-var RUN = { paces: [3, 5, 7], pace: 5, spareEvery: 7, maxSpare: 2, milestones: [3, 7, 14, 30, 60, 100] };
-var QUESTS = {
-  guru: { group: 0, name: "Recommendation Guru", line: (n) => `Recommend ${n} places you like`, goal: [3, 4] },
-  curator: { group: 0, name: "Collector", line: (n) => n > 1 ? `Publish ${n} collections` : "Publish a collection of three places or more", goal: [1, 2] },
-  gem: { group: 0, name: "Hidden Gem Hunter", line: (n) => n > 1 ? `Recommend ${n} places hardly anyone has mentioned` : "Recommend a place hardly anyone has mentioned", goal: [1, 2] },
-  hood: { group: 1, name: "Neighbourhood Explorer", line: (n) => `Try or recommend ${n} places in an area that's new to you`, goal: [2, 3] },
-  sharer: { group: 1, name: "Experience Sharer", line: (n) => `Tell people how ${n} visits went`, goal: [2, 3] },
-  morning: { group: 1, name: "Early Riser", line: (n) => `Recommend ${n} breakfast places`, goal: [2, 3] },
-  helper: { group: 2, name: "Community Helper", line: (n) => n > 1 ? `Answer ${n} people's questions with a place` : "Answer someone's question with a place", goal: [1, 3] },
-  talker: { group: 2, name: "Good Company", line: (n) => `Join in on ${n} conversations`, goal: [3, 4] },
-  saver: { group: 2, name: "Next on the List", line: (n) => `Save ${n} recommendations to try`, goal: [5, 5] }
+var FAMOUS = ["mtr", "vb", "ctr", "brahmins", "veena", "taaza", "rameshwaram", "airlines", "koshys", "nagarjuna", "shivaji", "meghana", "truffles", "toit", "thirdwave", "bluetokai", "lavonne", "glens", "corner", "vvpuram"];
+var LEVELS = [
+  { name: "Curious Explorer", line: "You came for the food", needs: {} },
+  { name: "Food Scout", line: "You go out and report back", needs: { finds: 3, tips: 1 } },
+  { name: "Hidden Gem Hunter", line: "You find places before the crowd does", needs: { finds: 8, areas: 3, gems: 2 } },
+  { name: "Local Foodie", line: "You know your way around the city by taste", needs: { finds: 15, areas: 5, foods: 5, people: 5 } },
+  { name: "Taste Curator", line: "People plan their weekends around your picks", needs: { finds: 25, lists: 2, people: 20 } }
+];
+var hood = (name, art, tint, of2, area = name) => ({ page: "hood", name, line: of2, goal: 2, art, tint, area });
+var food = (name, line, art, tint, cats) => ({ page: "food", name, line, goal: 2, art, tint, cats });
+var STAMPS = {
+  indiranagar: hood("Indiranagar", "st-metro", "peach", "For the Purple Line, and everything a walk from it"),
+  koramangala: hood("Koramangala", "st-signal", "lime", "For the signal everyone gives directions from"),
+  hsr: hood("HSR Layout", "st-duck", "pink", "For the birds on Agara Lake"),
+  jayanagar: hood("Jayanagar", "st-tree", "peach", "For the tree-lined blocks"),
+  basavanagudi: hood("Basavanagudi", "st-peanut", "sky", "For Kadalekai Parishe, the groundnut fair"),
+  malleshwaram: hood("Malleshwaram", "st-flowers", "lilac", "For the flower market"),
+  central: hood("Central Bengaluru", "st-bandstand", "sky", "For the bandstand in Cubbon Park"),
+  tiffin: food("Tiffin time", "Two breakfast or South Indian places", "idli", "pink", ["breakfast", "south"]),
+  coffee: food("Coffee run", "Two cafes or coffee roasters", "pourover", "lime", ["coffee", "cafes"]),
+  meals: food("Full plate", "Two places for biryani or meals", "biryani", "sky", ["meals"]),
+  street: food("Street side", "Two street food spots", "chaat", "lilac", ["street"]),
+  bakery: food("Fresh batch", "Two bakeries", "croissant", "pink", ["bakery"]),
+  dessert: food("Sweet tooth", "Two places for dessert", "sundae", "sky", ["dessert"]),
+  western: food("Burger and slice", "Two places for burgers or pizza", "burger", "lilac", ["western"]),
+  pubs: food("Pub night", "Two pubs", "beer", "lime", ["pubs"]),
+  first: { page: "mile", name: "First find", line: "Tell people about the first place you ate at", goal: 1, won: "Your passport is open", art: "st-cloche", tint: "lime" },
+  gem: { page: "mile", name: "Hidden gem", line: "Eat somewhere only one or two people have mentioned", goal: 1, won: "Word hasn\u2019t got round about this one yet", art: "st-gem", tint: "lilac" },
+  fave: { page: "mile", name: "Crowd favourite", line: "Eat at three places people here keep recommending", goal: 3, won: "Three places this city swears by", art: "st-heart", tint: "peach" },
+  trail: { page: "mile", name: "Trail finished", line: "Go to every place in someone's collection", goal: 1, won: "Every stop, start to finish", art: "st-flag", tint: "sky" },
+  curator: { page: "mile", name: "First collection", line: "Publish a collection of three places or more", goal: 1, won: "People can follow your list now", art: "lists", tint: "pink" },
+  taste: { page: "mile", name: "Trusted taste", line: "Ten people find your tips helpful", goal: 10, won: "Ten people have found your tips helpful", art: "st-spoon", tint: "sky" },
+  company: { page: "mile", name: "Good company", line: "Five people thank you for a comment", goal: 5, won: "Five people were glad you joined in", art: "st-talk", tint: "peach" },
+  spree: { page: "mile", name: "Up for anything", line: "Finish five challenges", goal: 5, won: "That\u2019s five challenges done", art: "st-chilli", tint: "lime" }
 };
-var BADGES = {
-  first: { name: "First Discovery", line: "Recommend your first place", goal: 1 },
-  coffee: { name: "Coffee Connoisseur", line: "Recommend 10 places for coffee", goal: 10 },
-  breakfast: { name: "Breakfast Club", line: "Recommend 10 breakfast places", goal: 10 },
-  scout: { name: "Neighbourhood Scout", line: "Recommend or visit places in 5 areas", goal: 5 },
-  gem: { name: "Hidden Gem Hunter", line: "Recommend 5 lesser-known places", goal: 5 },
-  taste: { name: "Taste Maker", line: "Get 25 good calls on your tips", goal: 25 },
-  hero: { name: "Community Hero", line: "Help 20 different people find a place", goal: 20 }
+var STAMP_IDS = Object.keys(STAMPS);
+var stamp = (id2) => STAMPS[id2];
+var CHALLENGES = {
+  cafes: { group: 0, name: "Cafe hopping", line: (n) => `Find ${n} new cafes`, goal: [3, 5] },
+  newfood: { group: 0, name: "Something different", line: () => "Try a kind of food you haven't told us about yet", goal: [1, 1] },
+  hood: { group: 0, name: "Off your usual route", line: (n) => `Eat at ${n} places in an area that's new to you`, goal: [2, 3] },
+  gem: { group: 0, name: "Off the radar", line: (n) => n > 1 ? `Eat at ${n} places only one or two people have mentioned` : "Eat at a place only one or two people have mentioned", goal: [1, 2] },
+  trail: { group: 0, name: "Follow the trail", line: () => "Go to every place in someone's collection", goal: [1, 1] },
+  visits: { group: 1, name: "How was it?", line: (n) => `Say how ${n} visits went`, goal: [3, 5] },
+  sharer: { group: 1, name: "Pass it on", line: (n) => `Recommend ${n} places you like`, goal: [3, 4] },
+  curator: { group: 1, name: "Set the table", line: () => "Publish a collection of three places or more", goal: [1, 1] },
+  taker: { group: 2, name: "Take their word", line: (n) => `Eat at ${n} places someone here recommended`, goal: [2, 4] },
+  saver: { group: 2, name: "Same taste", line: (n) => `Save ${n} tips from people who like what you like`, goal: [5, 5] },
+  helper: { group: 2, name: "Lend a hand", line: (n) => n > 1 ? `Answer ${n} people's questions with a place` : "Answer someone's question with a place", goal: [1, 3] }
 };
 
 // ../src/game/engine.ts
 var DAY = 864e5;
 var dayOf = (at) => Math.floor((at + 5.5 * 36e5) / DAY);
-var weekOf = (day2) => Math.floor((day2 + 3) / 7);
-var mondayOf = (week) => week * 7 - 3;
-var startOf = (day2) => day2 * DAY - 5.5 * 36e5;
 function live(log) {
   const off = /* @__PURE__ */ new Set();
   for (const e of log) {
@@ -17272,41 +17290,52 @@ function live(log) {
   return log.filter((e) => e.kind !== "off" && e.kind !== "on" && !off.has(e.id));
 }
 var total = (log) => log.reduce((n, e) => n + e.xp, 0);
-var levelOf = (xp) => LEVELS.reduce((n, l, i) => xp >= l.at ? i + 1 : n, 1);
-var ACTIVE = ["rec", "answer", "list", "visit", "save", "comment"];
-var active = (e) => e.counts && ACTIVE.includes(e.kind);
 var tipped = (e) => e.counts && (e.kind === "rec" || e.kind === "answer");
+var ate = (e) => e.counts && (e.kind === "visit" || tipped(e) && !!e.been);
+function findsOf(on) {
+  const out = /* @__PURE__ */ new Map();
+  for (const e of on) if (ate(e)) {
+    const f = out.get(e.place);
+    if (f) {
+      f.gem ||= !!e.gem;
+      f.fave ||= !!e.fave;
+    } else out.set(e.place, { place: e.place, area: e.area, cats: e.cats ?? [], at: e.at, gem: !!e.gem, fave: !!e.fave });
+  }
+  return [...out.values()];
+}
 var uniq = (xs) => [...new Set(xs)];
 var words = (t) => uniq(t.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter((w) => w.length > 1));
 var alike = (a, b) => {
   const both = a.filter((x2) => b.includes(x2)).length, all = (/* @__PURE__ */ new Set([...a, ...b])).size;
   return all ? both / all : 0;
 };
+var rare = (place, knownBy2) => knownBy2 > 0 && knownBy2 <= ENOUGH.gem && !FAMOUS.includes(place);
 function judge(log, a) {
   const past = live(log), day2 = dayOf(a.at), said = "text" in a ? words(a.text) : [], sig = said.slice(0, 40).join(" ") || void 0;
   const base = { at: a.at, ref: a.ref, ..."place" in a ? { place: a.place, area: a.area, cats: a.cats } : {} };
   const no = (kind, key3, why, extra = {}) => ({ ...base, kind, key: key3, xp: 0, counts: false, why, ...extra });
   const yes = (kind, key3, worth, extra = {}) => {
-    const today = past.filter((e) => dayOf(e.at) === day2 && e.xp > 0 && e.kind !== "quest"), left = DAY_LIMIT - today.reduce((n, e) => n + e.xp, 0);
+    const today = past.filter((e) => dayOf(e.at) === day2 && e.xp > 0), left = DAY_LIMIT - today.reduce((n, e) => n + e.xp, 0);
     const xp = today.filter((e) => e.kind === kind).length >= PER_DAY[kind] ? 0 : Math.max(0, Math.min(worth, left));
     return { ...base, kind, key: key3, xp, counts: true, ...worth > 0 && xp === 0 ? { why: "limit" } : {}, ...extra };
   };
   const used = (key3) => past.some((e) => e.counts && e.key === key3);
   const copied = () => said.length > 0 && past.some((e) => e.sig && e.ref !== a.ref && alike(said, e.sig.split(" ")) >= ENOUGH.sameText);
+  const crowd = (n) => ({ gem: "place" in a && rare(a.place, n), fave: n >= ENOUGH.fave });
   if (a.kind === "rec") {
     const known = past.some((e) => tipped(e) && e.place === a.place), first = !known, kind = a.ask ? "answer" : "rec", key3 = a.ask ? "answer:" + a.ask : "rec:" + a.place;
     if (used(key3) || !a.ask && known) return no(kind, key3, "repeat");
     if (said.length < ENOUGH.recWords) return no(kind, key3, "thin");
     if (copied()) return no(kind, key3, "copy");
     if (!a.been && !a.sourced) return no(kind, key3, "source");
-    return yes(kind, key3, first ? XP.rec : XP.answer, { sig, first, gem: first && a.knownBy <= ENOUGH.gemKnownBy });
+    return yes(kind, key3, first ? XP.rec : XP.answer, { sig, first, been: a.been, ...crowd(a.knownBy) });
   }
   if (a.kind === "visit") {
     const key3 = `visit:${a.place}:${day2}`;
     if (past.some((e) => e.kind === "visit" && e.counts && e.place === a.place && day2 - dayOf(e.at) < ENOUGH.visitAgainDays)) return no("visit", key3, "repeat");
     if (a.photo && past.some((e) => e.photo === a.photo)) return no("visit", key3, "copy");
-    if (!a.photo) return said.length >= ENOUGH.visitWords ? { ...yes("visit", key3, 0), why: "photo" } : no("visit", key3, "photo");
-    return yes("visit", key3, XP.visit, { photo: a.photo });
+    if (!a.photo && said.length < ENOUGH.visitWords) return no("visit", key3, "photo");
+    return yes("visit", key3, a.photo ? XP.visit : 0, { photo: a.photo, tip: a.tip, ...crowd(a.knownBy) });
   }
   if (a.kind === "list") {
     const key3 = "list:" + a.ref, set = uniq(a.places);
@@ -17317,7 +17346,7 @@ function judge(log, a) {
   }
   if (a.kind === "save") {
     const key3 = "save:" + a.place;
-    return used(key3) ? no("save", key3, "repeat") : a.tip ? yes("save", key3, XP.save) : no("save", key3, "notip");
+    return used(key3) ? no("save", key3, "repeat") : a.tip ? yes("save", key3, XP.save, { near: a.near }) : no("save", key3, "notip");
   }
   if (a.kind === "comment") {
     const key3 = `comment:${a.on}:${day2}`;
@@ -17326,127 +17355,122 @@ function judge(log, a) {
     if (said.length < ENOUGH.commentWords) return no("comment", key3, "thin");
     return copied() ? no("comment", key3, "copy") : yes("comment", key3, XP.comment, { sig });
   }
-  if (a.kind === "endorsed") {
-    const key3 = `endorsed:${a.ref}:${a.by}`, x2 = { by: a.by, helped: a.asker };
-    if (a.self) return no("endorsed", key3, "self", { by: a.by });
-    if (used(key3)) return no("endorsed", key3, "repeat", { by: a.by });
-    if (a.accountDays < TRUST.minAccountDays) return no("endorsed", key3, "newcomer", { by: a.by });
-    if (a.traded >= TRUST.traded) return no("endorsed", key3, "traded", { by: a.by });
-    if (past.filter((e) => e.kind === "endorsed" && e.counts && e.by === a.by && a.at - e.at < TRUST.windowDays * DAY).length >= TRUST.fromSamePerson) return no("endorsed", key3, "pair", { by: a.by });
-    return yes("endorsed", key3, XP.endorsed, x2);
+  if (a.kind === "trail") {
+    const key3 = "trail:" + a.ref, set = uniq(a.places);
+    return used(key3) ? no("trail", key3, "repeat") : a.own ? no("trail", key3, "self") : set.length < ENOUGH.listPlaces ? no("trail", key3, "short") : yes("trail", key3, 0, { sig: set.join(" ") });
   }
+  if (a.kind === "endorsed" || a.kind === "thanked") {
+    const kind = a.kind, key3 = `${kind}:${a.ref}:${a.by}`;
+    if (a.self) return no(kind, key3, "self", { by: a.by });
+    if (used(key3)) return no(kind, key3, "repeat", { by: a.by });
+    if (a.accountDays < TRUST.minAccountDays) return no(kind, key3, "newcomer", { by: a.by });
+    if (a.traded >= TRUST.traded) return no(kind, key3, "traded", { by: a.by });
+    if (past.filter((e) => e.kind === kind && e.counts && e.by === a.by && a.at - e.at < TRUST.windowDays * DAY).length >= TRUST.fromSamePerson) return no(kind, key3, "pair", { by: a.by });
+    return yes(kind, key3, XP[kind], { by: a.by });
+  }
+  if (a.kind !== "followed") throw new Error("unknown action");
   const key2 = `followed:${a.rec}:${a.by}`;
-  return a.self ? no("followed", key2, "self") : used(key2) ? no("followed", key2, "repeat") : yes("followed", key2, 0, { by: a.by, helped: true });
+  return a.self ? no("followed", key2, "self") : used(key2) ? no("followed", key2, "repeat") : yes("followed", key2, 0, { by: a.by });
+}
+var areasOf = (finds) => new Set(finds.map((f) => f.area).filter((a) => a !== "Bengaluru"));
+function measure(log) {
+  const on = live(log), finds = findsOf(on), n = (f) => on.filter((e) => e.counts && f(e));
+  return {
+    finds: finds.length,
+    tips: new Set(n(tipped).map((e) => e.place)).size,
+    areas: areasOf(finds).size,
+    foods: FOODS.filter((id2) => finds.some((f) => fills(id2, f))).length,
+    gems: finds.filter((f) => f.gem).length,
+    people: new Set(n((e) => ["endorsed", "thanked", "followed"].includes(e.kind)).map((e) => e.by)).size,
+    lists: n((e) => e.kind === "list").length
+  };
+}
+var met = (m, i) => Object.entries(LEVELS[i].needs).every(([k, goal]) => m[k] >= goal);
+var levelOf = (m) => {
+  let n = 1;
+  while (n < LEVELS.length && met(m, n)) n++;
+  return n;
+};
+var FOODS = STAMP_IDS.filter((id2) => stamp(id2).page === "food");
+var fills = (id2, f) => {
+  const s = stamp(id2);
+  return s.area ? s.area === f.area : !!s.cats?.some((c) => f.cats.includes(c));
+};
+function stampCount(log, id2) {
+  const on = live(log), finds = findsOf(on), page = stamp(id2).page, who = (kind) => new Set(on.filter((e) => e.kind === kind && e.counts).map((e) => e.by)).size, some2 = (kind) => on.filter((e) => e.kind === kind && e.counts).length;
+  if (page !== "mile") return finds.filter((f) => fills(id2, f)).length;
+  if (id2 === "first") return finds.length;
+  if (id2 === "gem") return finds.filter((f) => f.gem).length;
+  if (id2 === "fave") return finds.filter((f) => f.fave).length;
+  return id2 === "trail" ? some2("trail") : id2 === "curator" ? some2("list") : id2 === "taste" ? who("endorsed") : id2 === "company" ? who("thanked") : some2("challenge");
 }
 var hash = (t) => [...t].reduce((h, c) => Math.imul(h, 31) + c.charCodeAt(0) >>> 0, 7);
-var FEEDS = {
-  guru: tipped,
-  curator: (e) => e.kind === "list" && e.counts,
-  gem: (e) => tipped(e) && !!e.gem,
-  hood: (e) => tipped(e) || e.kind === "visit" && e.counts,
-  sharer: (e) => e.kind === "visit" && e.counts,
-  morning: (e) => tipped(e) && !!e.cats?.includes("breakfast"),
-  helper: (e) => e.kind === "answer" && e.counts,
-  talker: (e) => e.kind === "comment" && e.counts,
-  saver: (e) => e.kind === "save" && e.counts
-};
-var areasOf = (log) => uniq(log.filter(FEEDS.hood).map((e) => e.area));
-function questsFor(g2, week) {
-  const from = startOf(mondayOf(week)), before = g2.log.filter((e) => e.at < from), lately = before.filter((e) => e.at >= from - 28 * DAY), level = levelOf(total(before)), seed = hash(g2.user) + week;
-  return [0, 1, 2].map((group) => {
-    const pool = Object.keys(QUESTS).filter((q) => QUESTS[q].group === group && !(q === "hood" && areasOf(before).length > 5)), turn = pool.map((_, i) => pool[(seed + i) % pool.length]);
-    const id2 = week % 3 === group && lately.length ? [...turn].sort((a, b) => lately.filter(FEEDS[b]).length - lately.filter(FEEDS[a]).length)[0] : turn[0];
-    return { id: id2, goal: QUESTS[id2].goal[level >= 4 ? 1 : 0] };
-  });
+var GROUPS = [0, 1, 2];
+var foodsIn = (f) => FOODS.filter((id2) => f.some((x2) => fills(id2, x2)));
+function challengesFor(g2, group) {
+  const on = live(g2.log), k = on.filter((e) => e.key.startsWith(`challenge:${group}:`)).length, last = on.findLastIndex((e) => e.key.startsWith(`challenge:${group}:`)), before = on.slice(0, last + 1), since = on.slice(last + 1);
+  const had = findsOf(before), knew = new Set(had.map((f) => f.place)), now2 = findsOf(since).filter((f) => !knew.has(f.place)), n = (f) => since.filter((e) => e.counts && f(e)).length;
+  const all = Object.keys(CHALLENGES).filter((c) => CHALLENGES[c].group === group), done = on.filter((e) => e.kind === "challenge").map((e) => e.ref);
+  const open = (c) => c === "hood" ? areasOf(had).size < 6 : c === "newfood" ? had.length > 0 && foodsIn(had).length < FOODS.length : true;
+  let i = (hash(g2.user) + k + (g2.skips?.[group] ?? 0)) % all.length;
+  for (let t = 0; t < all.length && !open(all[i]); t++) i = (i + 1) % all.length;
+  const id2 = all[i], goal = CHALLENGES[id2].goal[done.includes(id2) ? 1 : 0], areas = areasOf(had), foods = foodsIn(had);
+  const count = {
+    cafes: () => now2.filter((f) => fills("coffee", f)).length,
+    newfood: () => now2.filter((f) => foodsIn([f]).some((x2) => !foods.includes(x2))).length,
+    gem: () => now2.filter((f) => f.gem).length,
+    trail: () => n((e) => e.kind === "trail"),
+    hood: () => Math.max(0, ...[...areasOf(now2)].filter((a) => !areas.has(a)).map((a) => now2.filter((f) => f.area === a).length)),
+    visits: () => n((e) => e.kind === "visit"),
+    sharer: () => new Set(since.filter(tipped).map((e) => e.place)).size,
+    curator: () => n((e) => e.kind === "list"),
+    taker: () => new Set(since.filter((e) => e.kind === "visit" && e.counts && e.tip).map((e) => e.place)).size,
+    saver: () => n((e) => e.kind === "save" && !!e.near),
+    helper: () => n((e) => e.kind === "answer")
+  }[id2]();
+  return { id: id2, goal, n: Math.min(goal, count), group, k };
 }
-function questCount(g2, id2, week) {
-  const mine = live(g2.log).filter((e) => weekOf(dayOf(e.at)) === week && FEEDS[id2](e));
-  if (id2 !== "hood") return ["guru", "gem", "morning"].includes(id2) ? new Set(mine.map((e) => e.place)).size : mine.length;
-  const old = areasOf(g2.log.filter((e) => e.at < startOf(mondayOf(week)))), fresh = mine.filter((e) => !old.includes(e.area));
-  return Math.max(0, ...uniq(fresh.map((e) => e.area)).map((a) => new Set(fresh.filter((e) => e.area === a).map((e) => e.place)).size));
-}
-function badgeCount(log, id2) {
-  const on = live(log), tips = on.filter(tipped), places = (f) => new Set(tips.filter(f).map((e) => e.place)).size;
-  if (id2 === "first") return Math.min(1, tips.length);
-  if (id2 === "coffee") return places((e) => e.cats.some((c) => c === "coffee" || c === "cafes"));
-  if (id2 === "breakfast") return places((e) => e.cats.includes("breakfast"));
-  if (id2 === "scout") return areasOf(on).length;
-  if (id2 === "gem") return places((e) => !!e.gem);
-  return id2 === "taste" ? on.filter((e) => e.kind === "endorsed" && e.counts).length : new Set(on.filter((e) => e.counts && e.helped).map((e) => e.by)).size;
-}
-function stageOf(log) {
-  const did = log.filter(active), days = new Set(did.map((e) => dayOf(e.at))).size, xp = log.reduce((n2, e) => n2 + Math.max(0, e.kind === "on" ? 0 : e.xp), 0);
-  const steps = [did.length > 0, did.length >= 3 || xp >= 40, days >= 2, days >= 3, days >= 5 || days >= 3 && xp >= 150], n = steps.findIndex((x2) => !x2);
-  return n < 0 ? 5 : n;
-}
-function runOf(g2, now2) {
-  const today = dayOf(now2), done = new Set(live(g2.log).filter(active).map((e) => dayOf(e.at))), marks = /* @__PURE__ */ new Map(), rests = /* @__PURE__ */ new Map();
-  const paceFor = (week2) => g2.pace.filter((p3) => p3.from <= week2).at(-1)?.days ?? RUN.pace;
-  let run = 0, best = 0, last = 0, spare = 0;
-  for (let d = Math.min(today, ...done); d <= today; d++) {
-    const w = weekOf(d);
-    if (done.has(d)) {
-      run++;
-      best = Math.max(best, run);
-      marks.set(d, "done");
-      if (run % RUN.spareEvery === 0) spare = Math.min(RUN.maxSpare, spare + 1);
-    } else if (d === today) marks.set(d, "today");
-    else if (run) {
-      if ((rests.get(w) ?? 0) < 7 - paceFor(w)) {
-        rests.set(w, (rests.get(w) ?? 0) + 1);
-        marks.set(d, "rest");
-      } else if (spare) {
-        spare--;
-        marks.set(d, "spare");
-      } else {
-        last = run;
-        run = 0;
-        marks.set(d, "missed");
-      }
-    }
-  }
-  const week = weekOf(today), pace = paceFor(week), restLeft = Math.max(0, 7 - pace - (rests.get(week) ?? 0)), monday = mondayOf(week);
-  const days = Array.from({ length: 7 }, (_, i) => ({ day: monday + i, mark: marks.get(monday + i) ?? (monday + i > today ? "ahead" : "none") }));
-  return { run, best, last, spare, pace, nextPace: g2.pace.at(-1)?.days ?? RUN.pace, restLeft, days, done: days.filter((d) => d.mark === "done").length, today: done.has(today), lastCall: run > 0 && !done.has(today) && !restLeft && !spare, next: RUN.milestones.find((m) => m > run) };
-}
-var setPace = (g2, days, now2) => {
-  const w = weekOf(dayOf(now2)), from = g2.pace.length ? w + 1 : w;
-  return { ...g2, pace: [...g2.pace.filter((p3) => p3.from < from), { from, days }] };
-};
 var add = (log, e) => [...log, { ...e, id: "e" + log.length }];
 function settle(g2, at) {
   let log = g2.log;
-  const has = (key2) => live(log).some((e) => e.key === key2), week = weekOf(dayOf(at));
-  if (stageOf(log) >= 4) for (const q of questsFor(g2, week)) {
-    const key2 = `quest:${week}:${q.id}`;
-    if (!has(key2) && questCount({ ...g2, log }, q.id, week) >= q.goal) log = add(log, { at, kind: "quest", ref: q.id, key: key2, xp: QUEST_XP, counts: true });
+  const has = (key2) => live(log).some((e) => e.key === key2);
+  for (const x2 of GROUPS) {
+    const c = challengesFor({ ...g2, log }, x2);
+    if (c.n >= c.goal) log = add(log, { at, kind: "challenge", ref: c.id, key: `challenge:${x2}:${c.k}`, xp: 0, counts: true });
   }
-  for (const id2 of Object.keys(BADGES)) if (!has("badge:" + id2) && badgeCount(log, id2) >= BADGES[id2].goal) log = add(log, { at, kind: "badge", ref: id2, key: "badge:" + id2, xp: 0, counts: true });
+  for (const id2 of STAMP_IDS) if (!has("stamp:" + id2) && stampCount(log, id2) >= stamp(id2).goal) log = add(log, { at, kind: "stamp", ref: id2, key: "stamp:" + id2, xp: 0, counts: true });
   return { ...g2, log };
 }
-function moments(a, b, at) {
-  const fresh = b.log.slice(a.log.length), up = levelOf(total(b.log)), run = runOf(b, at).run, was = runOf(a, at).run;
-  return [...up > levelOf(total(a.log)) ? [{ kind: "level", level: up }] : [], ...fresh.filter((e) => e.kind === "badge").map((e) => ({ kind: "badge", id: e.ref })), ...fresh.filter((e) => e.kind === "quest").map((e) => ({ kind: "quest", id: e.ref })), ...run > was && RUN.milestones.includes(run) ? [{ kind: "run", days: run }] : []];
+function news(a, b) {
+  const fresh2 = b.log.slice(a.log.length), up = levelOf(measure(b.log));
+  if (!fresh2.some((e) => e.counts)) return { moments: [] };
+  const moments = [...fresh2.filter((e) => e.kind === "stamp").map((e) => ({ kind: "stamp", id: e.ref })), ...up > levelOf(measure(a.log)) ? [{ kind: "level", level: up }] : [], ...fresh2.filter((e) => e.kind === "challenge").map((e) => ({ kind: "challenge", id: e.ref }))];
+  const got = new Set(live(b.log).filter((e) => e.kind === "stamp").map((e) => e.ref));
+  const near = [...STAMP_IDS.filter((id2) => !got.has(id2)).map((id2) => ({ kind: "stamp", id: id2, n: stampCount(b.log, id2), was: stampCount(a.log, id2), goal: stamp(id2).goal })), ...GROUPS.map((x2) => ({ now: challengesFor(b, x2), was: challengesFor(a, x2) })).filter((x2) => x2.now.k === x2.was.k).map(({ now: now2, was }) => ({ kind: "challenge", id: now2.id, n: now2.n, was: was.n, goal: now2.goal }))].filter((x2) => x2.n > x2.was && x2.n < x2.goal).map(({ was: _, ...x2 }) => x2).sort((x2, y) => y.n / y.goal - x2.n / x2.goal);
+  return { moments, moved: near[0] };
 }
+var swap = (g2, group) => ({ ...g2, skips: GROUPS.map((x2) => (g2.skips?.[x2] ?? 0) + Number(x2 === group)) });
 function record(g2, a) {
   const e = judge(g2.log, a);
-  if (e.why === "repeat" && a.kind !== "rec" && a.kind !== "visit") return { game: g2, xp: 0, why: e.why, moments: [] };
+  if (e.why === "repeat" && a.kind !== "rec" && a.kind !== "visit") return { game: g2, xp: 0, counts: false, why: e.why, moments: [] };
   const game = settle({ ...g2, log: add(g2.log, e) }, a.at);
-  return { game, xp: total(game.log) - total(g2.log), why: e.why, moments: moments(g2, game, a.at) };
+  return { game, xp: total(game.log) - total(g2.log), counts: e.counts, why: e.why, ...news(g2, game) };
 }
 function takeBack(g2, ref, at, by, mine = true) {
   let log = g2.log;
   const off = (e) => {
     log = add(log, { at, kind: "off", ref: e.ref, key: e.key, xp: -e.xp, counts: false, of: e.id });
   };
-  const hit = live(log).filter((e) => e.ref === ref && e.kind !== "quest" && e.kind !== "badge" && (!by || e.by === by));
+  const hit = live(log).filter((e) => e.ref === ref && e.kind !== "challenge" && e.kind !== "stamp" && (!by || e.by === by));
   hit.forEach(off);
   if (mine) {
-    for (const w of uniq(hit.map((e) => weekOf(dayOf(e.at))))) for (const q of questsFor(g2, w)) {
-      const e = live(log).find((x2) => x2.key === `quest:${w}:${q.id}`);
-      if (e && questCount({ ...g2, log }, q.id, w) < q.goal) off(e);
+    const been = findsOf(live(log)).map((f) => f.place);
+    for (const e of live(log).filter((x2) => x2.kind === "trail" && !x2.sig.split(" ").every((p3) => been.includes(p3)))) off(e);
+    for (const x2 of GROUPS) {
+      const e = live(log).findLast((y) => y.key.startsWith(`challenge:${x2}:`));
+      if (e && challengesFor({ ...g2, log: log.map((y) => y.id === e.id ? { ...y, key: "checking" } : y) }, x2).n < challengesFor({ ...g2, log: g2.log.slice(0, +e.id.slice(1)) }, x2).goal) off(e);
     }
-    for (const e of live(log).filter((x2) => x2.kind === "badge")) if (badgeCount(log, e.ref) < BADGES[e.ref].goal) off(e);
+    for (const e of live(log).filter((x2) => x2.kind === "stamp")) if (stampCount(log, e.ref) < stamp(e.ref).goal) off(e);
   }
   return { ...g2, log };
 }
@@ -17460,24 +17484,22 @@ function putBack(g2, ref, at) {
   }
   return { ...g2, log };
 }
-function read(g2, now2) {
-  const on = live(g2.log), xp = total(g2.log), level = levelOf(xp), from = LEVELS[level - 1].at, to = LEVELS[level]?.at, week = weekOf(dayOf(now2)), stage = stageOf(g2.log);
-  const quests = stage >= 4 ? questsFor(g2, week).map((q) => ({ ...q, n: Math.min(q.goal, questCount(g2, q.id, week)), done: on.some((e) => e.key === `quest:${week}:${q.id}`) })) : [];
-  const badges = Object.keys(BADGES).map((id2) => ({ id: id2, goal: BADGES[id2].goal, n: Math.min(BADGES[id2].goal, badgeCount(g2.log, id2)), at: on.find((e) => e.key === "badge:" + id2)?.at }));
+function read(g2) {
+  const on = live(g2.log), m = measure(g2.log), level = levelOf(m), to = LEVELS[level], needs = to ? Object.entries(to.needs).map(([id2, goal]) => ({ id: id2, goal, n: Math.min(goal, m[id2]) })) : [], finds = findsOf(on);
+  const stamps = STAMP_IDS.map((id2) => ({ id: id2, goal: stamp(id2).goal, n: Math.min(stamp(id2).goal, stampCount(g2.log, id2)), at: on.find((e) => e.key === "stamp:" + id2)?.at })), left = stamps.filter((s) => !s.at);
   return {
-    stage,
-    xp,
+    started: on.some((e) => e.counts),
     level,
     name: LEVELS[level - 1].name,
-    next: to === void 0 ? void 0 : { name: LEVELS[level].name, left: to - xp },
-    part: to === void 0 ? 1 : (xp - from) / (to - from),
-    today: on.filter((e) => dayOf(e.at) === dayOf(now2)).reduce((n, e) => n + e.xp, 0),
-    run: runOf(g2, now2),
-    quests,
-    questEnds: mondayOf(week + 1) - dayOf(now2),
-    badges,
-    areas: areasOf(on),
-    impact: { people: badgeCount(g2.log, "hero"), visits: on.filter((e) => e.kind === "followed" && e.counts).length, calls: badgeCount(g2.log, "taste") }
+    next: to && { name: to.name, needs },
+    part: needs.length ? needs.reduce((n, x2) => n + x2.n / x2.goal, 0) / needs.length : 1,
+    stamps,
+    got: stamps.length - left.length,
+    nearest: left.filter((s) => s.n > 0).sort((a, b) => a.goal - a.n - (b.goal - b.n) || b.n / b.goal - a.n / a.goal)[0],
+    finds,
+    challenges: GROUPS.map((x2) => challengesFor(g2, x2)),
+    done: on.filter((e) => e.kind === "challenge").length,
+    impact: { people: m.people, visits: on.filter((e) => e.kind === "followed" && e.counts).length, calls: on.filter((e) => e.kind === "endorsed" && e.counts).length }
   };
 }
 function audit(log) {
@@ -17488,10 +17510,25 @@ function audit(log) {
     if (e.of && !log.slice(0, i).some((x2) => x2.id === e.of && Math.abs(x2.xp) === Math.abs(e.xp))) bad.push("takes back something else: " + e.id);
     if (e.kind !== "off" && (e.xp < 0 || e.xp > 0 && !e.counts && e.kind !== "on")) bad.push("XP without a reason: " + e.id);
   });
-  on.filter((e) => e.kind !== "quest").forEach((e) => byDay.set(dayOf(e.at), (byDay.get(dayOf(e.at)) ?? 0) + e.xp));
+  on.forEach((e) => byDay.set(dayOf(e.at), (byDay.get(dayOf(e.at)) ?? 0) + e.xp));
   byDay.forEach((n, d) => n > DAY_LIMIT && bad.push(`over the daily limit on day ${d}`));
   if (total(log) !== on.reduce((n, e) => n + e.xp, 0)) bad.push("the total doesn't match");
   return bad;
+}
+
+// ../src/game/play.ts
+function step(g2, a, lists, me = "you") {
+  let r2 = record(g2, a);
+  if (a.kind !== "visit" && a.kind !== "rec" || !r2.counts) return r2;
+  const been = findsOf(live(r2.game.log)).map((f) => f.place);
+  for (const l of lists) {
+    const places = l.items.map((i) => i.place);
+    if (l.by === me || places.length < ENOUGH.listPlaces || !places.includes(a.place) || !places.every((p3) => been.includes(p3))) continue;
+    const t = record(r2.game, { kind: "trail", ref: l.id, at: a.at, places, own: false });
+    r2 = { ...r2, game: t.game, moments: [...r2.moments, ...t.moments], moved: t.moved ?? r2.moved };
+  }
+  const done = new Set(r2.moments.map((m) => "id" in m ? m.id : ""));
+  return r2.moved && done.has(r2.moved.id) ? { ...r2, moved: void 0 } : r2;
 }
 
 // service.ts
@@ -17506,8 +17543,8 @@ var Refused = class extends Error {
 var iso = (at) => new Date(at).toISOString();
 async function load(q, person) {
   const rows = await q("select n, at, kind, ref, key, xp, counts, reverses, detail from xp_events where person = $1 order by n", [person]);
-  const pace = await q("select from_week as from, days from run_settings where person = $1 order by from_week", [person]);
-  return { user: person, pace, log: rows.map((r2) => ({ ...r2.detail, id: "e" + r2.n, at: r2.at.getTime(), kind: r2.kind, ref: r2.ref, key: r2.key, xp: r2.xp, counts: r2.counts, ...r2.reverses === null ? {} : { of: "e" + r2.reverses } })) };
+  const [p3] = await q("select skips from people where id = $1", [person]);
+  return { user: person, v: 2, skips: p3?.skips, log: rows.map((r2) => ({ ...r2.detail, id: "e" + r2.n, at: r2.at.getTime(), kind: r2.kind, ref: r2.ref, key: r2.key, xp: r2.xp, counts: r2.counts, ...r2.reverses === null ? {} : { of: "e" + r2.reverses } })) };
 }
 async function store(q, before, after) {
   for (const e of after.log.slice(before.log.length)) {
@@ -17518,12 +17555,14 @@ async function store(q, before, after) {
       if (kind !== "on" || after.log[back].counts) await q("insert into xp_claims (person, key, n) values ($1,$2,$3)", [after.user, key2, back ?? n]);
     }
   }
+  if (after.log.length > before.log.length) await q("update people set level = $2 where id = $1", [after.user, levelOf(measure(after.log))]);
 }
 var lock = async (q, ...people) => {
   for (const p3 of [...new Set(people)].sort()) await q("select pg_advisory_xact_lock(hashtextextended($1, 0))", [p3]);
 };
 async function act(q, person, a) {
-  const g2 = await load(q, person), r2 = record(g2, a);
+  const lists = a.kind === "visit" || a.kind === "rec" ? await q("select id, author as by, items from lists where author <> $1 and removed_at is null and items @> $2::jsonb order by at desc limit 200", [person, JSON.stringify([{ place: a.place }])]) : [];
+  const g2 = await load(q, person), r2 = step(g2, a, lists, person);
   await store(q, g2, r2.game);
   return r2;
 }
@@ -17538,18 +17577,24 @@ var photoOf = async (q, me, id2) => {
   const p3 = await one(q("select p.sha256, exists (select 1 from photos o where o.sha256 = p.sha256 and o.author <> p.author) as seen from photos p where p.id = $1 and p.author = $2", [id2, me]), "no_such_photo");
   return p3.seen ? void 0 : p3.sha256;
 };
-var reply = ({ xp, why, moments: moments2 }) => ({ xp, why, moments: moments2 });
+var reply = ({ counts, why, moments, moved }) => ({ counts, why, moments, moved });
+var counted = (g2) => live(g2.log).filter((e) => e.counts).length;
+var knownBy = async (q, me, place) => {
+  const [r2] = await q("select count(distinct r.author)::int + coalesce(sum((select count(*) from endorsements e where e.rec = r.id and e.person <> $1)), 0)::int as n, count(*)::int as tips from recs r where r.place = $2 and r.author <> $1 and r.removed_at is null", [me, place]);
+  return { knownBy: r2.n + mentions(place).length, tip: r2.tips > 0 };
+};
+var SAME_TASTE = (a, b) => `(select count(*) from jsonb_array_elements_text(${a}.eats->'likes') x where x in (select jsonb_array_elements_text(${b}.eats->'likes'))) >= 2`;
 function service(db, now2 = Date.now) {
-  const again = { xp: 0, repeat: true, moments: [] };
+  const again = { counts: false, repeat: true, moments: [] };
   return {
     recommend: (me, b) => db.tx(async (q) => {
       await lock(q, me);
       const p3 = await placeOf(q, b.place), ask = b.ask ? await one(q("select author from asks where id = $1 and removed_at is null", [b.ask]), "no_such_question") : void 0;
-      const [known] = await q("select count(distinct author)::int as n from recs where place = $1 and author <> $2 and removed_at is null", [p3.id, me]);
+      const { knownBy: known } = await knownBy(q, me, p3.id);
       await photoOf(q, me, b.photo);
       const made = await q("insert into recs (id, author, place, been, body, link, ask, at, tags, photo) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) on conflict (id) do nothing returning id", [b.id, me, p3.id, b.been, b.text.trim(), b.link ?? null, b.ask ?? null, iso(now2()), b.tags ?? [], b.photo ?? null]);
       if (!made.length) return again;
-      return reply(await act(q, me, { kind: "rec", ref: b.id, at: now2(), place: p3.id, area: p3.area, cats: p3.cats, text: b.text, been: b.been, sourced: !!b.link, knownBy: known.n, ask: ask && ask.author !== me ? b.ask : void 0 }));
+      return reply(await act(q, me, { kind: "rec", ref: b.id, at: now2(), place: p3.id, area: p3.area, cats: p3.cats, text: b.text, been: b.been, sourced: !!b.link, knownBy: known, ask: ask && ask.author !== me ? b.ask : void 0 }));
     }),
     collect: (me, b) => db.tx(async (q) => {
       await lock(q, me);
@@ -17566,7 +17611,7 @@ function service(db, now2 = Date.now) {
       const photo = await photoOf(q, me, b.photo);
       const made = await q("insert into visits (id, author, place, verdict, body, photo, tip, at) values ($1,$2,$3,$4,$5,$6,$7,$8) on conflict (id) do nothing returning id", [b.id, me, p3.id, b.verdict, (b.text ?? "").trim(), b.photo ?? null, tip ? b.tip : null, iso(now2())]);
       if (!made.length) return again;
-      const r2 = await act(q, me, { kind: "visit", ref: b.id, at: now2(), place: p3.id, area: p3.area, cats: p3.cats, text: b.text ?? "", photo });
+      const r2 = await act(q, me, { kind: "visit", ref: b.id, at: now2(), place: p3.id, area: p3.area, cats: p3.cats, text: b.text ?? "", photo, ...await knownBy(q, me, p3.id) });
       if (tip) await act(q, tip.author, { kind: "followed", ref: b.id, at: now2(), by: me, self: tip.author === me, rec: b.tip });
       return reply(r2);
     }),
@@ -17575,8 +17620,8 @@ function service(db, now2 = Date.now) {
       const p3 = b.kind === "place" ? await placeOf(q, b.ref) : (await one(q(`select 1 from ${b.kind}s where id::text = $1 and removed_at is null`, [b.ref]), "no_such_post"), void 0);
       const made = await q("insert into saves (person, kind, ref, via, at) values ($1,$2,$3,$4,$5) on conflict do nothing returning ref", [me, b.kind, b.ref, b.via ?? null, iso(now2())]);
       if (!made.length || !p3) return again;
-      const [tip] = await q("select exists (select 1 from recs where place = $1 and author <> $2 and removed_at is null) as yes", [p3.id, me]);
-      return reply(await act(q, me, { kind: "save", ref: p3.id, at: now2(), place: p3.id, area: p3.area, cats: p3.cats, tip: tip.yes }));
+      const [tip] = await q(`select count(*) > 0 as yes, coalesce(bool_or(($3::text is null or r.id::text = $3) and ${SAME_TASTE("w", "m")}), false) as near from recs r join people w on w.id = r.author join people m on m.id = $2 where r.place = $1 and r.author <> $2 and r.removed_at is null`, [p3.id, me, b.via ?? null]);
+      return reply(await act(q, me, { kind: "save", ref: p3.id, at: now2(), place: p3.id, area: p3.area, cats: p3.cats, tip: tip.yes, near: tip.near }));
     }),
     unsave: (me, kind, ref) => db.q("delete from saves where person = $1 and kind = $2 and ref = $3", [me, kind, ref]).then(() => ({ ok: true })),
     comment: (me, b) => db.tx(async (q) => {
@@ -17588,15 +17633,36 @@ function service(db, now2 = Date.now) {
       if (!made.length) return again;
       return reply(await act(q, me, { kind: "comment", ref: b.id, on: b.about, at: now2(), text: b.text, alone: owner.author === me && !others.yes }));
     }),
-    /** The XP goes to the person who wrote the tip. */
+    /** It counts for the person who wrote the tip. */
     endorse: (me, rec) => db.tx(async (q) => {
-      const r2 = await one(q("select r.author, a.author as asker from recs r left join asks a on a.id = r.ask where r.id = $1 and r.removed_at is null", [rec]), "no_such_tip");
+      const r2 = await one(q("select author from recs where id = $1 and removed_at is null", [rec]), "no_such_tip");
       if (r2.author === me) throw new Refused(409, "own_tip");
       await lock(q, me, r2.author);
       const made = await q("insert into endorsements (rec, person, at) values ($1,$2,$3) on conflict do nothing returning rec", [rec, me, iso(now2())]);
       if (!made.length) return { ok: true, repeat: true };
       const [t] = await q(`select extract(epoch from ($3::timestamptz - p.created_at)) / 86400 as days, (select count(*)::int from endorsements e join recs x on x.id = e.rec where e.person = $2 and x.author = $1 and e.at > $3::timestamptz - interval '30 days') as traded from people p where p.id = $1`, [me, r2.author, iso(now2())]);
-      await act(q, r2.author, { kind: "endorsed", ref: rec, at: now2(), by: me, self: false, accountDays: Number(t.days), traded: t.traded, asker: r2.asker === me });
+      await act(q, r2.author, { kind: "endorsed", ref: rec, at: now2(), by: me, self: false, accountDays: Number(t.days), traded: t.traded });
+      return { ok: true };
+    }),
+    /** The same for a comment. */
+    thank: (me, comment) => db.tx(async (q) => {
+      const c = await one(q("select author from comments where id = $1 and removed_at is null", [comment]), "no_such_post");
+      if (c.author === me) throw new Refused(409, "own_comment");
+      await lock(q, me, c.author);
+      const made = await q("insert into comment_thanks (comment, person, at) values ($1,$2,$3) on conflict do nothing returning comment", [comment, me, iso(now2())]);
+      if (!made.length) return { ok: true, repeat: true };
+      const [t] = await q(`select extract(epoch from ($3::timestamptz - p.created_at)) / 86400 as days, (select count(*)::int from comment_thanks e join comments x on x.id = e.comment where e.person = $2 and x.author = $1 and e.at > $3::timestamptz - interval '30 days') as traded from people p where p.id = $1`, [me, c.author, iso(now2())]);
+      await act(q, c.author, { kind: "thanked", ref: comment, at: now2(), by: me, self: false, accountDays: Number(t.days), traded: t.traded });
+      return { ok: true };
+    }),
+    unthank: (me, comment) => db.tx(async (q) => {
+      const c = await one(q("select author from comments where id = $1", [comment]), "no_such_post");
+      await lock(q, me, c.author);
+      const gone = await q("delete from comment_thanks where comment = $1 and person = $2 returning comment", [comment, me]);
+      if (gone.length) {
+        const g2 = await load(q, c.author);
+        await store(q, g2, takeBack(g2, comment, now2(), me, false));
+      }
       return { ok: true };
     }),
     unendorse: (me, rec) => db.tx(async (q) => {
@@ -17609,7 +17675,7 @@ function service(db, now2 = Date.now) {
       }
       return { ok: true };
     }),
-    /** Yours to delete and restore. An admin can delete anyone's, and the XP goes with it. */
+    /** Yours to delete and restore. An admin can delete anyone's, and what it counted towards goes with it. */
     remove: (me, kind, id2, back = false, admin = false) => db.tx(async (q) => {
       const [post] = await q(`select author from ${kind} where id = $1 and removed_at is ${back ? "not null" : "null"}`, [id2]);
       if (!post || post.author !== me && !admin) throw new Refused(404, "no_such_post");
@@ -17622,17 +17688,16 @@ function service(db, now2 = Date.now) {
       for (const p3 of all) {
         const g2 = await load(q, p3), after = back ? putBack(g2, id2, now2()) : takeBack(g2, id2, now2(), void 0, p3 === post.author);
         await store(q, g2, after);
-        if (p3 === me) lost = total(g2.log) - total(after.log);
+        if (p3 === me) lost = counted(g2) - counted(after);
       }
       return { ok: true, lost };
     }),
-    pace: (me, days) => db.tx(async (q) => {
+    /** Swaps one of your three challenges for the next in its group. */
+    swap: (me, group) => db.tx(async (q) => {
       await lock(q, me);
-      const g2 = setPace(await load(q, me), days, now2()), p3 = g2.pace.at(-1);
-      await q("insert into run_settings (person, from_week, days) values ($1,$2,$3) on conflict (person, from_week) do update set days = excluded.days", [me, p3.from, p3.days]);
+      await q("update people set skips = $2 where id = $1", [me, swap(await load(q, me), group).skips]);
       return { ok: true };
     }),
-    progress: async (me) => read(await load(db.q, me), now2()),
     ask: (me, b) => db.tx(async (q) => {
       await photoOf(q, me, b.photo);
       await q("insert into asks (id, author, title, body, area, cat, budget, photo, at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9) on conflict (id) do nothing", [b.id, me, b.title.trim(), (b.body ?? "").trim(), b.area ?? null, b.cat ?? null, b.budget ?? null, b.photo ?? null, iso(now2())]);
@@ -17665,7 +17730,7 @@ function service(db, now2 = Date.now) {
       for (const w of p3.follow ?? []) await db.q("insert into follows (person, who, at) select $1, id, $3 from people where id = $2 and id <> $1 on conflict do nothing", [me, w, iso(now2())]);
       return { ok: true };
     },
-    /** The person and everything they posted, gone for good. Other people's XP stays: they did help someone. */
+    /** The person and everything they posted, gone for good. What they did for others still counts. */
     erase: (me) => db.tx(async (q) => {
       await lock(q, me);
       await q("delete from sign_in_links where email = (select email from accounts where person = $1)", [me]);
@@ -17688,10 +17753,10 @@ function service(db, now2 = Date.now) {
       if (t.n > most) throw new Refused(429, "slow_down");
       if (t.n === 1) await db.q("delete from taps where person = $1 and minute < now() - interval '1 hour'", [me]);
     },
-    /** What anyone may see on someone's profile. No history, no run, nothing about who helped whom. */
+    /** What anyone may see on someone's profile. No history, and nothing about who helped whom. */
     profile: async (id2) => {
-      const r2 = read(await load(db.q, id2), now2());
-      return { level: r2.level, name: r2.name, badges: r2.badges.filter((b) => b.at).map(({ id: id3, at }) => ({ id: id3, at })), impact: r2.impact };
+      const r2 = read(await load(db.q, id2));
+      return { level: r2.level, stamps: r2.stamps.filter((x2) => x2.at).map(({ id: id3, at }) => ({ id: id3, at })) };
     },
     game: (me) => load(db.q, me),
     audit: async (id2) => audit((await load(db.q, id2)).log)
@@ -17764,7 +17829,7 @@ var tidy = (rows) => rows.map((r2) => Object.fromEntries(Object.entries(r2).filt
 async function world(db, s, me, admin = false) {
   const m = me ?? "", by = (t) => `case when ${t}.author = $1 then 'you' else ${t}.author end as by`;
   const [people, places, asks, recs, lists, visits, comments] = await Promise.all([
-    db.q("select p.id, p.name, coalesce(p.areas[1], 'Bengaluru') as area, p.taste, p.look, (select count(*)::int from follows f where f.who = p.id and f.person <> $1) as followers from people p where p.id <> $1 and p.name <> '' order by p.created_at desc limit 500", [m]),
+    db.q(`select p.id, p.name, coalesce(p.areas[1], 'Bengaluru') as area, p.taste, p.look, p.level, (select count(*)::int from follows f where f.who = p.id and f.person <> $1) as followers, coalesce((select ${SAME_TASTE("p", "m")} from people m where m.id = $1), false) as near from people p where p.id <> $1 and p.name <> '' order by p.created_at desc limit 500`, [m]),
     db.q("select id, name, area, cats from places where added_by is not null order by at desc limit 500"),
     db.q(`select 'ask' as kind, a.id, ${by("a")}, ${ms("a.at")} as at, a.title, nullif(a.body, '') as body, a.area, a.cat, a.budget, ${pic("a.photo")} as photo from asks a where ${shown("a")} order by a.at desc limit 300`, [m]),
     db.q(`select 'rec' as kind, r.id, ${by("r")}, ${ms("r.at")} as at, r.place, r.been, r.body as text, r.tags, r.link, r.ask as "askId", ${pic("r.photo")} as photo,
@@ -17773,29 +17838,31 @@ async function world(db, s, me, admin = false) {
       from recs r where ${shown("r")} order by r.at desc limit 500`, [m]),
     db.q(`select 'list' as kind, l.id, ${by("l")}, ${ms("l.at")} as at, l.title, l.body as desc, l.items, ${pic("l.photo")} as photo, (select count(*)::int from saves s where s.kind = 'list' and s.ref = l.id::text and s.person <> $1) as saves from lists l where ${shown("l")} order by l.at desc limit 300`, [m]),
     db.q(`select 'visit' as kind, v.id, ${by("v")}, ${ms("v.at")} as at, v.place, v.verdict, v.body as text, v.tip as via, ${pic("v.photo")} as photo from visits v where ${shown("v")} order by v.at desc limit 500`, [m]),
-    db.q(`select c.id, c.about as on, ${by("c")}, c.body as text, ${ms("c.at")} as at, c.parent from comments c where ${shown("c")} order by c.at desc limit 1500`, [m])
+    db.q(`select c.id, c.about as on, ${by("c")}, c.body as text, ${ms("c.at")} as at, c.parent, (select count(*)::int from comment_thanks t where t.comment = c.id and t.person <> $1) as thanks from comments c where ${shown("c")} order by c.at desc limit 1500`, [m])
   ]);
-  const all = { people: tidy(people).map((p4) => ({ tags: [], color: "#6546ec", ...p4 })), places, asks: tidy(asks), recs: tidy(recs), lists: tidy(lists), visits: tidy(visits), comments: tidy(comments) };
+  const all = { people: tidy(people).map((p4) => ({ tags: [], color: "#7651d5", ...p4 })), places, asks: tidy(asks), recs: tidy(recs), lists: tidy(lists), visits: tidy(visits), comments: tidy(comments) };
   if (!me) return all;
-  const [[p3], following, up, saves, been, notices, game, reports] = await Promise.all([
+  const [[p3], following, up, thanked, saves, been, notices, game, reports] = await Promise.all([
     db.q("select p.name, p.taste, p.areas, p.look, p.eats, a.email, (select count(*)::int from follows f where f.who = p.id) as followers from people p left join accounts a on a.person = p.id where p.id = $1", [me]),
     db.q("select who from follows where person = $1", [me]),
     db.q("select rec from endorsements where person = $1", [me]),
+    db.q("select comment from comment_thanks where person = $1", [me]),
     db.q(`select kind, ref as id, ${ms("at")} as at, via from saves where person = $1 order by saves.at desc`, [me]),
     db.q("select place from visits where author = $1 and removed_at is null union select place from recs where author = $1 and been and removed_at is null", [me]),
     db.q(`select n.id, n.type, n.by, n."to", n.line, n.quote, ${ms("n.at")} as at from (
       select 'f' || f.person as id, 'follow' as type, f.person as by, 'person-' || f.person as "to", 'followed you' as line, null as quote, f.at from follows f where f.who = $1
       union all select 'a' || r.id, 'answer', r.author, 'ask-' || a.id, case when a.author = $1 then 'answered your question' else 'answered a question you saved' end, a.title, r.at from recs r join asks a on a.id = r.ask where r.author <> $1 and ${shown("r")} and a.removed_at is null and (a.author = $1 or exists (select 1 from saves s where s.person = $1 and s.kind = 'ask' and s.ref = a.id::text))
-      union all select 'e' || e.rec || e.person, 'agree', e.person, 'rec-' || r.id, 'called your tip a good call', pl.name, e.at from endorsements e join recs r on r.id = e.rec join places pl on pl.id = r.place where r.author = $1 and r.removed_at is null
+      union all select 'e' || e.rec || e.person, 'agree', e.person, 'rec-' || r.id, 'found your tip helpful', pl.name, e.at from endorsements e join recs r on r.id = e.rec join places pl on pl.id = r.place where r.author = $1 and r.removed_at is null
       union all select 'v' || v.id, 'visit', v.author, 'rec-' || r.id, 'says they went on your tip', pl.name, v.at from visits v join recs r on r.id = v.tip join places pl on pl.id = r.place where r.author = $1 and v.author <> $1 and ${shown("v")}
       union all select 'c' || c.id, 'comment', c.author, x.kind || '-' || x.id, 'commented on your post', c.body, c.at from comments c join (select id, author, 'ask' as kind from asks where removed_at is null union all select id, author, 'rec' from recs where removed_at is null union all select id, author, 'list' from lists where removed_at is null) x on x.id = c.about where x.author = $1 and c.author <> $1 and ${shown("c")}
+      union all select 'h' || t.comment || t.person, 'agree', t.person, x.kind || '-' || x.id, 'found your comment helpful', c.body, t.at from comment_thanks t join comments c on c.id = t.comment join (select id, author, 'ask' as kind from asks where removed_at is null union all select id, author, 'rec' from recs where removed_at is null union all select id, author, 'list' from lists where removed_at is null) x on x.id = c.about where c.author = $1 and c.removed_at is null
     ) n join people w on w.id = n.by and w.name <> '' order by n.at desc limit 60`, [me]),
     s.game(me),
     admin ? s.reports() : []
   ]);
   const saved = { place: [], list: [], ask: [] };
   for (const x2 of tidy(saves)) saved[x2.kind].push({ id: x2.id, at: x2.at, via: x2.via });
-  return { ...all, you: { me: { name: p3.name, taste: p3.taste, areas: p3.areas, look: p3.look ?? void 0, eats: p3.eats ?? void 0 }, email: p3.email, followers: p3.followers, admin, following: following.map((x2) => x2.who), up: up.map((x2) => x2.rec), saved, been: been.map((x2) => x2.place), notices: tidy(notices), game, reports } };
+  return { ...all, you: { me: { name: p3.name, taste: p3.taste, areas: p3.areas, look: p3.look ?? void 0, eats: p3.eats ?? void 0 }, email: p3.email, followers: p3.followers, admin, following: following.map((x2) => x2.who), up: up.map((x2) => x2.rec), thanked: thanked.map((x2) => x2.comment), saved, been: been.map((x2) => x2.place), notices: tidy(notices), game, reports } };
 }
 
 // http.ts
@@ -17852,7 +17919,7 @@ var SHAPES_IN = {
   saves: { kind: of(["place", "list", "ask"]), ref: placeId, via: maybe(placeId) },
   comments: { id, about: id, text: text(400), parent: maybe(id) },
   reports: { kind: of(KINDS), ref: id, reason: of(["spam", "unkind", "untrue", "other"]) },
-  pace: { days: of([3, 5, 7]) }
+  swap: { group: of([0, 1, 2]) }
 };
 async function json(req, kind) {
   const t = await req.text();
@@ -17885,8 +17952,8 @@ function api(db, s, auth, { site, admins = [], perMinute = 40 }) {
         return send(await auth.ask(b2.email, (req.headers.get("x-forwarded-for") ?? "here").split(",")[0].trim(), b2.profile));
       }
       if (at === "POST enter") {
-        const { session: fresh } = await auth.enter((await json(req, "enter")).token);
-        return send({ ok: true }, 200, { "set-cookie": cookie(fresh, SESSION_SECONDS) });
+        const { session: fresh2 } = await auth.enter((await json(req, "enter")).token);
+        return send({ ok: true }, 200, { "set-cookie": cookie(fresh2, SESSION_SECONDS) });
       }
       if (at === "POST sign-out") return send(await auth.leave(session), 200, { "set-cookie": cookie("", 0) });
       if (!me) throw new Refused(401, "sign_in");
@@ -17917,8 +17984,12 @@ function api(db, s, auth, { site, admins = [], perMinute = 40 }) {
           return send(await s.comment(me, await b("comments")), 201);
         case "POST reports":
           return send(await s.report(me, await b("reports")), 201);
-        case "PUT pace":
-          return send(await s.pace(me, (await b("pace")).days));
+        case "PUT swap":
+          return send(await s.swap(me, (await b("swap")).group));
+        case "PUT comments/:id/thanks":
+          return send(await s.thank(me, ref));
+        case "DELETE comments/:id/thanks":
+          return send(await s.unthank(me, ref));
         case "PUT people/:id/follow":
         case "DELETE people/:id/follow":
           return send(await s.follow(me, ref, req.method === "PUT"));

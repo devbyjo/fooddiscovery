@@ -5,14 +5,15 @@ from PIL import Image, ImageFilter, ImageChops
 import numpy as np
 A=Path('/home/claude/art'); O=Path('/home/claude/tindi/src/art'); O.mkdir(exist_ok=True)
 FOOD='dosa idli filter latte biryani meals croissant cake sundae burger pizza beer chowchow chaat pourover iced flight'.split()
-R={**{k:k for k in FOOD},'plate_hungry':'plate-hungry','plate_lonely':'plate-lonely','plate_lost':'plate-lost','m_loved':'m-loved','m_fine':'m-fine','m_no':'m-no','ask':'ask','lists':'lists','pick':'pick','pickfront':'machine','logo':'logo','tree3':'tree','buzz':'buzz',**{f'plates{i}':f'level-{i}' for i in range(1,6)},**{f'b_{b}':f'badge-{b}' for b in 'coffee breakfast scout hero gem first taste'.split()}}
-MAX={'f':300,'m':200,'p':420,'ask':220,'lists':240,'pick':200,'machine':640,'logo':420,'tree':140,'buzz':240,**{f'level-{i}':260 for i in range(1,6)},**{f'badge-{b}':230 for b in 'coffee breakfast scout hero gem first taste'.split()}}
+ST='metro signal duck peanut flowers bandstand gem cloche heart flag spoon talk chilli'.split()
+R={**{k:k for k in FOOD},'plate_hungry':'plate-hungry','plate_lonely':'plate-lonely','plate_lost':'plate-lost','m_loved':'m-loved','m_fine':'m-fine','m_no':'m-no','ask':'ask','lists':'lists','pick':'pick','pickfront':'machine','logo':'logo','tree3':'tree','buzz':'buzz',**{f'plates{i}':f'level-{i}' for i in range(1,6)},**{f'st_{b}':f'st-{b}' for b in ST}}
+MAX={'f':300,'m':200,'p':420,'ask':220,'lists':240,'pick':200,'machine':640,'logo':420,'tree':140,'buzz':240,**{f'level-{i}':260 for i in range(1,6)},**{f'st-{b}':300 for b in ST+['tree']}}
 def load(k):
     for d in ('out660','out512','out448','out440','out340','out320'):
         p=A/d/f'{k}.png'
         if p.exists(): im=Image.open(p).convert('RGBA'); a=im.getchannel('A').point(lambda v:255 if v>10 else 0); return im.crop(a.getbbox())
 tot=0
-for k,n in R.items():
+for k,n in [*R.items(),('tree3','st-tree')]:
     im=load(k)
     if not im: print('missing',k); continue
     mx=440 if k in FOOD else MAX.get(n) or MAX[n[0]]; s=min(1,mx/max(im.size)); L=im.resize((round(im.width*s),round(im.height*s)),3) if s<1 else im
