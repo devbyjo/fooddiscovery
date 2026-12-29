@@ -30,9 +30,3 @@ for k,n in [*R.items(),('tree3','st-tree')]:
             cx=(r[0]+r[-1])//2; ys=np.where(al[:,cx])[0]; c=[q for q in np.split(ys,np.where(np.diff(ys)>1)[0]+1) if q[0]<=y<=q[-1]][0]; H.append(dict(x=round(float(r[0]/L.width),4),y=round(float(c[0]/L.height),4),w=round(len(r)/L.width,4),h=round(len(c)/L.height,4)))
         json.dump(dict(ratio=round(L.width/L.height,4),holes=H),open(O/'machine.json','w')); print(H)
 print(len(list(O.glob('*.webp'))),'files',tot//1024,'KB')
-# avatar parts keep the same canvas, so the app can stack them
-from pathlib import Path as _P
-C=O/'chars'; C.mkdir(exist_ok=True); t=0
-for f in sorted((A/'chars460').glob('*.png')):
-    im=Image.open(f).convert('RGBA').resize((440,440),3); im.save(C/f'{f.stem}.webp',quality=80,alpha_quality=85,method=6); t+=os.path.getsize(C/f'{f.stem}.webp')
-print(len(list(C.glob('*.webp'))),'avatar parts',t//1024,'KB')

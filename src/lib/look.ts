@@ -1,23 +1,24 @@
-/* Avatars. A look is a handful of choices; each one is a picture layer that fits every body. */
-export const SHAPES = { idli: 'Idli', bonda: 'Bonda', modak: 'Modak', drip: 'Chutney' } as const
-export const COLORS = { lime: 'Lime', coral: 'Coral', sky: 'Sky', grape: 'Grape', rose: 'Rose', cream: 'Cream' } as const
-export const MOODS = { happy: 'Well fed', hungry: 'Hungry', spicy: 'Too spicy', sweet: 'Sweet tooth', coma: 'Food coma', picky: 'Picky' } as const
-export const GLASSES = { goggles: 'Goggles', shades: 'Shades', round: 'Round', hearts: 'Hearts', stars: 'Stars' } as const
-export const HATS = { leaf: 'Curry leaf', chef: 'Chef', cap: 'Cap', beanie: 'Beanie', party: 'Party', crown: 'Crown' } as const
-export const SNACKS = { kaapi: 'Kaapi', dosa: 'Dosa', vada: 'Vada', chilli: 'Chilli', cone: 'Ice cream', pizza: 'Pizza' } as const
-export type Look = { shape: keyof typeof SHAPES; color: keyof typeof COLORS; mood: keyof typeof MOODS; eyes?: keyof typeof GLASSES; hat?: keyof typeof HATS; snack?: keyof typeof SNACKS }
+/* Avatars: twelve food characters. Each is two drawings that sit on top of each other, the food and its face, so a face can change without redrawing the food. */
+export const AVATARS = { croissant: 'Croissant', bao: 'Bao', pizza: 'Pizza', avocado: 'Avocado', broccoli: 'Broccoli', sushi: 'Sushi', coffee: 'Coffee', boba: 'Boba', burger: 'Burger', chilli: 'Chilli', egg: 'Fried egg', grapes: 'Grapes' } as const
+export type AvatarId = keyof typeof AVATARS
+export type Look = { id: AvatarId }
+export const EVERYONE = Object.keys(AVATARS) as AvatarId[]
 
-export const PLAIN: Look = { shape: 'idli', color: 'lime', mood: 'happy', hat: 'leaf' }
-const any = <T extends object>(o: T) => { const k = Object.keys(o) as (keyof T)[]; return k[Math.floor(Math.random() * k.length)] }
-export const shuffled = (shape: Look['shape']): Look => ({ shape, color: any(COLORS), mood: any(MOODS), eyes: Math.random() < 0.6 ? any(GLASSES) : undefined, hat: Math.random() < 0.75 ? any(HATS) : undefined, snack: Math.random() < 0.75 ? any(SNACKS) : undefined })
-/** Picture names, back to front. */
-export const layers = (l: Look) => [`body-${l.color}`, `mood-${l.mood}`, l.eyes && `eyes-${l.eyes}`, l.hat && `hat-${l.hat}`, l.snack && `snack-${l.snack}`].filter(Boolean).map((x) => `${l.shape}-${x}`)
-/** How far down the picture the eyes sit, so faces can be cropped the same way on every body. */
-export const EYE: Record<Look['shape'], number> = { idli: 0.6, bonda: 0.5, modak: 0.64, drip: 0.48 }
+/** Where the face sits in each drawing, from the left and from the top, so small round crops keep it in view. */
+export const FACE: Record<AvatarId, [number, number]> = { croissant: [0.56, 0.52], bao: [0.51, 0.59], pizza: [0.42, 0.55], avocado: [0.47, 0.62], broccoli: [0.47, 0.73], sushi: [0.59, 0.57], coffee: [0.54, 0.54], boba: [0.48, 0.6], burger: [0.51, 0.45], chilli: [0.52, 0.52], egg: [0.54, 0.53], grapes: [0.49, 0.55] }
+/** The empty space under the flatter ones, as a share of the drawing. Taking it away stands them on the ground. */
+export const GAP: Partial<Record<AvatarId, number>> = { croissant: 0.133, bao: 0.07, broccoli: 0.04, sushi: 0.168, burger: 0.109, egg: 0.08, grapes: 0.021 }
+
+export const PLAIN: Look = { id: 'croissant' }
+export const another = (not: AvatarId): Look => { const rest = EVERYONE.filter((x) => x !== not); return { id: rest[Math.floor(Math.random() * rest.length)] } }
 
 /** The sample members. */
-export const LOOKS: Record<string, Look> = {
-  ananya: { shape: 'idli', color: 'rose', mood: 'sweet', hat: 'party' }, karthik: { shape: 'bonda', color: 'lime', mood: 'picky', snack: 'kaapi' }, farah: { shape: 'drip', color: 'coral', mood: 'happy', eyes: 'round' },
-  nikhil: { shape: 'bonda', color: 'coral', mood: 'spicy', hat: 'cap', snack: 'chilli' }, sneha: { shape: 'idli', color: 'cream', mood: 'happy', hat: 'beanie', snack: 'vada' }, arjun: { shape: 'modak', color: 'sky', mood: 'happy', eyes: 'shades' },
-  rohan: { shape: 'drip', color: 'grape', mood: 'happy', eyes: 'hearts', snack: 'cone' }, divya: { shape: 'modak', color: 'lime', mood: 'hungry', eyes: 'goggles' },
+export const LOOKS: Record<string, Look> = { ananya: { id: 'egg' }, karthik: { id: 'coffee' }, farah: { id: 'boba' }, nikhil: { id: 'chilli' }, sneha: { id: 'bao' }, arjun: { id: 'pizza' }, rohan: { id: 'grapes' }, divya: { id: 'avocado' } }
+
+/** Characters saved before these drawings had a shape and a colour. Each old shape becomes the closest new one. */
+const BEFORE: Record<string, AvatarId> = { idli: 'bao', bonda: 'burger', modak: 'broccoli', drip: 'boba' }
+export function readLook(x: unknown): Look | undefined {
+  if (!x || typeof x !== 'object') return
+  const { id, shape } = x as { id?: string; shape?: string }
+  return id && Object.hasOwn(AVATARS, id) ? { id: id as AvatarId } : shape && Object.hasOwn(BEFORE, shape) ? { id: BEFORE[shape] } : undefined
 }

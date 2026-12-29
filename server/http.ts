@@ -1,5 +1,5 @@
 import { DIETS, AREAS, CATS, INTENTS } from '../src/lib/data.ts'
-import { COLORS, GLASSES, HATS, MOODS, SHAPES, SNACKS } from '../src/lib/look.ts'
+import { AVATARS } from '../src/lib/look.ts'
 import type { Db } from './db.ts'
 import { Refused, type Kind, type Service } from './service.ts'
 import { SESSION_SECONDS, type Profile, type SignIn } from './signin.ts'
@@ -20,7 +20,7 @@ function shaped(s: Shape, b: unknown) {
 }
 const PROFILE: Shape = {
   name: text(40), taste: text(80, 0), areas: some(of(AREAS), 7), follow: maybe(some(personId, 20)),
-  look: maybe(shape({ shape: key(SHAPES), color: key(COLORS), mood: key(MOODS), eyes: maybe(key(GLASSES)), hat: maybe(key(HATS)), snack: maybe(key(SNACKS)) })),
+  look: maybe(shape({ id: key(AVATARS) })),
   eats: maybe(shape({ likes: some(like(/^[a-z]{2,12}$/), 20), diet: maybe(key(DIETS)), heat: maybe(of([0, 1, 2, 3])), with: some(key(INTENTS), 6), budget: maybe(of([1, 2, 3])) })),
 }
 const SHAPES_IN: Record<string, Shape> = {

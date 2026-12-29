@@ -5,7 +5,7 @@ import type { XY } from './geo'
 import { fresh, read, swap, takeBack, putBack, live as standing, type Action, type Game, type Result } from '../game/engine'
 import { facts, fromPosts, step, trial, winsOf, type Trial, type World } from '../game/play'
 import { call, Failed, LIVE, reason, tidy, upload, type Reported, type World as Remote } from './live'
-import type { Look } from './look'
+import { readLook, type Look } from './look'
 import { alike, type Taste } from './taste'
 import * as sampleData from './data'
 import { CAT_DISH, PLACES, type Area, type Ask, type Cat, type Comment, type List, type Notice, type Person, type Place, type Post, type Rec, type Verdict, type Visit } from './data'
@@ -42,6 +42,7 @@ function load(): Persisted {
   if (LIVE) try { const { seen, skipped, toured, drafts } = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Persisted>; return { ...START, game: fresh('you'), seen: seen ?? [], skipped: skipped ?? [], drafts: drafts ?? {}, toured } } catch { return START }
   try { const s = localStorage.getItem(KEY); if (!s) return START
     const p: Persisted = { ...START, ...JSON.parse(s) }; if (p.me.taste.startsWith('Add a line about')) p.me.taste = '' // an old placeholder
+    p.me = { ...p.me, look: readLook(p.me.look) } // saved before the characters were redrawn
     if (p.game?.v !== 2) p.game = p.joined ? fromPosts(worldOf(p), 'you', p.saved.place.filter((x) => !sample().saved.place.some((y) => y.id === x.id && y.via === x.via))) : fresh('you') // here before the passport was
     return p } catch { return START }
 }

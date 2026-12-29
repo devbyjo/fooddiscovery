@@ -17308,12 +17308,8 @@ var NOTICES = [
 ];
 
 // ../src/lib/look.ts
-var SHAPES = { idli: "Idli", bonda: "Bonda", modak: "Modak", drip: "Chutney" };
-var COLORS = { lime: "Lime", coral: "Coral", sky: "Sky", grape: "Grape", rose: "Rose", cream: "Cream" };
-var MOODS = { happy: "Well fed", hungry: "Hungry", spicy: "Too spicy", sweet: "Sweet tooth", coma: "Food coma", picky: "Picky" };
-var GLASSES = { goggles: "Goggles", shades: "Shades", round: "Round", hearts: "Hearts", stars: "Stars" };
-var HATS = { leaf: "Curry leaf", chef: "Chef", cap: "Cap", beanie: "Beanie", party: "Party", crown: "Crown" };
-var SNACKS = { kaapi: "Kaapi", dosa: "Dosa", vada: "Vada", chilli: "Chilli", cone: "Ice cream", pizza: "Pizza" };
+var AVATARS = { croissant: "Croissant", bao: "Bao", pizza: "Pizza", avocado: "Avocado", broccoli: "Broccoli", sushi: "Sushi", coffee: "Coffee", boba: "Boba", burger: "Burger", chilli: "Chilli", egg: "Fried egg", grapes: "Grapes" };
+var EVERYONE = Object.keys(AVATARS);
 
 // ../src/game/rules.ts
 var hood = (name, art, tint, of2, area = name) => ({ page: "hood", name, line: of2, goal: 2, art, tint, area });
@@ -17401,7 +17397,7 @@ var PROFILE = {
   taste: text(80, 0),
   areas: some(of(AREAS), 7),
   follow: maybe(some(personId, 20)),
-  look: maybe(shape({ shape: key(SHAPES), color: key(COLORS), mood: key(MOODS), eyes: maybe(key(GLASSES)), hat: maybe(key(HATS)), snack: maybe(key(SNACKS)) })),
+  look: maybe(shape({ id: key(AVATARS) })),
   eats: maybe(shape({ likes: some(like(/^[a-z]{2,12}$/), 20), diet: maybe(key(DIETS)), heat: maybe(of([0, 1, 2, 3])), with: some(key(INTENTS), 6), budget: maybe(of([1, 2, 3])) }))
 };
 var SHAPES_IN = {

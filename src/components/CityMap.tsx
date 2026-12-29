@@ -4,7 +4,7 @@ import { cn } from '../lib/cn'
 import { buzz } from '../lib/feel'
 import { KIND, kindOf, type Person, type Place } from '../lib/data'
 import { AREA_AT, BOUNDS, pin, type XY } from '../lib/geo'
-import { PLAIN, type Look } from '../lib/look'
+import type { Look } from '../lib/look'
 import map from '../lib/map.json'
 import { drawStreets, inks } from '../lib/streets'
 import { Art } from './Art'
@@ -234,7 +234,7 @@ export function CityMap({ places, active, onPick, you, onTap, ref, pad = { t: 0,
             {!on && side && <span aria-hidden className={cn('map-name pointer-events-none absolute text-[13px] leading-4 font-semibold whitespace-nowrap', side === 'r' ? '-translate-y-1/2' : side === 'l' ? '-translate-x-full -translate-y-1/2' : '-translate-x-1/2')} style={side === 'r' ? { left: size / 2 + 3 } : side === 'l' ? { left: -size / 2 - 3 } : { top: who ? size / 2 + 6 : size * 0.46 + 7 }}>{p.name}</span>}
             {q && full && <Bubble key={'q' + p.id} said={q} seed={i} up={size / 2 + 8} left={talk[p.id] === 'l'} />}</span>
         })}
-        {you && seen(you) && <span className="pointer-events-none absolute top-0 left-0 z-15" style={at(you)}><span className="absolute bottom-0 left-0 block w-19 -translate-x-1/2 translate-y-1"><Character look={me ?? PLAIN} className="cutout" /></span><span className="sr-only">You are here</span></span>}
+        {you && seen(you) && <span className="pointer-events-none absolute top-0 left-0 z-15" style={at(you)}><span className="absolute bottom-0 left-0 block w-19 -translate-x-1/2 translate-y-1"><Character stand look={lookOf({ id: 'you', look: me })} className="cutout" /></span><span className="sr-only">You are here</span></span>}
       </>}
       <Bulge at={edge} />
     </div>
