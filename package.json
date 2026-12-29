@@ -1,0 +1,37 @@
+{
+  "name": "tindi",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "build:live": "tsc -b && vite build --mode live",
+    "api": "cd server && npx esbuild vercel.ts --bundle --platform=node --target=node22 --format=esm --outfile=../api/index.js --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" && npx esbuild migrate.ts --bundle --platform=node --target=node22 --format=esm --outfile=../api/_migrate.js --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "deploy:build": "npm run build:live && node api/_migrate.js"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@fontsource-variable/anek-latin": "^6.0.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tailwindcss/vite": "^4.3.5",
+    "clsx": "^2.1.1",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  }
+}

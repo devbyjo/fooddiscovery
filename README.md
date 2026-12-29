@@ -1,0 +1,108 @@
+# Tindi
+
+A food discovery community for Bengaluru. React, TypeScript, Tailwind CSS, Base UI and Phosphor icons.
+
+## Run it
+
+```
+npm install
+npm run dev
+npm run build
+```
+
+`npm run build` writes one self-contained file, `dist/index.html`, that you can host anywhere.
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `src/index.css` | Colour, type and radius tokens for light and dark, and the three glass materials: `glass-frost`, `glass-float`, `glass-smoke` |
+| `src/lib/shade.ts` | Light or dark. Light unless someone picks dark on their profile |
+| `src/lib/data.ts` | Content types and all sample content |
+| `src/screens/Onboard.tsx` | First visit, joining and profile editing, all one flow |
+| `src/lib/look.ts`, `src/components/Character.tsx` | Avatar choices, and how the layers are stacked and cropped |
+| `src/lib/taste.ts` | Food answers, and how well a place or person fits them |
+| `src/lib/buzz.ts` | Places named outside Tindi, with the source and date of each mention. A snapshot, not live |
+| `src/game/rules.ts` | Every number behind XP, levels, streaks, quests and badges, and the wording when something earns nothing |
+| `src/game/engine.ts` | The rules at work, on a history that is only added to. Used by the app and the server |
+| `src/game/play.ts` | Turns posts, saves and visits into facts for the engine, and makes the sample histories |
+| `src/components/progress.tsx` | Every progress part: ring, bar, XP label, week, quest, badge, history, sheet |
+| `server` | The API, sign-in and Postgres database behind the live version. `api/index.js` is this folder, bundled |
+| `src/lib/guess.ts` | Area and category detection, typo-tolerant place search, similar questions |
+| `src/lib/store.tsx` | All state and actions. Replace this file's saving with an API to go live |
+| `src/components/posts.tsx` | One post component with four shapes: ask, recommendation, collection, visit |
+| `src/components/Composer.tsx` | One composer for everything a person can post, and the place picker |
+| `src/components/Art.tsx` | Shows the 3D objects: dishes, faces, reactions and the plate character, and the colour field behind each |
+| `src/components/Machine.tsx` | The pick-for-me machine and its reels |
+| `src/art` | The finished pictures. `machine.json` says where the holes in the machine are |
+| `art` | How the pictures are made: `decals.py` prints the labels, `kit.py` has the modelling tools, `food.py`, `extra.py` and `chars.py` hold the models, `run.py` renders them and `export.py` trims them for the app. Needs Python with `bpy` (Blender) |
+| `src/screens/MapHome.tsx` | The home screen: the map, the round buttons, spin or shake to pick, and what the map shows for each sheet |
+| `src/components/RouteSheet.tsx` | The one sheet every page opens in. Drag, snap and close live here |
+| `src/components/CityMap.tsx` | The map itself: drag, pinch, one-thumb edge zoom, stickers, faces and speech bubbles |
+| `src/lib/feel.ts` | Vibration, shake and reduced motion |
+| `src/lib/geo.ts` | Place positions, distances and reading the device's location |
+| `src/lib/streets.ts`, `streets.json` | Paints the streets, lakes, parks and road names. Both colour palettes are here |
+| `src/lib/map.json` | Metro lines and stations |
+| `tools/streets.py` | How `streets.json` was made. Needs the two source repositories named below |
+| `src/screens` | The pages that open in the sheet: asks, search, places, collections, activity and profile |
+
+## Two versions of the same app
+
+| | Prototype | Live |
+|---|---|---|
+| Build | `npm run build` → one file in `dist` | `npm run build:live` → `dist-live`, plus `npm run api` → `api/index.js` |
+| Data | Kept in the browser, with invented people | Postgres, with real people only |
+| Sign-in | None | A link by email, works once, for 20 minutes |
+
+`src/lib/live.ts` is the only door to the server. `src/lib/store.tsx` holds the same actions for both.
+
+## Try the live version on your computer
+
+```
+npm install && npm run build:live
+cd server && npm install && npm run try
+```
+
+Open http://localhost:8920. It starts a throwaway database and mail server; emails show up at http://localhost:8920/inbox.
+
+## Tests
+
+```
+node --test test/engine.test.ts   # the XP rules
+cd server && npm test             # the API, on a real Postgres with real emails
+```
+
+## Put it online
+
+Vercel runs `vercel.json`: it builds the app, prepares the database, and serves `/api` from `api/index.js`. After changing anything in `server` or `src/game`, run `npm run api` before pushing.
+
+| Setting | What it is |
+|---|---|
+| `DATABASE_URL` | A Postgres address. Neon from the Vercel Marketplace fills this in by itself |
+| `SMTP_URL` | Your email service, such as `smtps://user:password@smtp.example.com:465` |
+| `EMAIL_FROM` | `Tindi <hello@yourdomain>` |
+| `SITE_URL` | The address people visit, with https. Requests from anywhere else are refused |
+| `ADMIN_EMAILS` | Who can see and settle reported posts, separated by commas |
+
+## How trust works
+
+- Clients say what happened. The server looks up everything that decides XP itself, and refuses requests that carry anything extra.
+- `xp_events` only grows. Deleting a post adds a line that takes its XP back. Totals, quest awards and badges are views or sums over it.
+- Links and sessions are stored as fingerprints. Email addresses sit in their own table and are only ever sent to their owner.
+- Three reports hide a post until an admin decides. Deleting an account deletes the posts, photos and XP with it.
+
+## Not done yet
+
+- No blocking of individual people, and no email or phone notifications.
+- Everything is read in one go, which suits hundreds of posts, not tens of thousands.
+- Buzzing is still a one-time snapshot.
+- Place details and map pins need checking before you promote the app.
+
+## Map data
+
+- Streets, lakes, parks and rail: © OpenStreetMap contributors, ODbL. Taken from the extracts in `nehalgajraj/bangaloreTraffic` and, for the larger lakes, `Tailapa/bengaluru_lakes`. The credit on the map has to stay.
+- Small streets cover the middle of the city. Further out only main roads are included.
+- Metro lines and stations: `geohacker/namma-metro` (MIT), from The Metro Rail Guy.
+- Pins were placed by street address and checked against the street of that name in OpenStreetMap. Treat them as close, not exact.
+
+Reading the device's location needs the app on its own HTTPS address. Inside a preview frame the browser blocks it, and the app falls back to pointing on the map or picking an area.
