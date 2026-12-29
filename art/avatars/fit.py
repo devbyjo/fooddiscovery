@@ -14,9 +14,9 @@ def model(p,x,y,nb,bx):
     return out
 def faces(n,box,up):
     x0,y0,x1,y1=FB[n]; bx,by=box[0],box[1]; m=np.zeros(((box[3]-by)*up,(box[2]-bx)*up),bool); m[(y0-by)*up:(y1-by)*up,(x0-bx)*up:(x1-bx)*up]=True; return m
-NOCLIP={'chilli','burger'}
+NOCLIP={'chilli','burger','fries'}
 def masks(n):
-    box=B[n]; up=2; ms=[raster(d,box,up) for _,d in P[n]]; sil=raster(S[n],box,up); fac=faces(n,box,up)
+    box=B[n]; up=2; ms=[raster(d,box,up) for _,d in P[n]]; sil=raster(S[n],box,up) if n in S else None; fac=faces(n,box,up)
     clip=[k=='stem' or not(n in NOCLIP or k=='rice') for k,_ in P[n]]; ms=[m&sil if c else m for m,c in zip(ms,clip)]; out=[]
     for i,m in enumerate(ms):
         v=m.copy()
@@ -52,7 +52,7 @@ if __name__=='__main__':
     names=sys.argv[1:] or list(B); 
     try: out=json.load(open('fit.json'))
     except Exception: out={}
-    jobs=[(n,i) for n in names for i in range(len(P[n]))]
+    jobs=[(n,i) for n in names for i in range(len(P[n])) if P[n][i][0]!='cut']
     with Pool() as pool:
         for r in pool.imap_unordered(job,jobs): out.setdefault(r[0],{})[r[2]]=dict(p=r[3],nb=r[4],bx=r[5],err=r[6]); print(r[0],r[2],round(r[6],1),int(r[7]),flush=True)
     json.dump(out,open('fit.json','w'))

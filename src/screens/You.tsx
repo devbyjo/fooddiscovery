@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChatCircleIcon, ForkKnifeIcon, GearSixIcon, HeartIcon, MoonIcon, SunIcon, ThumbsUpIcon, UserPlusIcon } from '@phosphor-icons/react'
+import { ChatCircleIcon, ForkKnifeIcon, GearSixIcon, SmileyIcon, HeartIcon, MoonIcon, SunIcon, ThumbsUpIcon, UserPlusIcon } from '@phosphor-icons/react'
 import { type Notice, type Post } from '../lib/data'
 import { go, plural, say, useStore, when } from '../lib/store'
 import { A, AskRow, ListTile, Picture, PlaceRow, PostCard } from '../components/posts'
@@ -60,7 +60,7 @@ export function Profile({ id }: { id: string }) {
   const add = (kind: 'rec' | 'list' | 'ask', label: string) => (me ? <Button onClick={() => s.openComposer({ kind })}>{label}</Button> : undefined)
   return (
     <div className="px-5 pt-9 pb-32">
-      <header className="flex items-start gap-4 @xl:gap-6"><Character big look={lookOf(p)} className="-mt-3 -ml-2 w-32 shrink-0 @xl:w-40" /><div className="min-w-0 flex-1"><h1 className="display text-[34px]">{p.name}</h1><p className="mt-1 text-lg leading-snug">{p.taste || (me ? 'Add a line about what you like to eat' : '')}</p><p className="meta mt-2 tabular-nums">{p.area} · {plural(p.followers + (!me && s.following.includes(id) ? 1 : 0), 'follower')}{me && ` · ${s.following.length} following`}</p></div></header>
+      <header className="flex items-start gap-4 @xl:gap-6">{me && s.joined ? <button type="button" aria-label="Change your mood" onClick={() => s.setSheet({ kind: 'edit', id: 'mood' })} className="press relative -mt-3 -ml-2 w-32 shrink-0 rounded-[28px] @xl:w-40"><Character big look={lookOf(p)} /><span className="absolute right-1 bottom-0 grid size-8 place-items-center rounded-full card shadow-float"><SmileyIcon size={19} aria-hidden /></span></button> : <Character big look={lookOf(p)} className="-mt-3 -ml-2 w-32 shrink-0 @xl:w-40" />}<div className="min-w-0 flex-1"><h1 className="display text-[34px]">{p.name}</h1><p className="mt-1 text-lg leading-snug">{p.taste || (me ? 'Add a line about what you like to eat' : '')}</p><p className="meta mt-2 tabular-nums">{p.area} · {plural(p.followers + (!me && s.following.includes(id) ? 1 : 0), 'follower')}{me && ` · ${s.following.length} following`}</p></div></header>
       <div className="mt-5 flex flex-wrap items-center gap-2">{me ? <>{s.joined ? <><Button look="outline" onClick={() => s.setSheet({ kind: 'edit', id: 'look' })}>Edit character</Button><Button look="outline" onClick={() => s.setSheet({ kind: 'edit', id: 'taste' })}>Edit tastes</Button></> : <Button onClick={() => s.setSheet({ kind: 'join' })}>Join</Button>}<Button look="outline" onClick={() => s.setSheet({ kind: 'proto' })}><GearSixIcon size={20} aria-hidden />{LIVE ? 'Account' : 'About this prototype'}</Button><ShadeButton /></> : <FollowButton p={p} />}</div>
       {me ? <MyProgress /> : <TheirProgress p={p} />}
       {!me && both.length > 0 && <p className="mt-5 rounded-tile card p-4">You've both been to {both.slice(0, 3).map((x, i) => <span key={x.id}>{i > 0 && (i === Math.min(both.length, 3) - 1 ? ' and ' : ', ')}<A to={'place-' + x.id} className="font-semibold">{x.name}</A></span>)}.</p>}

@@ -6,7 +6,7 @@ import { cn } from '../lib/cn'
 import { TALKED } from '../lib/buzz'
 import { AREAS, INTENTS, PRICE, type Area, type DishKind, type Intent } from '../lib/data'
 import { buzz } from '../lib/feel'
-import { another, AVATARS, EVERYONE, PLAIN, readLook, type AvatarId, type Look } from '../lib/look'
+import { another, AVATARS, EVERYONE, EVERY_MOOD, MOODS, nameOf, PLAIN, readLook, type Look } from '../lib/look'
 import { LIVE, reason } from '../lib/live'
 import { plural, useStore } from '../lib/store'
 import { alike, answered, because, DIETS, DISH, HEAT, lineFor, NO_TASTE, picks, type Taste } from '../lib/taste'
@@ -15,13 +15,13 @@ import { Character } from '../components/Character'
 import { Picture, PlaceMeta } from '../components/posts'
 import { Avatar, Button, Chip, Field } from '../components/ui'
 
-type Step = 'mail' | 'hello' | 'shape' | 'name' | 'food' | 'how' | 'where' | 'plate'
-type Mode = 'first' | 'join' | 'quick' | 'look' | 'taste'
+type Step = 'mail' | 'hello' | 'shape' | 'mood' | 'name' | 'food' | 'how' | 'where' | 'plate'
+type Mode = 'first' | 'join' | 'quick' | 'look' | 'mood' | 'taste'
 /** The same steps serve the first visit, joining halfway through something, and editing later. */
-const STEPS: Record<Mode, Step[]> = { first: ['hello', 'shape', 'name', 'food', 'how', 'where', 'plate'], join: ['shape', 'name', 'food', 'how', 'where', 'plate'], quick: ['shape', 'name'], look: ['shape', 'name'], taste: ['food', 'how', 'where'] }
+const STEPS: Record<Mode, Step[]> = { first: ['hello', 'shape', 'mood', 'name', 'food', 'how', 'where', 'plate'], join: ['shape', 'mood', 'name', 'food', 'how', 'where', 'plate'], quick: ['shape', 'name'], look: ['shape', 'mood', 'name'], mood: ['mood'], taste: ['food', 'how', 'where'] }
 // On the web, setting up ends with an email address, so the character has an account to live in
 if (LIVE) { STEPS.first.push('mail'); STEPS.join.push('mail'); STEPS.quick.push('mail') }
-const FIELD: Record<Step, string> = { mail: 'var(--field-peach)', hello: 'var(--field-blue)', shape: 'var(--field-sky)', name: 'var(--field-sky)', food: 'var(--field-peach)', how: 'var(--field-peach)', where: 'var(--field-sand)', plate: 'var(--field-blue)' }
+const FIELD: Record<Step, string> = { mail: 'var(--field-peach)', hello: 'var(--field-blue)', shape: 'var(--field-sky)', mood: 'var(--field-sky)', name: 'var(--field-sky)', food: 'var(--field-peach)', how: 'var(--field-peach)', where: 'var(--field-sand)', plate: 'var(--field-blue)' }
 const FOODS = (Object.keys(DISH) as DishKind[]).filter((d) => d !== 'cake')
 const REACT = ['Phew, thank you.', 'Nice and gentle.', 'Bring it on.', 'My tongue! Worth it.']
 type Draft = { look: Look; name: string; line: string; areas: Area[]; eats: Taste }
@@ -29,18 +29,18 @@ type Draft = { look: Look; name: string; line: string; areas: Area[]; eats: Tast
 export function Onboard({ home }: { home: boolean }) {
   const s = useStore(), k = s.sheet?.kind
   const unnamed = LIVE && !!s.account && !s.onboarded // signed in, but never finished a character
-  const mode: Mode | undefined = unnamed ? 'join' : LIVE && s.status === 'loading' ? undefined : k === 'join' ? (s.sheet!.then ? 'quick' : 'join') : k === 'edit' ? (s.sheet!.id === 'taste' ? 'taste' : 'look') : !s.onboarded && !s.toured && home && !s.composer ? 'first' : undefined
+  const mode: Mode | undefined = unnamed ? 'join' : LIVE && s.status === 'loading' ? undefined : k === 'join' ? (s.sheet!.then ? 'quick' : 'join') : k === 'edit' ? (s.sheet!.id === 'taste' ? 'taste' : s.sheet!.id === 'mood' ? 'mood' : 'look') : !s.onboarded && !s.toured && home && !s.composer ? 'first' : undefined
   return mode ? <Flow key={mode + unnamed} mode={mode} /> : null
 }
 
 function Flow({ mode }: { mode: Mode }) {
   const s = useStore(), [known] = useState(!!s.account), steps = known ? STEPS[mode].filter((x) => x !== 'mail') : STEPS[mode], // fixed for the whole visit, even if signing in happens elsewhere meanwhile
-    fresh = mode !== 'look' && mode !== 'taste', then = s.sheet?.then
+    fresh = mode !== 'look' && mode !== 'mood' && mode !== 'taste', then = s.sheet?.then
   const [i, setI] = useState(0), step = steps[i], last = i === steps.length - 1
   const [d, setD] = useState<Draft>(() => { const kept = fresh ? (s.drafts.onboard as Partial<Draft> | undefined) : undefined; return { name: s.me.name === 'You' ? '' : s.me.name, line: s.me.taste, areas: s.onboarded ? s.me.areas : [], eats: s.me.eats ?? NO_TASTE, ...kept, look: readLook(kept?.look) ?? readLook(s.me.look) ?? PLAIN } })
   const popup = useRef<HTMLDivElement>(null), [err, setErr] = useState(''), [follow, setFollow] = useState<string[]>([]), [ate, setAte] = useState<DishKind>(), [mail, setMail] = useState(''), [back, setBack] = useState(false), [sent, setSent] = useState(false), [busy, setBusy] = useState(false)
   const up = (x: Partial<Draft>) => { const n = { ...d, ...x }; setD(n); setErr(''); if (fresh) s.draft('onboard', n) }
-  const eat = (x: Partial<Taste>) => up({ eats: { ...d.eats, ...x } }), wear = (look: Look) => { buzz(6); up({ look }) }
+  const eat = (x: Partial<Taste>) => up({ eats: { ...d.eats, ...x } }), wear = (x: Partial<Look>) => { buzz(6); up({ look: { ...d.look, ...x } }) }
   const leave = () => (mode === 'first' ? s.tour() : s.setSheet(null))
   const made = () => ({ name: d.name.trim() || s.me.name, taste: d.line.trim() || lineFor(d.eats), areas: d.areas, look: d.look, eats: d.eats })
   const finish = () => { const run = then; s.finish(made(), follow, mode); if (run && !LIVE) setTimeout(run, 60) }
@@ -61,7 +61,11 @@ function Flow({ mode }: { mode: Mode }) {
       : <><Title sub={back ? 'We\u2019ll send you a link to get back in.' : 'We\u2019ll send a link that keeps your character safe. No password.'}>{back ? 'Welcome back' : 'Where should we send your link?'}</Title><form noValidate onSubmit={(e) => { e.preventDefault(); void post() }}><Field label="Email" type="email" big value={mail} onText={(v) => { setMail(v); setErr('') }} error={err} maxLength={200} autoFocus id="me-mail" /></form><p className="meta mt-4">Nobody on Tindi sees your address. We only use it to sign you in.</p></>,
     hello: () => <><Dialog.Title className="display text-[36px] text-balance @xl:text-[44px]">Good food, from people who live here</Dialog.Title><p className="mt-3 text-lg text-muted-foreground">Ask Bengaluru where to eat. Start with a character, then tell it what you like.</p></>,
     shape: () => <><Title sub={mode === 'quick' ? 'Two quick steps, then we carry on where you were.' : 'You can change it any time.'}>Pick your character</Title>
-      <ul aria-label="Characters" className="grid grid-cols-4 gap-2.5">{EVERYONE.map((id) => { const on = d.look.id === id; return <li key={id}><button type="button" aria-label={AVATARS[id]} aria-pressed={on} onClick={() => wear({ id })} className={cn('press block w-full rounded-[20px] card p-1.5', on && 'ring-[3px] ring-foreground ring-offset-2 ring-offset-background')}><Character look={{ id }} className="w-full" /></button></li> })}</ul></>,
+      <ul aria-label="Characters" className="grid grid-cols-5 gap-2 @xl:gap-2.5">{EVERYONE.map((id) => <li key={id}><button type="button" aria-label={AVATARS[id]} aria-pressed={d.look.id === id} onClick={() => wear({ id })} className={cn(TILE, 'p-1', d.look.id === id ? PICKED : 'card')}><Character look={{ id, mood: d.look.mood }} className="w-full" /></button></li>)}
+        <li><Shuffle onClick={() => wear({ id: another(EVERYONE, d.look.id) })} /></li></ul></>,
+    mood: () => <><Title sub="Swap it whenever you feel like it.">Pick a mood</Title>
+      <ul aria-label="Moods" className="grid grid-cols-4 gap-2 @xl:gap-2.5">{EVERY_MOOD.map((mood) => <li key={mood}><button type="button" aria-pressed={d.look.mood === mood} onClick={() => wear({ mood })} className={cn(TILE, 'p-1.5 pb-2', d.look.mood === mood ? PICKED : 'card')}><Character look={{ ...d.look, mood }} className="w-full" /><span className="mt-1 block text-[13px] leading-tight font-semibold max-[359px]:text-[12px] @xl:text-[15px]">{MOODS[mood]}</span></button></li>)}
+        <li><Shuffle onClick={() => wear({ mood: another(EVERY_MOOD, d.look.mood) })} /></li></ul></>,
     name: () => <><Title sub={mode === 'look' ? undefined : 'This sits next to everything you ask or recommend.'}>{mode === 'look' ? 'Your name' : 'What should people call you?'}</Title><div className="grid gap-5"><Field label="Name" big value={d.name} onText={(name) => up({ name })} error={err} maxLength={40} autoFocus id="me-name" />
       {mode !== 'quick' && <Field label="A line about your taste" value={d.line} onText={(line) => up({ line })} placeholder="Filter coffee, strong. Dosa, crisp." hint={fresh ? "Leave it empty and we'll write one from your answers" : undefined} maxLength={80} id="me-taste" />}{fresh && !LIVE && <p className="meta">This is a prototype. No real account is created, and your name stays in this browser.</p>}</div></>,
     food: () => <><Title sub="Pick as many as you like. Three is a good start.">What do you crave most?</Title><ul className="grid grid-cols-3 gap-2.5 @xl:grid-cols-4">{FOODS.map((f) => { const on = d.eats.likes.includes(f); return <li key={f}><button type="button" aria-pressed={on} onClick={() => { buzz(8); if (!on) setAte(f); eat({ likes: toggle(d.eats.likes, f) }) }} className={cn('press relative block w-full rounded-[20px] p-1.5 pb-2.5 text-center text-on-field', on && 'ring-[3px] ring-foreground ring-offset-2 ring-offset-background')} style={{ background: TINT[f] }}><span className="block h-19 px-1"><Dish kind={f} /></span><span className="title mt-1 block text-[15px] leading-tight">{DISH[f]}</span>{on && <span className="pop absolute -top-1.5 -right-1.5 grid size-7 place-items-center rounded-full bg-foreground text-background"><CheckIcon size={16} aria-hidden /></span>}</button></li> })}</ul></>,
@@ -74,22 +78,21 @@ function Flow({ mode }: { mode: Mode }) {
       <Group label="Happy to spend"><div className="flex gap-2">{([1, 2, 3] as const).map((b) => <Chip key={b} on={d.eats.budget === b} onClick={() => eat({ budget: d.eats.budget === b ? undefined : b })}><span className="font-bold">{PRICE[b]}</span> {['Easy', 'Middling', 'Special'][b - 1]}</Chip>)}</div></Group></div></>,
     plate: () => <Plate d={d} follow={follow} onFollow={(id) => { buzz(8); setFollow(toggle(follow, id)) }} />,
   }
-  const big = step === 'hello' || step === 'shape', label = step === 'mail' ? (sent ? 'Look around meanwhile' : busy ? 'Sending…' : 'Send my link') : step === 'hello' ? 'Make your character' : step === 'plate' ? (last ? 'Open my map' : 'Save my character') : last ? (mode === 'quick' ? 'Join Tindi' : 'Save') : 'Next'
+  const big = step === 'hello' || step === 'shape' || step === 'mood', label = step === 'mail' ? (sent ? 'Look around meanwhile' : busy ? 'Sending…' : 'Send my link') : step === 'hello' ? 'Make your character' : step === 'plate' ? (last ? 'Open my map' : 'Save my character') : last ? (mode === 'quick' ? 'Join Tindi' : 'Save') : 'Next'
   return (
     <Dialog.Root open onOpenChange={(o) => !o && leave()}>
       <Dialog.Portal><Dialog.Popup ref={popup} initialFocus={step === 'name' ? undefined : popup} data-sheet tabIndex={-1} className="fixed inset-0 z-55 flex flex-col overflow-hidden bg-background text-foreground outline-none lg:flex-row">
         <div className={cn('relative shrink-0 overflow-hidden text-on-field transition-colors lg:h-full lg:w-[46%]', step === 'hello' ? 'h-[46dvh]' : big ? 'h-[40dvh]' : 'h-[31dvh]')} style={{ background: FIELD[step] }}>
           <div className="absolute inset-x-0 top-0 z-10 flex items-center gap-3 px-3 pt-[max(10px,env(safe-area-inset-top))]">
             {i > 0 ? <button type="button" aria-label="Back" onClick={() => { setErr(''); setSent(false); if (back) { setBack(false); setI(0) } else setI(i - 1) }} className="press grid size-11 shrink-0 place-items-center rounded-full bg-surface/80 text-foreground"><ArrowLeftIcon size={21} aria-hidden /></button> : mode !== 'first' ? <button type="button" aria-label="Close" onClick={leave} className="press grid size-11 shrink-0 place-items-center rounded-full bg-surface/80 text-foreground"><XIcon size={21} aria-hidden /></button> : <span className="pt-1 pl-1"><Art name="logo" alt="Tindi" className="h-10 w-auto" /></span>}
-            {at >= 0 && <span role="progressbar" aria-label="Setting up" aria-valuemin={1} aria-valuemax={n.length} aria-valuenow={at + 1} aria-valuetext={`Step ${at + 1} of ${n.length}`} className="mx-auto flex w-full max-w-50 gap-1.5">{n.map((x, j) => <span key={x} className={cn('h-2 flex-1 rounded-full', j <= at ? 'bg-on-field' : 'bg-on-field/20')} />)}</span>}
+            {at >= 0 && n.length > 1 && <span role="progressbar" aria-label="Setting up" aria-valuemin={1} aria-valuemax={n.length} aria-valuenow={at + 1} aria-valuetext={`Step ${at + 1} of ${n.length}`} className="mx-auto flex w-full max-w-50 gap-1.5">{n.map((x, j) => <span key={x} className={cn('h-2 flex-1 rounded-full', j <= at ? 'bg-on-field' : 'bg-on-field/20')} />)}</span>}
             {optional ? <button type="button" onClick={() => setI(i + 1)} className="press h-11 shrink-0 rounded-full px-3 font-semibold">Skip</button> : at >= 0 && <span className="size-11 shrink-0" />}
           </div>
-          {step === 'hello' ? <Crowd />  : (
+          {step === 'hello' ? <Crowd /> : (
             <div className="absolute inset-0 grid place-items-end justify-center pb-9 lg:pb-6">
               {step === 'plate' && d.eats.likes.slice(0, 5).map((f, j) => <span key={f} aria-hidden className="pop absolute size-16 @xl:size-24" style={{ '--i': j * 4, left: `${[5, 76, 13, 70, 42][j]}%`, top: `${[34, 30, 64, 64, 14][j]}%` } as CSSProperties}><Dish kind={f} /></span>)}
-              <motion.div key={step + d.look.id} initial={{ scaleY: 0.88, scaleX: 1.08, y: 6 }} animate={{ scaleY: 1, scaleX: 1, y: 0 }} transition={{ type: 'spring', stiffness: 420, damping: 13 }} style={{ transformOrigin: '50% 100%' }} className={cn('relative', says && 'mr-[19vw] lg:mr-24')}><span aria-hidden className="ground absolute bottom-[1%] left-1/2 h-[7%] w-[70%] -translate-x-1/2" /><Character big stand look={d.look} alt={`Your character: ${AVATARS[d.look.id]}`} className={big ? 'size-[30dvh] lg:size-[52dvh]' : 'size-[21dvh] lg:size-[46dvh]'} />
+              <motion.div key={step + d.look.id + d.look.mood} initial={{ scaleY: 0.88, scaleX: 1.08, y: 6 }} animate={{ scaleY: 1, scaleX: 1, y: 0 }} transition={{ type: 'spring', stiffness: 420, damping: 13 }} style={{ transformOrigin: '50% 100%' }} className={cn('relative', says && 'mr-[19vw] lg:mr-24')}><span aria-hidden className="ground absolute bottom-[1%] left-1/2 h-[7%] w-[70%] -translate-x-1/2" /><Character big stand look={d.look} alt={`Your character: ${nameOf(d.look)}`} className={big ? 'size-[30dvh] lg:size-[52dvh]' : 'size-[21dvh] lg:size-[46dvh]'} />
                 {says && <AnimatePresence mode="popLayout"><motion.span key={says} role="status" initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 460, damping: 20 }} className="shout absolute bottom-[56%] left-[80%] block w-max max-w-34 -rotate-3 rounded-[18px] rounded-bl-[5px] bg-surface px-3.5 py-2.5 text-[16px] text-interactive shadow-float lg:max-w-50 lg:text-[20px]" style={{ transformOrigin: '0 100%' }}>{says}</motion.span></AnimatePresence>}</motion.div>
-              {step === 'shape' && <button type="button" aria-label="Surprise me" onClick={() => { buzz([8, 30, 8]); up({ look: another(d.look.id) }) }} className="press absolute bottom-10 left-4 grid size-13 place-items-center rounded-full bg-surface text-foreground shadow-float lg:left-8"><ShuffleIcon size={24} aria-hidden /></button>}
             </div>)}
         </div>
         <div className="relative z-10 -mt-6 flex min-h-0 flex-1 flex-col rounded-t-[28px] bg-background lg:mt-0 lg:justify-center lg:rounded-none">
@@ -110,9 +113,18 @@ const WHO: Record<Intent, string> = { solo: 'On my own', date: 'With a date', fa
 const Title = ({ children, sub }: { children: string; sub?: string }) => <div className="mb-5"><Dialog.Title className="display text-[30px] text-balance @xl:text-[36px]">{children}</Dialog.Title>{sub && <p className="mt-1.5 text-muted-foreground">{sub}</p>}</div>
 const Group = ({ label, children }: { label: string; children: ReactNode }) => <fieldset className="m-0 min-w-0 border-0 p-0"><legend className="mb-2.5 p-0 font-semibold">{label}</legend>{children}</fieldset>
 
-/** Everyone together on the welcome screen, back row first. */
-const CROWD: AvatarId[][] = [['broccoli', 'coffee', 'avocado', 'boba'], ['grapes', 'pizza', 'bao', 'chilli'], ['croissant', 'burger', 'egg', 'sushi']]
-const Crowd = () => <div aria-hidden className="absolute inset-x-0 bottom-11 mx-auto flex h-[calc(100%-112px)] max-w-150 flex-col justify-between px-2 lg:bottom-[12%] lg:h-[66%]">{CROWD.map((row, r) => <div key={r} className="flex min-h-0 flex-1 justify-center gap-[2%]">{row.map((id, i) => <span key={id} className="pop block aspect-square h-[118%]" style={{ '--i': r * 4 + i, transformOrigin: '50% 100%' } as CSSProperties}><Character big stand look={{ id }} className="size-full" /></span>)}</div>)}</div>
+// the ring and the card edge are both shadows, so a picked tile swaps one for the other
+const TILE = 'press block w-full rounded-[18px] text-center', PICKED = 'bg-card ring-[3px] ring-foreground ring-offset-2 ring-offset-background'
+/** The last tile in a set: picks for you. */
+const Shuffle = ({ onClick }: { onClick: () => void }) => <button type="button" aria-label="Surprise me" onClick={onClick} className="press grid size-full place-items-center rounded-[18px] bg-muted text-foreground"><ShuffleIcon size={24} aria-hidden /></button>
+
+/** Everyone together on the welcome screen, back row first, each in a different mood. */
+const CROWD: Look[][] = [
+  [{ id: 'coffee', mood: 'wink' }, { id: 'broccoli', mood: 'default' }, { id: 'boba', mood: 'happy' }, { id: 'avocado', mood: 'default' }, { id: 'fries', mood: 'excited' }],
+  [{ id: 'grapes', mood: 'cool' }, { id: 'bao', mood: 'sleepy' }, { id: 'pizza', mood: 'cool' }, { id: 'donut', mood: 'surprised' }],
+  [{ id: 'croissant', mood: 'wink' }, { id: 'chilli', mood: 'cool' }, { id: 'burger', mood: 'happy' }, { id: 'egg', mood: 'excited' }, { id: 'sushi', mood: 'default' }],
+]
+const Crowd = () => <div aria-hidden className="absolute inset-x-0 bottom-11 mx-auto flex h-[calc(100%-112px)] max-w-150 flex-col justify-between px-1 lg:bottom-[12%] lg:h-[66%]">{CROWD.map((row, r) => <div key={r} className="flex min-h-0 flex-1 items-end justify-center">{row.map((look, i) => <span key={look.id} className="pop -mx-[1%] block aspect-square w-[21.5%]" style={{ '--i': r * 4 + i, transformOrigin: '50% 100%' } as CSSProperties}><Character big stand look={look} className="size-full" /></span>)}</div>)}</div>
 
 function Plate({ d, follow, onFollow }: { d: Draft; follow: string[]; onFollow: (id: string) => void }) {
   const s = useStore(), known = answered(d.eats) || d.areas.length > 0, first = d.name.trim().split(' ')[0]

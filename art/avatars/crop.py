@@ -1,7 +1,7 @@
 import os,sys
 from PIL import Image,ImageDraw,ImageFont
-im=Image.open(os.environ['AVATAR_SHEET']).convert('RGBA'); w=Image.new('RGBA',im.size,'white'); w.alpha_composite(im); im=w.convert('RGB'); print(im.size)
-B=dict(croissant=(40,95,375,345),bao=(380,95,665,345),pizza=(680,60,945,345),avocado=(945,50,1190,360),broccoli=(1200,65,1505,345),sushi=(150,430,465,645),coffee=(505,390,740,655),boba=(800,380,1035,660),burger=(1080,410,1390,655),chilli=(260,690,505,970),egg=(570,700,895,970),grapes=(970,695,1260,970))
+im=Image.open(os.environ['AVATAR_SHEET']).convert('RGBA'); w=Image.new('RGBA',im.size,'white'); w.alpha_composite(im); im=w.convert('RGB')
+B=dict(croissant=(40,95,375,345),bao=(380,95,665,345),pizza=(680,60,945,345),avocado=(945,50,1190,360),broccoli=(1200,65,1505,345),sushi=(150,430,465,645),coffee=(505,390,740,655),boba=(800,380,1035,660),burger=(1080,410,1390,655),chilli=(260,690,505,970),egg=(570,700,895,970),grapes=(970,695,1260,970),fries=(0,1024,317,1326),donut=(400,1024,765,1336))
 if __name__=='__main__':
     f=ImageFont.load_default(13)
     def g(n,S=3):

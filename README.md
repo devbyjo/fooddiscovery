@@ -24,8 +24,8 @@ npm run build
 | `src/lib/shade.ts` | Light or dark. Light unless someone picks dark on their profile |
 | `src/lib/data.ts` | Content types and all sample content |
 | `src/screens/Onboard.tsx` | First visit, joining and profile editing, all one flow |
-| `src/lib/look.ts`, `src/components/Character.tsx` | The twelve avatars, and how each food and its face are stacked and cropped |
-| `src/art/avatars` | The avatar drawings: `<name>.body.svg` is the food, `<name>.face.svg` is its face. A new expression is a new face file |
+| `src/lib/look.ts`, `src/components/Character.tsx` | The fourteen avatars and seven moods, and how each food and its face are stacked and cropped |
+| `src/art/avatars` | The avatar drawings: `<name>.body.svg` is the food, `<name>.<mood>.svg` is its face in one mood |
 | `src/lib/taste.ts` | Food answers, and how well a place or person fits them |
 | `src/lib/buzz.ts` | Places named outside Tindi, with the source and date of each mention. A snapshot, not live |
 | `src/game/rules.ts` | Every stamp, level and challenge, what each one asks for, and the wording when something doesn't count |
@@ -40,7 +40,7 @@ npm run build
 | `src/components/Art.tsx` | Shows the 3D objects: dishes, faces, reactions and the plate character, and the colour field behind each |
 | `src/components/Machine.tsx` | The pick-for-me machine and its reels |
 | `src/art` | The finished pictures. `machine.json` says where the holes in the machine are |
-| `art` | How the pictures are made: `decals.py` prints the labels, `kit.py` has the modelling tools, `food.py` and `extra.py` hold the models, `run.py` renders them and `export.py` trims them for the app. Needs Python with `bpy` (Blender). `avatars` redraws the characters from the original sheet: `parts.py` has the shapes, `fit.py` matches the colours and `emit.py` writes the files. Point `AVATAR_SHEET` at the sheet first |
+| `art` | How the pictures are made: `decals.py` prints the labels, `kit.py` has the modelling tools, `food.py` and `extra.py` hold the models, `run.py` renders them and `export.py` trims them for the app. Needs Python with `bpy` (Blender). `avatars` redraws the characters from the original sheet: `parts.py` has the shapes, `fit.py` matches the colours and `moods.py` has the faces and `emit.py` writes the files. Point `AVATAR_SHEET` and `MOOD_SHEET` at the two sheets first |
 | `src/screens/MapHome.tsx` | The home screen: the map, the round buttons, spin or shake to pick, and what the map shows for each sheet |
 | `src/components/RouteSheet.tsx` | The one sheet every page opens in. Drag, snap and close live here |
 | `src/components/CityMap.tsx` | The map itself: drag, pinch, one-thumb edge zoom, stickers, faces and speech bubbles |

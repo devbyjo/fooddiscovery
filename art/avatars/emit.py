@@ -15,8 +15,9 @@ for n in B:
 def rel(d): # shorter paths
     return d.replace(',',' ').replace('.0 ',' ').replace('.0C','C').replace('.0Z','Z')
 def body(n):
-    de=f'<clipPath id="o"><path d="{rel(S[n])}"/></clipPath>' if n!='burger' else ''; g=''; used=False
+    de=f'<clipPath id="o"><path d="{rel(S[n]+(HOLE if n=='donut' else ''))}" clip-rule="evenodd"/></clipPath>' if n in S and n!='burger' else ''; g=''; used=False
     for i,(k,d) in enumerate(P[n]):
+        if k=='cut': continue
         f=fit[n][k]; p=f['p']; x0,y0,x1,y1=f['bx']; w,h=x1-x0,y1-y0; L=max(w,h); a=p[0]; c=np.array(p[1:13]).reshape(4,3); R=(abs(np.cos(a))*w+abs(np.sin(a))*h)/2; mx,my=(x0+x1)/2,(y0+y1)/2
         de+=f'<linearGradient id="l{i}" gradientUnits="userSpaceOnUse" x1="{mx-np.cos(a)*R:.1f}" y1="{my-np.sin(a)*R:.1f}" x2="{mx+np.cos(a)*R:.1f}" y2="{my+np.sin(a)*R:.1f}">'+''.join(f'<stop offset="{o}" stop-color="{H(q)}"/>' for o,q in zip((0,.333,.667,1),c))+'</linearGradient>'
         t=f'<path d="{rel(d)}" fill="url(#l{i})"/>'
@@ -29,9 +30,12 @@ def body(n):
     g=g.replace('</g><g clip-path="url(#o)">','')
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb(n)}" width="560" height="560"><defs>{de}</defs>{g}</svg>'
 vb=lambda n:f'{VB[n][0]} {VB[n][1]} {VB[n][2]} {VB[n][2]}'
-face=lambda n:f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb(n)}" width="560" height="560">{F[n]}</svg>'
+from moods import MOODS,face
+svg=lambda n,s:f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb(n)}" width="560" height="560">{s}</svg>'
 if __name__=='__main__':
+    import os,glob
+    for f in glob.glob('out/*.svg'): os.remove(f)
     tot=0
     for n in B:
-        open(f'out/{n}.body.svg','w').write(body(n)); open(f'out/{n}.face.svg','w').write(face(n)); tot+=len(body(n))+len(face(n))
-    print('bytes',tot,VB)
+        for k,t in [('body',body(n))]+[(m,svg(n,face(n,m,VB[n]))) for m in MOODS]: open(f'out/{n}.{k}.svg','w').write(t); tot+=len(t)
+    print('bytes',tot)
