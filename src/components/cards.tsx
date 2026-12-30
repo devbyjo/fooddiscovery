@@ -20,18 +20,18 @@ export function useWord() {
 export const away = (a: XY, b: XY) => { const d = km(a, b); return d < 0.12 ? 'Next door' : d < 1.7 ? `${Math.max(2, Math.round(d * 1.3 * 12))} min walk` : `${d < 10 ? d.toFixed(1) : Math.round(d)} km` }
 
 /** One tap to keep a place. The same bookmark everywhere. */
-export function Keep({ p, via, className }: { p: Place; via?: string; className?: string }) {
+export function Keep({ p, via, over, className }: { p: Place; via?: string; /** On a picture: a glass button instead of a bare icon. */ over?: boolean; className?: string }) {
   const s = useStore(), on = s.isSaved('place', p.id)
-  return <button type="button" aria-label={(on ? 'Remove from saved: ' : 'Save ') + p.name} aria-pressed={on} onClick={() => { buzz(on ? 6 : [10, 40, 14]); s.save('place', p.id, via) }} className={cn('press grid size-11 place-items-center rounded-full', on ? 'text-brand' : 'text-foreground', className)}><span key={String(on)} className={on ? 'drop' : ''}><BookmarkSimpleIcon size={23} weight={on ? 'fill' : 'bold'} aria-hidden /></span></button>
+  return <button type="button" aria-label={(on ? 'Remove from saved: ' : 'Save ') + p.name} aria-pressed={on} onClick={() => { buzz(on ? 6 : [10, 40, 14]); s.save('place', p.id, via) }} className={cn('press grid size-11 place-items-center rounded-full', on && !over ? 'text-brand' : 'text-foreground', className)}><span key={String(on)} className={cn(on && 'drop', over && 'grid size-9.5 place-items-center rounded-full', over && (on ? 'solid solid-primary' : 'glass-float'))}><BookmarkSimpleIcon size={over ? 20 : 23} weight={on ? 'fill' : 'bold'} aria-hidden /></span></button>
 }
 
 /** A place on the strip over the map: what it is, and one person's reason to go. */
 export function DeckPlace({ p, from }: { p: Place; from?: XY }) {
   const word = useWord()(p.id), at = pin(p)
   return (
-    <div className="relative h-full overflow-hidden rounded-[26px] bg-card shadow-float">
+    <div className="relative h-full overflow-hidden rounded-[26px] glass-pane">
       <a href={'#place-' + p.id} draggable={false} className="press flex h-full focus-visible:-outline-offset-3">
-        <span className="grid w-25 shrink-0 place-items-center p-1.5" style={{ background: TINT[p.dish] }}><Dish kind={p.dish} /></span>
+        <span className="grid w-25 shrink-0 place-items-center p-1.5" style={{ background: `color-mix(in srgb, ${TINT[p.dish]} 78%, transparent)` }}><Dish kind={p.dish} /></span>
         <span className="flex flex-1 flex-col p-3 pb-2.5"><span className="title block truncate pr-9 text-[19px]">{p.name}</span><span className="meta block truncate pr-8 text-[14px]">{[from && at ? away(from, at) : p.area, p.price && PRICE[p.price]].filter(Boolean).join(' · ')}</span>
           {word ? <span className="mt-auto flex items-start gap-2"><Avatar who={word.who} size={26} /><span className="line-clamp-2 text-[14px] leading-[1.28]">{word.r.text}</span></span> : <span className="mt-auto line-clamp-2 text-[14px] leading-[1.28] text-muted-foreground">Nobody has written about it yet. Been here?</span>}</span>
       </a>
@@ -56,7 +56,7 @@ export function Shelf({ title, note, more, children, className }: { title: strin
 }
 /** A place on a shelf. */
 export function Tile({ p, line, className }: { p: Place; line?: ReactNode; className?: string }) {
-  return <li className={cn('relative w-38 shrink-0 snap-start', className)}><a href={'#place-' + p.id} className="group press block"><Picture place={p} className="aspect-square" /><span className="title mt-2.5 line-clamp-2 text-[17px] group-hover:underline">{p.name}</span><span className="meta mt-0.5 line-clamp-2 text-[14px]">{line ?? p.area}</span></a><Keep p={p} className="absolute top-1.5 right-1.5 text-on-field aria-pressed:bg-surface aria-pressed:text-brand" /></li>
+  return <li className={cn('relative w-38 shrink-0 snap-start', className)}><a href={'#place-' + p.id} className="group press block"><Picture place={p} className="aspect-square" /><span className="title mt-2.5 line-clamp-2 text-[17px] group-hover:underline">{p.name}</span><span className="meta mt-0.5 line-clamp-2 text-[14px]">{line ?? p.area}</span></a><Keep p={p} over className="absolute top-1 right-1" /></li>
 }
 /** What stands closest to a place, so there is always a next stop. */
 export function Around({ p, title = 'While you’re there' }: { p: Place; title?: string }) {
@@ -82,11 +82,11 @@ function Card({ p, top, depth, onThrow }: { p: Place; top: boolean; depth: numbe
     <motion.article aria-hidden={!top} inert={!top} custom={0} style={{ x, rotate, background: TINT[p.dish], zIndex: 3 - depth, transformOrigin: '50% 100%' }} className="absolute inset-0 touch-pan-y overflow-hidden rounded-[30px] text-on-field select-none"
       drag={top ? 'x' : false} dragSnapToOrigin dragElastic={0.9} dragConstraints={{ left: 0, right: 0 }} onDragEnd={(_, i) => { const go = i.offset.x + i.velocity.x * 0.2; if (Math.abs(go) > 120) onThrow(go > 0 ? 1 : -1) }}
       initial={{ scale: 0.86, y: 34, opacity: 0 }} animate={{ scale: 1 - depth * 0.055, y: depth * 13, opacity: 1 }} exit="out" variants={{ out: (way: number) => ({ x: way * 520, opacity: calm() ? 0 : 1, transition: { duration: calm() ? 0 : 0.32, ease: [0.3, 0, 0.7, 1] } }) }} transition={{ type: 'spring', stiffness: 420, damping: 30 }}>
-      <a href={'#place-' + p.id} draggable={false} onClick={(e) => { if (Math.abs(x.get()) > 6) e.preventDefault() }} className="flex h-full flex-col p-5 focus-visible:-outline-offset-4">
-        <span className="flex h-7 items-center gap-2 text-[15px] font-semibold">{why ? <><Avatar who={s.person('you')} size={26} />{why}</> : p.area}</span>
-        <span className="min-h-0 flex-1 py-2"><Dish kind={p.dish} /></span>
-        <span className="display text-[31px] leading-[0.96] text-balance">{p.name}</span><span className="mt-1.5 text-[15px] opacity-80">{[p.cuisine, p.area, p.price && PRICE[p.price]].filter(Boolean).join(' · ')}</span>
-        {word && <span className="mt-3 flex items-start gap-2.5 border-t border-on-field/15 pt-3"><Avatar who={word.who} size={32} /><span className="voice line-clamp-2 text-[16px] leading-snug">{word.r.text}</span></span>}
+      <a href={'#place-' + p.id} draggable={false} onClick={(e) => { if (Math.abs(x.get()) > 6) e.preventDefault() }} className="absolute inset-0 focus-visible:-outline-offset-4">
+        <span className="absolute inset-x-5 top-4.5 flex h-7 items-center gap-2 text-[15px] font-semibold">{why ? <><Avatar who={s.person('you')} size={26} />{why}</> : p.area}</span>
+        <span className="absolute inset-x-1 top-11 bottom-[24%]"><Dish kind={p.dish} /></span>
+        <span className={cn('absolute inset-x-2.5 bottom-2.5 flex flex-col rounded-[22px] p-4 pt-3.5 text-foreground', top ? 'glass-frost' : 'opacity-0')}><span className="display text-[29px] leading-[0.96] text-balance">{p.name}</span><span className="mt-1.5 text-[15px] text-muted-foreground">{[p.cuisine, p.area, p.price && PRICE[p.price]].filter(Boolean).join(' · ')}</span>
+        {word && <span className="mt-2.5 flex items-start gap-2.5"><Avatar who={word.who} size={32} /><span className="voice line-clamp-2 text-[16px] leading-snug">{word.r.text}</span></span>}</span>
       </a>
       <motion.span aria-hidden style={{ opacity: yes }} className="strip pointer-events-none absolute top-16 left-5 -rotate-12 text-[34px]">Save it</motion.span>
       <motion.span aria-hidden style={{ opacity: no }} className="shout pointer-events-none absolute top-16 right-5 rotate-12 rounded-[12px] bg-foreground px-3 pt-2.5 pb-1.5 text-[30px] text-background">Not now</motion.span>

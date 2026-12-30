@@ -13,7 +13,7 @@ import { alike, answered, because, DIETS, DISH, HEAT, lineFor, NO_TASTE, picks, 
 import { Art, Dish, TINT } from '../components/Art'
 import { Character } from '../components/Character'
 import { Picture, PlaceMeta } from '../components/posts'
-import { Avatar, Button, Chip, Field } from '../components/ui'
+import { Avatar, Button, Chip, Field, Pane } from '../components/ui'
 
 type Step = 'mail' | 'hello' | 'shape' | 'mood' | 'name' | 'food' | 'how' | 'where' | 'plate'
 type Mode = 'first' | 'join' | 'quick' | 'look' | 'mood' | 'taste'
@@ -82,9 +82,9 @@ function Flow({ mode }: { mode: Mode }) {
   return (
     <Dialog.Root open onOpenChange={(o) => !o && leave()}>
       <Dialog.Portal><Dialog.Popup ref={popup} initialFocus={step === 'name' ? undefined : popup} data-sheet tabIndex={-1} className="fixed inset-0 z-55 flex flex-col overflow-hidden bg-background text-foreground outline-none lg:flex-row">
-        <div className={cn('relative shrink-0 overflow-hidden text-on-field transition-colors lg:h-full lg:w-[46%]', step === 'hello' ? 'h-[46dvh]' : big ? 'h-[40dvh]' : 'h-[31dvh]')} style={{ background: FIELD[step] }}>
+        <div className={cn('relative shrink-0 overflow-hidden text-on-field transition-colors lg:h-full lg:w-[46%]', step === 'hello' ? 'h-[54dvh]' : big ? 'h-[40dvh]' : 'h-[31dvh]')} style={{ background: FIELD[step] }}>
           <div className="absolute inset-x-0 top-0 z-10 flex items-center gap-3 px-3 pt-[max(10px,env(safe-area-inset-top))]">
-            {i > 0 ? <button type="button" aria-label="Back" onClick={() => { setErr(''); setSent(false); if (back) { setBack(false); setI(0) } else setI(i - 1) }} className="press grid size-11 shrink-0 place-items-center rounded-full bg-surface/80 text-foreground"><ArrowLeftIcon size={21} aria-hidden /></button> : mode !== 'first' ? <button type="button" aria-label="Close" onClick={leave} className="press grid size-11 shrink-0 place-items-center rounded-full bg-surface/80 text-foreground"><XIcon size={21} aria-hidden /></button> : <span className="pt-1 pl-1"><Art name="logo" alt="Tindi" className="h-10 w-auto" /></span>}
+            {i > 0 ? <button type="button" aria-label="Back" onClick={() => { setErr(''); setSent(false); if (back) { setBack(false); setI(0) } else setI(i - 1) }} className="press grid size-11 shrink-0 place-items-center rounded-full glass-float text-foreground"><ArrowLeftIcon size={21} aria-hidden /></button> : mode !== 'first' ? <button type="button" aria-label="Close" onClick={leave} className="press grid size-11 shrink-0 place-items-center rounded-full glass-float text-foreground"><XIcon size={21} aria-hidden /></button> : <span className="pt-1 pl-1"><Art name="logo" alt="Tindi" className="h-10 w-auto" /></span>}
             {at >= 0 && n.length > 1 && <span role="progressbar" aria-label="Setting up" aria-valuemin={1} aria-valuemax={n.length} aria-valuenow={at + 1} aria-valuetext={`Step ${at + 1} of ${n.length}`} className="mx-auto flex w-full max-w-50 gap-1.5">{n.map((x, j) => <span key={x} className={cn('h-2 flex-1 rounded-full', j <= at ? 'bg-on-field' : 'bg-on-field/20')} />)}</span>}
             {optional ? <button type="button" onClick={() => setI(i + 1)} className="press h-11 shrink-0 rounded-full px-3 font-semibold">Skip</button> : at >= 0 && <span className="size-11 shrink-0" />}
           </div>
@@ -95,9 +95,9 @@ function Flow({ mode }: { mode: Mode }) {
                 {says && <AnimatePresence mode="popLayout"><motion.span key={says} role="status" initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 460, damping: 20 }} className="shout absolute bottom-[56%] left-[80%] block w-max max-w-34 -rotate-3 rounded-[18px] rounded-bl-[5px] bg-surface px-3.5 py-2.5 text-[16px] text-interactive shadow-float lg:max-w-50 lg:text-[20px]" style={{ transformOrigin: '0 100%' }}>{says}</motion.span></AnimatePresence>}</motion.div>
             </div>)}
         </div>
-        <div className="relative z-10 -mt-6 flex min-h-0 flex-1 flex-col rounded-t-[28px] bg-background lg:mt-0 lg:justify-center lg:rounded-none">
-          <motion.div key={step} initial={{ x: 26, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 32 }} className="@container min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-6 pb-4 lg:mx-auto lg:w-full lg:max-w-145 lg:flex-none lg:px-8">{body[step]()}</motion.div>
-          <div className="shrink-0 px-5 pt-2 pb-[max(14px,env(safe-area-inset-bottom))] lg:mx-auto lg:w-full lg:max-w-145 lg:px-8">
+        <div className={cn('relative z-10 flex min-h-0 flex-1 flex-col rounded-t-[28px] lg:mt-0 lg:justify-center lg:rounded-none', step === 'hello' ? '-mt-20' : '-mt-6')}><Pane lip={step === 'hello' ? 46 : 80} deep={100} by={84} />
+          <motion.div key={step} initial={{ x: 26, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 32 }} className="relative @container min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-6 pb-4 lg:mx-auto lg:w-full lg:max-w-145 lg:flex-none lg:px-8">{body[step]()}</motion.div>
+          <div className="relative shrink-0 px-5 pt-2 pb-[max(14px,env(safe-area-inset-bottom))] lg:mx-auto lg:w-full lg:max-w-145 lg:px-8">
             <Button className="h-13 w-full text-lg" aria-disabled={busy} onClick={step === 'mail' && sent ? leave : next}>{label}</Button>
             {step === 'hello' && <div className="mt-1 flex"><button type="button" onClick={leave} className="press h-11 flex-1 rounded-ctl font-semibold">Look around first</button>{LIVE && <button type="button" onClick={() => { setBack(true); setI(steps.indexOf('mail')) }} className="press h-11 flex-1 rounded-ctl font-semibold">I have a character</button>}</div>}
             {LIVE && !known && i === 0 && step !== 'hello' && <button type="button" onClick={() => { setBack(true); setI(steps.indexOf('mail')) }} className="press mt-1 h-11 w-full rounded-ctl font-semibold">I already have a character</button>}
@@ -124,7 +124,7 @@ const CROWD: Look[][] = [
   [{ id: 'grapes', mood: 'cool' }, { id: 'bao', mood: 'sleepy' }, { id: 'pizza', mood: 'cool' }, { id: 'donut', mood: 'surprised' }],
   [{ id: 'croissant', mood: 'wink' }, { id: 'chilli', mood: 'cool' }, { id: 'burger', mood: 'happy' }, { id: 'egg', mood: 'excited' }, { id: 'sushi', mood: 'default' }],
 ]
-const Crowd = () => <div aria-hidden className="absolute inset-x-0 bottom-11 mx-auto flex h-[calc(100%-112px)] max-w-150 flex-col justify-between px-1 lg:bottom-[12%] lg:h-[66%]">{CROWD.map((row, r) => <div key={r} className="flex min-h-0 flex-1 items-end justify-center">{row.map((look, i) => <span key={look.id} className="pop -mx-[1%] block aspect-square w-[21.5%]" style={{ '--i': r * 4 + i, transformOrigin: '50% 100%' } as CSSProperties}><Character big stand look={look} className="size-full" /></span>)}</div>)}</div>
+const Crowd = () => <div aria-hidden className="absolute inset-x-0 bottom-15 mx-auto flex h-[calc(100%-122px)] max-w-150 flex-col justify-between px-1 lg:bottom-[12%] lg:h-[66%]">{CROWD.map((row, r) => <div key={r} className="flex min-h-0 flex-1 items-end justify-center">{row.map((look, i) => <span key={look.id} className="pop -mx-[1%] block aspect-square w-[21.5%]" style={{ '--i': r * 4 + i, transformOrigin: '50% 100%' } as CSSProperties}><Character big stand look={look} className="size-full" /></span>)}</div>)}</div>
 
 function Plate({ d, follow, onFollow }: { d: Draft; follow: string[]; onFollow: (id: string) => void }) {
   const s = useStore(), known = answered(d.eats) || d.areas.length > 0, first = d.name.trim().split(' ')[0]

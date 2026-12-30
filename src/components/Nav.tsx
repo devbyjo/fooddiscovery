@@ -21,7 +21,7 @@ export function Nav({ at, wide, off }: { at: string; wide: boolean; off: boolean
   }
   const tab = (id: string, label: string, children: ReactNode) => { const on = at === id; return (
     <button type="button" onClick={() => to(id)} aria-current={on ? 'page' : undefined} className={cn('press relative grid h-14 flex-1 place-content-center justify-items-center gap-0.5 rounded-[24px] text-[12px] leading-none font-semibold', wide && 'h-17 w-19 flex-none', on ? 'text-foreground' : 'text-muted-foreground')}>
-      {on && <motion.span layoutId="nav" aria-hidden className="absolute inset-0 rounded-[24px] bg-secondary-subtle" transition={{ type: 'spring', stiffness: 480, damping: 36 }} />}
+      {on && <motion.span layoutId="nav" aria-hidden className="absolute inset-0 rounded-[24px] glass-well" transition={{ type: 'spring', stiffness: 480, damping: 36 }} />}
       <span className="relative grid h-7 place-items-center">{children}</span><span className="relative">{label}</span>
     </button>) }
   const w = (id: string) => (at === id ? 'fill' : 'bold') as 'fill' | 'bold'

@@ -61,8 +61,8 @@ export function Been({ been, className }: { been: boolean; className?: string })
     : <span className={cn('inline-flex items-center gap-1 text-[15px] text-muted-foreground', className)}><EarIcon size={17} aria-hidden />Heard about it</span>
 }
 
-/** What a sheet is made of: glass along the top, solid below. */
-export const Pane = ({ lip = 68 }: { lip?: number }) => <span aria-hidden style={{ '--lip': lip + '%' } as CSSProperties} className="pointer-events-none absolute inset-0 flex flex-col overflow-hidden rounded-[inherit]"><span className="glass-lip h-28 shrink-0" /><span className="-mt-px flex-1 bg-background" /></span>
+/** What a sheet is made of: glass, clearest along the top. `solid` when the page fills the screen and there is only reading to do. */
+export const Pane = ({ solid, lip = 56, deep = 86, by = 210 }: { solid?: boolean; lip?: number; deep?: number; by?: number }) => <span aria-hidden style={{ '--lip': lip + '%', '--deep': deep + '%', '--by': by + 'px' } as CSSProperties} className={cn('pointer-events-none absolute inset-0 rounded-[inherit]', solid ? 'bg-background' : 'glass-sheet')} />
 
 export function Sheet({ open, onClose, title, children, footer, wide }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode; wide?: boolean }) {
   // Sheets open from many places, so remember what had focus and hand it back on close.
@@ -71,9 +71,9 @@ export function Sheet({ open, onClose, title, children, footer, wide }: { open: 
   return (
     <Dialog.Root open={open} onOpenChange={(o) => !o && onClose()}>
       <Dialog.Portal>
-        <Dialog.Backdrop className="backdrop fixed inset-0 z-54 bg-overlay" />
+        <Dialog.Backdrop className="backdrop veil fixed inset-0 z-54" />
         <Dialog.Popup data-sheet className={cn('sheet fixed inset-x-0 bottom-0 z-55 flex max-h-[94dvh] flex-col rounded-t-[28px] text-foreground outline-none sm:inset-x-auto sm:top-[6dvh] sm:bottom-auto sm:left-1/2 sm:max-h-[88dvh] sm:w-[calc(100vw-48px)] sm:rounded-[28px]', wide ? 'sm:-ml-[min(330px,calc(50vw-24px))] sm:max-w-165' : 'sm:-ml-[min(240px,calc(50vw-24px))] sm:max-w-120')}>
-          <Pane lip={90} />
+          <Pane lip={74} deep={93} by={90} />
           <div className="relative flex shrink-0 items-center justify-between gap-3 py-3 pr-3 pl-5">
             <Dialog.Title className="title text-xl">{title}</Dialog.Title>
             <Dialog.Close aria-label="Close" className="grid size-11 place-items-center rounded-ctl hover:bg-accent"><XIcon size={22} aria-hidden /></Dialog.Close>
@@ -99,7 +99,7 @@ export function Field({ label, hint, error, multiline, search, options, big, cla
       {options ? (
         <Select.Root items={options.map(([value, label]) => ({ value, label }))} value={p.value || null} onValueChange={(v) => onText((v as string | null) ?? '')} disabled={p.disabled}>
           <Select.Trigger id={id} aria-labelledby={id + 'l'} aria-invalid={!!error || undefined} aria-describedby={common['aria-describedby']} className={cn(BOX, 'flex h-12 items-center justify-between gap-3 text-left')}><Select.Value className="truncate data-placeholder:text-muted-foreground" placeholder={p.placeholder ?? 'Choose one'} /><Select.Icon><CaretDownIcon size={18} aria-hidden /></Select.Icon></Select.Trigger>
-          <Select.Portal><Select.Positioner sideOffset={6} alignItemWithTrigger={false} className="z-60"><Select.Popup className="menu max-h-72 w-(--anchor-width) overflow-y-auto rounded-[22px] border border-border bg-popover p-1.5 text-popover-foreground shadow-float outline-none">
+          <Select.Portal><Select.Positioner sideOffset={6} alignItemWithTrigger={false} className="z-60"><Select.Popup className="menu max-h-72 w-(--anchor-width) overflow-y-auto rounded-[22px] glass-pane p-1.5 text-popover-foreground outline-none">
             {options.map(([v, t]) => <Select.Item key={v} value={v} className="flex h-11 cursor-pointer items-center justify-between gap-3 rounded-[16px] px-3 font-medium outline-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-selected:bg-secondary-subtle data-selected:text-foreground"><Select.ItemText>{t}</Select.ItemText><Select.ItemIndicator><CheckIcon size={18} aria-hidden /></Select.ItemIndicator></Select.Item>)}
           </Select.Popup></Select.Positioner></Select.Portal>
         </Select.Root>

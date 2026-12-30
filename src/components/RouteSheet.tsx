@@ -79,15 +79,15 @@ export function RouteSheet({ id, label, open, tab, prefer, wide, vh, y, depth, o
     </div>}
   </div>
   const under = <div ref={setFoot} data-off={!open || undefined} className={cn('sheet-foot z-45 flex items-center gap-2.5 px-5 pt-8 empty:hidden', wide ? 'absolute inset-x-0 bottom-0 pb-5' : 'fixed inset-x-0 bottom-0 mx-auto max-w-150 pb-[max(16px,env(safe-area-inset-bottom))]')} />
-  const page = <SlotContext value={slots}><div ref={scroll} id="scroller" onScroll={(e) => setPast(e.currentTarget.scrollTop > 64)} className={cn('@container relative h-full overflow-y-auto overscroll-contain', tab ? 'pt-7' : wide ? 'pt-14' : 'pt-15', !wide && snap === 'half' && 'touch-pan-x overflow-hidden')}>{children}</div></SlotContext>
+  const page = <SlotContext value={slots}><div ref={scroll} id="scroller" onScroll={(e) => setPast(e.currentTarget.scrollTop > 64)} className={cn('@container relative isolate h-full overflow-y-auto overscroll-contain', tab ? 'pt-7' : wide ? 'pt-14' : 'pt-15', !wide && snap === 'half' && 'touch-pan-x overflow-hidden')}>{children}</div></SlotContext>
   const shared = { ref: root, id: 'main', role: 'dialog', 'aria-label': label, tabIndex: -1, onFocus: (e: React.FocusEvent) => { if (open && !wide && at.current === 'half' && e.target !== root.current && e.target.getBoundingClientRect().bottom > innerHeight - 90) settle('full') } } as const
   if (wide) return (
-    <motion.div {...shared} initial={{ x: -PANEL - RAIL }} animate={{ x: open ? 0 : -PANEL - RAIL }} transition={{ type: 'spring', stiffness: 330, damping: 33 }} style={{ left: RAIL, width: PANEL - 16 }} className="absolute inset-y-4 z-40 overflow-hidden rounded-[32px] text-foreground shadow-float outline-none"><Pane />{page}{top}{under}</motion.div>
+    <motion.div {...shared} initial={{ x: -PANEL - RAIL }} animate={{ x: open ? 0 : -PANEL - RAIL }} transition={{ type: 'spring', stiffness: 330, damping: 33 }} style={{ left: RAIL, width: PANEL - 16 }} className="absolute inset-y-4 z-40 overflow-hidden rounded-[32px] text-foreground shadow-float outline-none"><Pane lip={62} deep={88} by={150} />{page}{top}{under}</motion.div>
   )
   return (
     <>
       <motion.div {...shared} style={{ y, height: vh - TOP }} className="absolute inset-x-0 top-0 z-40 mx-auto max-w-150 overflow-hidden rounded-t-[32px] text-foreground shadow-[0_-6px_30px_var(--shade-2)] outline-none">
-        <Pane lip={snap === 'full' ? 96 : 68} />{page}{top}
+        <Pane solid={snap === 'full'} />{page}{top}
       </motion.div>
       {under}
     </>

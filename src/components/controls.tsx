@@ -50,7 +50,7 @@ export function Choices<T extends string>({ label, value, onChange, options, dis
 
 // ---- things that open next to what you pressed
 type Item = { label: string; icon?: Icon; onPick: () => void; danger?: boolean; disabled?: boolean }
-const float = 'menu z-60 rounded-[22px] border border-border bg-popover text-popover-foreground shadow-float outline-none'
+const float = 'menu z-60 rounded-[22px] glass-pane text-popover-foreground outline-none'
 /** `tooltip` names an icon, `popover` explains something, `menu` lists what you can do. `trigger` is the button it belongs to. */
 export function Pop({ kind, trigger, children, items }: { trigger: ReactElement } & ({ kind: 'tooltip' | 'popover'; children: ReactNode; items?: undefined } | { kind: 'menu'; items: Item[]; children?: undefined })) {
   if (kind === 'tooltip') return <Tooltip.Provider delay={350}><Tooltip.Root><Tooltip.Trigger render={trigger} /><Tooltip.Portal><Tooltip.Positioner sideOffset={8} className="z-60"><Tooltip.Popup className="menu rounded-[12px] bg-foreground px-3 py-1.5 text-[15px] font-medium text-background shadow-float">{children}</Tooltip.Popup></Tooltip.Positioner></Tooltip.Portal></Tooltip.Root></Tooltip.Provider>
@@ -61,7 +61,7 @@ export function Pop({ kind, trigger, children, items }: { trigger: ReactElement 
 export function Confirm({ trigger, label, title, children, action, onConfirm, keep = 'Keep it' }: { trigger: ReactElement; label: string; title: string; children: ReactNode; action: string; onConfirm: () => void; keep?: string }) {
   return (
     <AlertDialog.Root><AlertDialog.Trigger render={trigger}>{label}</AlertDialog.Trigger>
-      <AlertDialog.Portal><AlertDialog.Backdrop forceRender className="backdrop fixed inset-0 z-60 bg-overlay" /><AlertDialog.Popup data-sheet className="fixed inset-x-4 top-1/2 z-60 mx-auto max-w-100 -translate-y-1/2 rounded-[28px] bg-background p-6 text-foreground outline-none">
+      <AlertDialog.Portal><AlertDialog.Backdrop forceRender className="backdrop veil fixed inset-0 z-60" /><AlertDialog.Popup data-sheet className="fixed inset-x-4 top-1/2 z-60 mx-auto max-w-100 -translate-y-1/2 rounded-[28px] bg-background p-6 text-foreground outline-none">
         <AlertDialog.Title className="title text-2xl">{title}</AlertDialog.Title><AlertDialog.Description className="mt-2 text-muted-foreground">{children}</AlertDialog.Description>
         <div className="mt-5 flex flex-wrap gap-2"><AlertDialog.Close render={<Button look="outline" />}>{keep}</AlertDialog.Close><AlertDialog.Close render={<Button look="destructive" />} onClick={onConfirm}>{action}</AlertDialog.Close></div>
       </AlertDialog.Popup></AlertDialog.Portal></AlertDialog.Root>

@@ -1,5 +1,8 @@
 /* Every pair of colours the app relies on being able to tell apart. The design system page measures these live in the browser;
    test/contrast.test.ts works them out from the CSS files. 4.5 is WCAG AA for words, 3 for big words, icons and edges. */
+/** In the dark, glass dims what comes through it. The same number is in --lens in index.css, and the test checks they agree. */
+export const DIM = { light: 1, dark: 0.6 }
+
 export type Pair = { what: string; ink: string; on: string; min: 4.5 | 3; /** See-through: checked with near-black and with white sliding underneath, and the worse one counts. */ glass?: boolean }
 const p = (what: string, ink: string, on: string, min: 4.5 | 3 = 4.5, glass?: boolean): Pair => ({ what, ink: '--' + ink, on: '--' + on, min, glass })
 export const PAIRS: Record<string, Pair[]> = {
@@ -21,7 +24,7 @@ export const PAIRS: Record<string, Pair[]> = {
   ],
   'Coloured cards': [p('On an ask', 'on-field', 'field-peach'), p('On a collection', 'on-field', 'field-blue'), p('On buzz', 'on-field', 'field-orange'), p('On sky', 'on-field', 'field-sky'), p('On sand', 'on-field', 'field-sand'), p('On stamp paper', 'paper-ink', 'pale-orange')],
   'Over the map': [
-    p('Search text on glass', 'foreground', 'glass', 4.5, true), p('Location arrow on glass', 'text-interactive', 'glass', 3, true),
+    p('Words and icons on glass', 'foreground', 'glass', 4.5, true), p('Quiet words on glass', 'glass-quiet', 'glass', 4.5, true), p('Words on thick glass', 'foreground', 'glass-thick', 4.5, true), p('Quiet words on thick glass', 'glass-quiet', 'glass-thick', 4.5, true),
     p('Street names', 'map-text', 'map-halo'), p('Lake names', 'map-water-text', 'map-water'), p('Park names', 'map-park-text', 'map-park'), p('Place names', 'foreground', 'map-halo'), p('Chosen place, ring on land', 'map-active', 'map-land', 3),
   ],
   'Edges, icons and focus': [

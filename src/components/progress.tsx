@@ -86,11 +86,11 @@ export function Reveal() {
   const three = stamps.slice(0, 3), to = LEVELS[level ?? 0]
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Portal><Dialog.Backdrop className="backdrop fixed inset-0 z-60 bg-scrim" />
+      <Dialog.Portal><Dialog.Backdrop data-shade="dark" className="backdrop fixed inset-0 z-60 veil-deep" />
         <Dialog.Popup data-sheet data-shade="dark" finalFocus={() => document.getElementById('main')} className="backdrop fixed inset-0 z-60 grid place-items-center overflow-y-auto p-6 text-center outline-none" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false) }}>
-          {x.action && <Dialog.Close aria-label="Close" className="press absolute top-[max(12px,env(safe-area-inset-top))] right-3 grid size-12 place-items-center rounded-full bg-surface hover:bg-accent"><XIcon size={21} aria-hidden /></Dialog.Close>}
+          {x.action && <Dialog.Close aria-label="Close" className="press absolute top-[max(12px,env(safe-area-inset-top))] right-3 grid size-12 place-items-center rounded-full glass-float"><XIcon size={21} aria-hidden /></Dialog.Close>}
           <div key={page} className="w-full max-w-90">
-            {page === 0 && <p className="mx-auto mb-6 flex w-fit items-center gap-2 rounded-ctl bg-surface px-4 py-2 text-[15px] font-medium"><CheckIcon size={17} aria-hidden className="text-success" />{x.title}</p>}
+            {page === 0 && <p className="mx-auto mb-6 flex w-fit items-center gap-2 rounded-ctl glass-frost px-4 py-2 text-[15px] font-medium"><CheckIcon size={17} aria-hidden className="text-success" />{x.title}</p>}
             {showLevel ? <><Art name={`level-${level}`} className="pop mx-auto h-40 w-auto" /><p className="mt-6 font-semibold">New level</p><Dialog.Title className="display mt-1 text-[40px]">{LEVELS[level - 1].name}</Dialog.Title><Dialog.Description className="mt-3 text-lg">{LEVELS[level - 1].line}.{to ? ` Next is ${to.name}.` : ' There is nothing above this.'}</Dialog.Description></>
               : <><div className="relative mx-auto flex h-82 items-end justify-center">
                 <span className="cheer absolute bottom-50 left-1/2 block w-42 -translate-x-1/2"><Character big stand look={look} /></span>

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { globSync, readFileSync } from 'node:fs'
 import test from 'node:test'
-import { PAIRS, REJECTED } from '../src/design/pairs.ts'
+import { DIM, PAIRS, REJECTED } from '../src/design/pairs.ts'
 import { contrast, over } from '../src/lib/color.ts'
 
 const file = (p: string) => readFileSync(new URL('../' + p, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
@@ -18,7 +18,7 @@ function value(css: string, t: Record<string, string>): number[] {
   const m = css.match(/^color-mix\(in srgb, (.+?) (\d+)%, (.+)\)$/); assert.ok(m, 'cannot read ' + css)
   const a = value(m[1], t), b = value(m[3], t), w = +m[2] / 100, al = a[3] * w + b[3] * (1 - w); return [0, 1, 2].map((i) => (a[i] * a[3] * w + b[i] * b[3] * (1 - w)) / al).concat(al)
 }
-const measure = (ink: string, on: string, t: Record<string, string>, glass?: boolean) => { const a = value(ink.startsWith('--') ? `var(${ink})` : ink, t), b = value(`var(${on})`, t); return glass ? Math.min(...[[17, 17, 17], [255, 255, 255]].map((u) => contrast(a, over(b, u)))) : contrast(a, b) }
+const measure = (ink: string, on: string, t: Record<string, string>, glass?: boolean) => { const a = value(ink.startsWith('--') ? `var(${ink})` : ink, t), b = value(`var(${on})`, t); const dim = t === THEMES.dark ? DIM.dark : DIM.light; return glass ? Math.min(...[17, 255].map((u) => { const under = over(b, [u, u, u].map((x) => x * dim)); return contrast(over(a, under), under) })) : contrast(a, b) }
 
 test('the five brand colours and seven scales are exactly as briefed', () => {
   assert.deepEqual(['brief-paper', 'peach-brief', 'campaign-orange', 'electric-blue', 'press-black'].map((x) => raw['--brand-' + x]), ['#FDF9F3', '#FFE2CC', '#FF4F00', '#0047FF', '#111111'])
@@ -34,6 +34,10 @@ test('both themes define the same names, and nothing is defined twice', () => {
 for (const [name, t] of Object.entries(THEMES)) test(`every pair the app relies on is readable in ${name}`, () => {
   const bad = Object.values(PAIRS).flat().map((p) => ({ ...p, got: measure(p.ink, p.on, t, p.glass) })).filter((p) => p.got < p.min).map((p) => `${p.what}: ${p.got}, needs ${p.min}`)
   assert.deepEqual(bad, [])
+})
+test('the glass dims what is under it by as much as the sums assume', () => {
+  const lens = (at: string) => file('src/index.css').split(at + ' { --lens: ')[1].split('}')[0]
+  assert.equal(+(lens("[data-shade='dark']").match(/brightness\(([\d.]+)\)/)?.[1] ?? 1), DIM.dark); assert.ok(!lens("[data-shade='light']").includes('brightness'))
 })
 test('what was turned down really does fall short', () => { for (const p of REJECTED) assert.ok(measure(p.ink, p.on, THEMES.light) < p.min, p.what) })
 test('raw colour lives in tokens.css and nowhere else', () => {

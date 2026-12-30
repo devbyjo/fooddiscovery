@@ -5,7 +5,7 @@ import { go, plural, useStore, when } from '../lib/store'
 import { A, AskRow, DeleteAct, SeenOn, ListCover, ListTile, Picture, PlaceRow, SaveAct, strength, VoteAct } from '../components/posts'
 import { FollowButton } from '../components/people'
 import { pin } from '../lib/geo'
-import { Art, Mood } from '../components/Art'
+import { Art, Dish, Mood } from '../components/Art'
 import { Around, away, Keep, Like, Shelf } from '../components/cards'
 import { Bar as Top, Foot } from '../components/Slots'
 import { Talk } from '../components/Talk'
@@ -91,7 +91,8 @@ export function PlacePage({ id }: { id: string }) {
   return (
     <Page>
       <Top name={p.name}><ShareIt to={'place-' + id} /><Keep p={p} className="hover:bg-accent" /></Top>
-      <header className="flex items-center gap-3"><div className="flex-1"><h1 className="display text-[34px]">{p.name}</h1><p className="meta mt-1.5 text-[16px]">{[p.added ? 'New on Tindi' : p.cuisine, p.price && PRICE[p.price], dist || p.area].filter(Boolean).join(' · ')}</p></div><span className="size-26 shrink-0"><Art name={`s-${p.dish}`} /></span></header>
+      <span aria-hidden className="ambient absolute inset-x-0 top-0 -z-10 h-80"><Dish kind={p.dish} /></span>
+      <header className="flex items-center gap-3"><div className="flex-1"><h1 className="display text-[34px]">{p.name}</h1><p className="mt-1.5 text-[16px] leading-snug text-(--glass-quiet)">{[p.added ? 'New on Tindi' : p.cuisine, p.price && PRICE[p.price], dist || p.area].filter(Boolean).join(' · ')}</p></div><span className="size-26 shrink-0"><Art name={`s-${p.dish}`} /></span></header>
       {top ? <a href={'#rec-' + top.id} className="press mt-4 block rounded-tile field-peach p-4 text-on-field"><span className="voice block text-[19px] leading-[1.32] font-semibold">{top.text}</span><span className="mt-3 flex items-center gap-2 text-[15px]"><Avatar who={s.person(top.by)} size={28} /><span className="font-semibold">{s.person(top.by).name}</span>{top.been && <span className="inline-flex items-center gap-1"><CheckCircleIcon size={16} weight="fill" aria-hidden />Been there</span>}</span></a>
         : !mentions(id).length && <button type="button" onClick={add} className="press mt-4 block w-full rounded-tile field-peach p-4 text-left text-on-field"><span className="title block text-xl">Nobody has written about it yet</span><span className="mt-1 block">Eaten here? Tell people what to order.</span></button>}
       {why && why.score > 2.5 && why.why.length > 0 && <p className="mt-4 flex items-center gap-2.5 font-semibold text-interactive"><Avatar who={s.person('you')} size={30} />{because(why.why)}</p>}

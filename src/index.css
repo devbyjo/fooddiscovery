@@ -112,20 +112,31 @@
 /* Words a member wrote */
 @utility voice { font-family: 'Archivo', 'Anek Latin', sans-serif; font-weight: 500; font-stretch: 92%; line-height: 1.42; }
 @utility meta { font-size: 15px; line-height: 1.35; color: var(--muted-foreground); }
-/* Glass, for things that float over the map. Never on food, faces or cards you read.
-   Frost: the pill, search, and menus. Float: round buttons. Smoke: messages that must be read at a glance, in either theme. */
-@utility glass-frost { background: var(--glass); backdrop-filter: blur(22px) saturate(1.4); border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-shine), 0 0 0 0.5px var(--shade-1), 0 2px 4px var(--shade-1), 0 10px 26px -6px var(--shade-2); }
-@utility glass-float { background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-shine), 0 0 0 0.5px var(--shade-1), 0 2px 4px var(--shade-1), 0 10px 26px -6px var(--shade-2); }
+/* Glass, for things that float: over the map, over a picture, or over a page sliding past. Never on a flat page, where there is nothing to see through it.
+   Frost: the bars, search and chips. Float: round buttons. Pane: anything with a few lines to read. Smoke: messages, dark in either theme.
+   Each has a bright rim, lit from the top left, and quiet words on it get darker so they hold up over anything. */
+@utility glass-rim { box-shadow: inset 0 0 0 1px var(--glass-edge), inset 1px 1.5px 0.5px -0.5px var(--glass-shine), inset -1px -1.5px 0.5px -1px var(--glass-shine), inset 0 -9px 12px -10px var(--shade-1), 0 0 0 0.5px var(--shade-1), 0 1px 3px var(--shade-1), 0 10px 26px -8px var(--shade-2); }
+@utility glass-frost { @apply glass-rim; --muted-foreground: var(--glass-quiet); background: var(--glass); backdrop-filter: blur(11px) var(--lens); }
+@utility glass-float { @apply glass-rim; --muted-foreground: var(--glass-quiet); background: var(--glass); backdrop-filter: blur(9px) var(--lens); }
+@utility glass-pane { @apply glass-rim; --muted-foreground: var(--glass-quiet); background: var(--glass-thick); backdrop-filter: blur(16px) var(--lens); }
+/* The tab you're on: a brighter patch in the bar */
+@utility glass-well { background: color-mix(in srgb, var(--secondary) 15%, var(--glass)); box-shadow: inset 0 0 0 1px var(--glass-edge), 0 1px 3px var(--shade-1); }
 /* Put data-shade="dark" on whatever wears this, so the words and buttons in it are the dark theme's */
-@utility glass-smoke { background: color-mix(in srgb, var(--background) 92%, transparent); backdrop-filter: blur(22px) saturate(1.3); border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-shine), 0 10px 26px -6px var(--shade-2); }
-/* The lit top of a sheet: glass where it meets the map, solid where you read */
-@utility glass-lip { background: linear-gradient(color-mix(in srgb, var(--background) var(--lip, 68%), transparent), var(--background)); backdrop-filter: blur(20px) saturate(1.4); box-shadow: inset 0 1px 0 var(--glass-shine); }
+@utility glass-smoke { @apply glass-rim; --muted-foreground: var(--glass-quiet); background: var(--glass-thick); backdrop-filter: blur(16px) var(--lens); }
+/* A page over the map: the streets show through its top and fade out further down, where the reading is */
+@utility glass-sheet { background: linear-gradient(color-mix(in srgb, var(--background) var(--lip, 56%), transparent), color-mix(in srgb, var(--background) var(--deep, 86%), transparent) var(--by, 210px)); backdrop-filter: blur(18px) var(--lens); box-shadow: inset 0 1.5px 0 -0.5px var(--glass-shine); }
+/* Behind anything that opens on top: the app goes out of focus */
+@utility veil { background: color-mix(in srgb, var(--overlay) 70%, transparent); backdrop-filter: blur(9px) saturate(1.3); }
+@utility veil-deep { background: color-mix(in srgb, var(--scrim) 74%, transparent); backdrop-filter: blur(14px) saturate(1.5); }
 /* A card on the page. The page and the card are nearly the same cream, so a hairline does the separating */
 @utility card { background: var(--card); box-shadow: inset 0 0 0 1px var(--card-edge); }
 @utility no-bar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 
-@supports not (backdrop-filter: blur(1px)) { .glass-lip { background: var(--background); } }
-@media (prefers-reduced-transparency: reduce) { .glass-lip { background: var(--background); } }
+/* What the glass does to the light coming through. In the dark it also dims it, so a white plate underneath can't wash out the words */
+:root, [data-shade='light'] { --lens: saturate(1.75); }
+[data-shade='dark'] { --lens: saturate(1.6) brightness(0.6); }
+@supports not (backdrop-filter: blur(1px)) { .glass-sheet { background: var(--background); } .veil { background: var(--overlay); } .veil-deep { background: var(--scrim); } }
+@media (prefers-reduced-transparency: reduce) { .glass-sheet { background: var(--background); backdrop-filter: none; } .veil { background: var(--overlay); backdrop-filter: none; } .veil-deep { background: var(--scrim); backdrop-filter: none; } }
 
 /* Coloured cards. The words on them follow the theme, and so does the focus ring */
 .field-peach, .field-orange, .field-blue, .field-sky, .field-sand { color: var(--on-field); --focus-ring: var(--on-field); --muted-foreground: color-mix(in srgb, var(--on-field) 80%, transparent); }
@@ -134,6 +145,9 @@
 .field-blue { background: var(--field-blue); }
 .field-sky { background: var(--field-sky); }
 .field-sand { background: var(--field-sand); }
+/* The dish's own colours, thrown out of focus behind the top of its page */
+.ambient { overflow: hidden; pointer-events: none; mask: linear-gradient(black 30%, transparent); }
+.ambient > * { position: absolute; inset: -30% -10% 0; filter: blur(38px) saturate(1.5); opacity: 0.5; }
 /* A white die-cut edge for pictures that don't have one baked in */
 .cutout { filter: drop-shadow(0 0 1px var(--paper)) drop-shadow(0 0 1.5px var(--paper)) drop-shadow(0 0 1px var(--paper)) drop-shadow(0 3px 4px var(--shade-3)); }
 /* The chilli slider: cool to very hot */
@@ -209,12 +223,16 @@
 .spot { border-radius: 50%; background: color-mix(in srgb, var(--map-active) 26%, transparent); border: 2.5px solid var(--map-active); }
 .spot::after { content: ''; position: absolute; inset: -2.5px; border-radius: 50%; border: 2.5px solid var(--map-active); animation: ring 700ms ease-out both; }
 @keyframes ring { from { opacity: 0.9; } to { opacity: 0; transform: scale(1.7); } }
-.map-fade { background: linear-gradient(to top, var(--map-land) 26px, color-mix(in srgb, var(--map-land) 40%, transparent) 52px, transparent 110px); }
-.map-sky { background: linear-gradient(color-mix(in srgb, var(--background) 80%, transparent), transparent); }
+.map-fade { background: linear-gradient(to top, color-mix(in srgb, var(--map-land) 55%, transparent), transparent 90px); }
+.map-sky { background: linear-gradient(color-mix(in srgb, var(--background) 42%, transparent), transparent); }
 /* A sheet's bar turns solid once words slide under it, and its foot fades the page out behind the buttons */
-.sheet-bar::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--background); border-bottom: 1px solid var(--border-subtle); opacity: 0; transition: opacity 160ms ease-out; pointer-events: none; }
+/* Pages blur away under the bar at the top and the buttons at the foot, more the closer they get */
+.sheet-bar::before, .sheet-foot::before { content: ''; position: absolute; z-index: -1; pointer-events: none; backdrop-filter: blur(12px) saturate(1.4); }
+.sheet-bar::before { inset: 0 0 -16px; background: linear-gradient(color-mix(in srgb, var(--background) 86%, transparent) 40%, color-mix(in srgb, var(--background) 60%, transparent)); mask: linear-gradient(black calc(100% - 26px), transparent); opacity: 0; transition: opacity 160ms ease-out; }
 .sheet-bar[data-past]::before { opacity: 1; }
-.sheet-foot { background: linear-gradient(to top, var(--background) 62%, transparent); transition: opacity 160ms ease-out; pointer-events: none; }
+.sheet-foot { transition: opacity 160ms ease-out; pointer-events: none; }
+.sheet-foot::before { inset: -8px 0 0; background: linear-gradient(to top, color-mix(in srgb, var(--background) 88%, transparent) 30%, color-mix(in srgb, var(--background) 50%, transparent)); mask: linear-gradient(to top, black 58%, transparent); }
+.sheet-foot:empty::before { display: none; }
 .sheet-foot > * { pointer-events: auto; }
 .sheet-foot[data-off] { opacity: 0; visibility: hidden; }
 /* The controls step back while a sheet is up, and are gone for the keyboard and screen readers too */

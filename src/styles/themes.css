@@ -84,10 +84,12 @@
   --progress: var(--secondary);
   --progress-track: var(--border);
 
-  /* Glass for things floating over the map. Thick enough to read whatever slides underneath */
-  --glass: color-mix(in srgb, var(--neutral-1) 85%, transparent);
+  /* Glass, for whatever floats. Thin on controls, so you see what slides underneath, and thick where there are words to read */
+  --glass: color-mix(in srgb, var(--neutral-1) 58%, transparent);
+  --glass-thick: color-mix(in srgb, var(--neutral-1) 74%, transparent);
+  --glass-quiet: color-mix(in srgb, var(--foreground) 87%, transparent);
   --glass-solid: var(--neutral-1);
-  --glass-edge: color-mix(in srgb, var(--neutral-1) 92%, transparent);
+  --glass-edge: color-mix(in srgb, var(--neutral-1) 62%, transparent);
   --glass-shine: var(--neutral-1);
   --shade-1: color-mix(in srgb, var(--neutral-12) 9%, transparent);
   --shade-2: color-mix(in srgb, var(--neutral-12) 20%, transparent);
@@ -185,10 +187,12 @@
   --progress: var(--blue-6);
   --progress-track: var(--border-subtle);
 
-  --glass: color-mix(in srgb, var(--surface) 88%, transparent);
+  --glass: color-mix(in srgb, var(--surface) 46%, transparent);
+  --glass-thick: color-mix(in srgb, var(--surface) 64%, transparent);
+  --glass-quiet: color-mix(in srgb, var(--foreground) 87%, transparent);
   --glass-solid: var(--surface);
   --glass-edge: color-mix(in srgb, var(--neutral-1) 14%, transparent);
-  --glass-shine: color-mix(in srgb, var(--neutral-1) 18%, transparent);
+  --glass-shine: color-mix(in srgb, var(--neutral-1) 42%, transparent);
   --shade-1: color-mix(in srgb, var(--brand-press-black) 40%, transparent);
   --shade-2: color-mix(in srgb, var(--brand-press-black) 55%, transparent);
   --shade-3: color-mix(in srgb, var(--brand-press-black) 72%, transparent);
@@ -264,5 +268,5 @@
 }
 
 /* Where the browser can't blur, or someone has asked for less see-through, glass goes solid */
-@supports not (backdrop-filter: blur(1px)) { :root, [data-shade] { --glass: var(--glass-solid); } }
-@media (prefers-reduced-transparency: reduce) { :root, [data-shade] { --glass: var(--glass-solid); } }
+@supports not (backdrop-filter: blur(1px)) { :root, [data-shade] { --glass: var(--glass-solid); --glass-thick: var(--glass-solid); } }
+@media (prefers-reduced-transparency: reduce) { :root, [data-shade] { --glass: var(--glass-solid); --glass-thick: var(--glass-solid); } }

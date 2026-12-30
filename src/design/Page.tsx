@@ -11,7 +11,7 @@ import { contrast, hex, over, resolve } from '../lib/color'
 import { CATS, type Cat } from '../lib/data'
 import { setShade, useShade } from '../lib/shade'
 import { say, useStore } from '../lib/store'
-import { PAIRS, REJECTED, type Pair } from './pairs'
+import { DIM, PAIRS, REJECTED, type Pair } from './pairs'
 import { useStates } from './states'
 
 /* Campaign Room, shown with the app's own components and tokens. Every value on this page is read from the CSS as it is right now. */
@@ -130,7 +130,7 @@ function InApp() {
   const round = 'press grid size-13 shrink-0 place-items-center rounded-full glass-float text-foreground'
   return (
     <>
-      <Section title="Map, markers and floating controls" text="Food stays the loudest thing. The street map sits back in warm neutrals, orange marks only the place you chose, and glass is kept for controls that float.">
+      <Section title="Map, markers and floating controls" text="Food stays the loudest thing. The street map sits back in warm neutrals, orange marks only the place you chose, and glass is for whatever floats: thin on bars and buttons, thicker where there are words to read.">
         <div className="relative isolate h-110 overflow-hidden rounded-[28px] inset-ring inset-ring-border"><CityMap className="size-full" places={places} active={active} onPick={setActive} quiet pad={{ t: 70, b: 90 }} tag={at && <span className="flex w-max items-baseline gap-2 rounded-ctl bg-foreground px-4 py-2 text-background shadow-float"><span className="title text-[17px]">{at.name}</span></span>} />
           <div className="absolute inset-x-4 bottom-4 z-30 flex items-center gap-2.5"><button type="button" aria-label="Add" className={round}><PlusIcon size={25} aria-hidden /></button><span className="flex h-13 flex-1 items-center gap-2.5 rounded-ctl glass-frost px-4.5 text-[17px] font-medium"><MagnifyingGlassIcon size={22} aria-hidden />Search or explore</span><button type="button" aria-label="Where I am" className={round}><NavigationArrowIcon size={24} weight="fill" aria-hidden className="text-interactive" /></button></div></div>
         <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">{DOTS.map((k) => <li key={k} className="flex items-center gap-2 text-[15px]"><span className="size-4 rounded-full border-2 border-paper shadow-float" style={{ background: `var(--kind-${k})` }} />{CATS[k]}</li>)}</ul>
@@ -150,7 +150,7 @@ function InApp() {
 // ---- contrast
 function Contrast() {
   const { read, probes } = useRead()
-  const got = (p: Pair, theme: 'light' | 'dark') => { const a = read(p.ink, theme), b = read(p.on, theme); return p.glass ? Math.min(contrast(a, over(b, [17, 17, 17])), contrast(a, over(b, [255, 255, 255]))) : contrast(a, b) }
+  const got = (p: Pair, theme: 'light' | 'dark') => { const a = read(p.ink, theme), b = read(p.on, theme); return p.glass ? Math.min(...[17, 255].map((u) => { const under = over(b, [u, u, u].map((x) => x * DIM[theme])); return contrast(over(a, under), under) })) : contrast(a, b) }
   const all = Object.values(PAIRS).flat(), fails = all.flatMap((p) => (['light', 'dark'] as const).filter((t) => got(p, t) < p.min).map((t) => `${p.what} in ${t}`))
   const Cell = ({ p, theme }: { p: Pair; theme: 'light' | 'dark' }) => { const n = got(p, theme), ok = n >= p.min; return <td className="py-2 pr-2"><span className="flex gap-x-2.5 gap-y-1 max-sm:flex-col sm:items-center"><span data-shade={theme} aria-hidden className="grid h-9 w-12 shrink-0 place-items-center rounded-[10px] text-lg font-semibold inset-ring inset-ring-border" style={{ background: css(p.on), color: css(p.ink) }}>{p.min === 3 ? <span className="size-4 rounded-full border-[3px] border-current" /> : 'Aa'}</span><span className={cn('flex items-center gap-1 font-semibold tabular-nums', ok ? 'text-success' : 'text-danger')}>{ok ? <CheckCircleIcon size={18} weight="fill" aria-hidden /> : <XCircleIcon size={18} weight="fill" aria-hidden />}{n.toFixed(2)}<span className="sr-only">{ok ? 'passes' : 'fails'}</span></span></span></td> }
   const Table = ({ rows, last }: { rows: (Pair & { instead?: string })[]; last?: boolean }) => <div className="overflow-x-auto"><table className="w-full table-fixed border-collapse text-left"><thead className="text-[15px] text-muted-foreground"><tr><th className="w-[42%] pb-1.5 font-medium">Pair</th><th className="w-[13%] pb-1.5 font-medium max-sm:hidden">Needs</th><th className="pb-1.5 font-medium">{last ? 'Measured' : 'Light'}</th><th className="pb-1.5 font-medium">{last ? 'We use' : 'Dark'}</th></tr></thead><tbody className="divide-y divide-border border-t border-border">{rows.map((p) => <tr key={p.what}><th scope="row" className="py-2 pr-3 font-medium">{p.what}</th><td className="tabular-nums max-sm:hidden">{p.min}</td><Cell p={p} theme="light" />{last ? <td className="text-[15px]">{p.instead}</td> : <Cell p={p} theme="dark" />}</tr>)}</tbody></table></div>

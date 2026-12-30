@@ -24,7 +24,7 @@ import { useDidYouGo, useNotices } from './You'
 type Route = { page: string; id: string }
 const DOCK: Record<Cat, [string, DishKind]> = { breakfast: ['Breakfast', 'dosa'], cafes: ['Cafes', 'latte'], meals: ['Meals', 'biryani'], dessert: ['Dessert', 'sundae'], western: ['Burgers', 'burger'], bakery: ['Bakery', 'croissant'], street: ['Street food', 'chaat'], pubs: ['Pubs', 'beer'], south: ['South Indian', 'idli'], coffee: ['Coffee', 'pourover'] }
 const float = 'press pointer-events-auto grid shrink-0 place-items-center rounded-full glass-float text-foreground'
-const Round = ({ label, onClick, children, on, className }: { label: string; onClick?: () => void; children: ReactNode; on?: boolean; className?: string }) => <button type="button" aria-label={label} onClick={onClick} className={cn(float, 'size-13', on && 'border-transparent solid solid-primary', className)}>{children}</button>
+const Round = ({ label, onClick, children, on, className }: { label: string; onClick?: () => void; children: ReactNode; on?: boolean; className?: string }) => <button type="button" aria-label={label} onClick={onClick} className={cn(float, 'size-13', on && 'solid solid-primary', className)}>{children}</button>
 const Dot = ({ n }: { n: number }) => <span className="solid solid-primary pop absolute -top-0.5 -right-0.5 grid h-5.5 min-w-5.5 place-items-center rounded-full px-1 text-[13px] leading-none font-bold tabular-nums">{n}<span className="sr-only"> new</span></span>
 
 /** What it says when the reels stop. */
@@ -170,7 +170,7 @@ export function MapHome({ route, sheet, snap, wide, vh, onBusy }: { route: Route
         <span className={cn('block', pickup.wave && 'jiggle')}><Machine dish={pickup.win.dish} turn={pickup.stir} /></span>
       </div>}
 
-      {chrome && !shown.length && <div className="absolute inset-x-4 top-1/3 z-30 mx-auto max-w-90 rounded-tile bg-background p-5 text-center shadow-float"><p className="title text-xl">Nothing here matches</p><p className="meta mt-1 mb-4">Clear the filter, or ask. Someone might know.</p><div className="flex justify-center gap-2"><Button onClick={() => s.openComposer({ kind: 'ask' })}>Ask</Button><Button look="outline" onClick={() => s.setFilters({})}>Clear</Button></div></div>}
+      {chrome && !shown.length && <div className="absolute inset-x-4 top-1/3 z-30 mx-auto max-w-90 rounded-tile glass-pane p-5 text-center"><p className="title text-xl">Nothing here matches</p><p className="meta mt-1 mb-4">Clear the filter, or ask. Someone might know.</p><div className="flex justify-center gap-2"><Button onClick={() => s.openComposer({ kind: 'ask' })}>Ask</Button><Button look="outline" onClick={() => s.setFilters({})}>Clear</Button></div></div>}
 
       <div inert={!foot} data-off={!foot || undefined} className={cn('chrome map-fade pointer-events-none absolute inset-x-0 bottom-0 z-30', wide ? 'pb-1' : 'pb-[calc(max(10px,env(safe-area-inset-bottom))+66px)]')} style={{ ...left, '--off': '18px' } as CSSProperties}>
         <p className="pointer-events-auto mb-2 px-4 text-[12px] leading-4 font-medium text-muted-foreground"><span className="map-name">{s.joined ? <button type="button" onClick={() => s.setSheet({ kind: 'proto' })} className="underline">{LIVE ? 'About Tindi' : 'Sample people and opinions'}</button> : <button type="button" onClick={() => (s.onboarded && !LIVE ? s.patch(() => ({ joined: true })) : s.setSheet({ kind: 'join' }))} className="underline">{s.onboarded ? 'Signed out. Back to my account' : 'Just looking. Make a profile'}</button>} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">© OpenStreetMap</a></span></p>
@@ -180,7 +180,7 @@ export function MapHome({ route, sheet, snap, wide, vh, onBusy }: { route: Route
           <span className="flex-1" />
           <span className="relative flex">{hint && <button type="button" onClick={plate} className="press pop pointer-events-auto solid solid-secondary absolute right-3 bottom-full mb-1.5 h-10 rounded-ctl rounded-br-[6px] whitespace-nowrap px-3.5 text-[14px] font-semibold" style={{ transformOrigin: '100% 100%' }}>Can't decide?</button>}
           <button type="button" onClick={plate} aria-label="Can't decide? Let the machine pick somewhere for you" className={cn(float, 'size-13')}><span className={cn('block size-14 -translate-y-0.5', pickup.wave && 'jiggle')}><Art name="pick" /></span></button></span>
-          <Round label="Use my current location" on={!!you} onClick={find}><NavigationArrowIcon size={24} weight="fill" aria-hidden className={busy ? 'skeleton' : you ? '' : 'text-interactive'} /></Round>
+          <Round label="Use my current location" on={!!you} onClick={find}><NavigationArrowIcon size={24} weight="fill" aria-hidden className={busy ? 'skeleton' : ''} /></Round>
           {wide && <><Round label="Zoom out" onClick={() => map.current?.zoom(1 / 1.6)}><MinusIcon size={21} aria-hidden /></Round><Round label="Zoom in" onClick={() => map.current?.zoom(1.6)}><PlusIcon size={21} aria-hidden /></Round></>}
         </div>
         {slips.length > 0 && <Deck slips={slips} at={Math.min(at, slips.length - 1)} onAt={swipe} from={you} wide={wide} onSpin={plate} />}
