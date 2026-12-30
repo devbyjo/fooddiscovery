@@ -3,7 +3,7 @@ import json,os
 from pathlib import Path
 from PIL import Image, ImageFilter, ImageChops
 import numpy as np
-A=Path('/home/claude/art'); O=Path('/home/claude/tindi/src/art'); O.mkdir(exist_ok=True)
+A=Path(__file__).resolve().parent; O=A.parent/'src'/'art'; O.mkdir(exist_ok=True)
 FOOD='dosa idli filter latte biryani meals croissant cake sundae burger pizza beer chowchow chaat pourover iced flight'.split()
 ST='metro signal duck peanut flowers bandstand gem cloche heart flag spoon talk chilli'.split()
 R={**{k:k for k in FOOD},'plate_hungry':'plate-hungry','plate_lonely':'plate-lonely','plate_lost':'plate-lost','m_loved':'m-loved','m_fine':'m-fine','m_no':'m-no','ask':'ask','lists':'lists','pick':'pick','pickfront':'machine','logo':'logo','tree3':'tree','buzz':'buzz',**{f'plates{i}':f'level-{i}' for i in range(1,6)},**{f'st_{b}':f'st-{b}' for b in ST}}

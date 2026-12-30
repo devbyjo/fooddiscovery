@@ -34,7 +34,7 @@ npm run build
 | `src/components/progress.tsx` | The Food Passport and everything around it: stamps, the reveal, levels, challenges, and the line after you post |
 | `server` | The API, sign-in and Postgres database behind the live version. `api/index.js` is this folder, bundled |
 | `src/lib/guess.ts` | Area and category detection, typo-tolerant place search, similar questions |
-| `src/lib/store.tsx` | All state and actions. Replace this file's saving with an API to go live |
+| `src/lib/store.tsx` | All state and actions, kept in the browser for the prototype and sent through `src/lib/live.ts` in the live version |
 | `src/components/posts.tsx` | One post component with four shapes: ask, recommendation, collection, visit |
 | `src/components/Composer.tsx` | One composer for everything a person can post, and the place picker |
 | `src/components/Art.tsx` | Shows the 3D objects: dishes, faces, reactions and the plate character, and the colour field behind each |
@@ -54,6 +54,10 @@ npm run build
 | `src/lib/map.json` | Metro lines and stations |
 | `tools/streets.py` | How `streets.json` was made. Needs the two source repositories named below |
 | `src/screens` | The pages that open in the sheet: asks, search, places, collections, activity and profile |
+
+## Code style
+
+`npm run format` lays the code out with Prettier, and `npm run lint` runs oxlint. The warnings lint still shows are React Compiler advice. Most come from two habits used on purpose: refs that hold the latest value for gestures and animation, and effects that run on one change without listing everything they read.
 
 ## Colour rules
 
@@ -84,7 +88,7 @@ Open http://localhost:8920. It starts a throwaway database and mail server; emai
 ## Tests
 
 ```
-node --test test/engine.test.ts   # the passport rules
+npm test                          # the passport rules, colour contrast and avatars
 cd server && npm test             # the API, on a real Postgres with real emails
 ```
 

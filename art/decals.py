@@ -65,7 +65,7 @@ body{margin:0;background:transparent}.d{display:inline-block;padding:6px;width:m
 .hz{display:block;width:90px;height:120px;background:repeating-linear-gradient(115deg,#17122b 0 16px,#ffd84d 16px 32px)}'''
 open('decals.html','w').write(f'<meta charset=utf-8><style>{CSS}</style>'+'<br>'.join(f'<div class="d" id="{k}">{v}</div>' for k,v in D.items()))
 with sync_playwright() as p:
-    b=p.chromium.launch(args=['--allow-file-access-from-files']);g=b.new_page(viewport={'width':1200,'height':800});g.goto('file:///home/claude/art/decals.html');g.wait_for_timeout(600)
+    b=p.chromium.launch(args=['--allow-file-access-from-files']);g=b.new_page(viewport={'width':1200,'height':800});g.goto('file://'+__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/decals.html');g.wait_for_timeout(600)
     for k in D: g.locator('#'+k).screenshot(path=f'decals/{k}.png',omit_background=True)
     g.add_style_tag(content='body{background:#999;zoom:.42}br{display:none}.d{margin:8px;vertical-align:middle}');g.screenshot(path='/tmp/decals.png');b.close()
 print(len(D))

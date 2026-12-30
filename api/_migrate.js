@@ -17059,10 +17059,26 @@ var SOURCES = {
   fourps: x("1973336258496831683", "2025-10-01"),
   quaint: x("1970409663444459948", "2025-09-23"),
   orderly: x("1964180733662282062", "2025-09-06"),
-  curly: g("Curly Tales", "2026-11-30", "https://curlytales.com/india/food/bored-of-your-usual-spots-new-restaurants-in-bengaluru-to-eat-drink-chill-at/"),
-  balcony: g("The Balcony Stories", "2026-12-17", "https://thebalconystories.com/where-to-eat-christmas-bengaluru-2026/"),
-  esquire: g("Esquire India", "2026-12-10", "https://www.esquireindia.co.in/food-and-drinks/what-to-eat/esquire-india-december-2026-hotlist-must-visit-cafes-and-restaurants-across-bengaluru-mumbai-and-more"),
-  tripzilla: g("TripZilla", "2026-09-09", "https://www.tripzilla.in/travel/bangalore/new-cafes-in-bengaluru-you-should-know-about-in-september-2026/27614"),
+  curly: g(
+    "Curly Tales",
+    "2026-11-30",
+    "https://curlytales.com/india/food/bored-of-your-usual-spots-new-restaurants-in-bengaluru-to-eat-drink-chill-at/"
+  ),
+  balcony: g(
+    "The Balcony Stories",
+    "2026-12-17",
+    "https://thebalconystories.com/where-to-eat-christmas-bengaluru-2026/"
+  ),
+  esquire: g(
+    "Esquire India",
+    "2026-12-10",
+    "https://www.esquireindia.co.in/food-and-drinks/what-to-eat/esquire-india-december-2026-hotlist-must-visit-cafes-and-restaurants-across-bengaluru-mumbai-and-more"
+  ),
+  tripzilla: g(
+    "TripZilla",
+    "2026-09-09",
+    "https://www.tripzilla.in/travel/bangalore/new-cafes-in-bengaluru-you-should-know-about-in-september-2026/27614"
+  ),
   desk: g("holydamn", "2026-12-20", "https://holydamn.in/bangalore-work-cafes/"),
   social: g("Social Offline", "2026-06-01", "https://socialoffline.in/blogs/best-cafes-in-bangalore/")
 };
@@ -17127,8 +17143,19 @@ var MENTIONS = [
 ];
 var p = (id2, name, spot, area, cats, cuisine, dish, aka = []) => ({ id: id2, name, spot, area, cats, cuisine, dish, good: [], aka });
 var FOUND = [
-  p("bengalurucafe", "Bengaluru Cafe", "9th Main, 2nd Block", "Jayanagar", ["breakfast", "south"], "Karnataka", "dosa", ["bangalore cafe"]),
-  p("beanlore", "Beanlore Coffee Roasters", "CMH Road", "Indiranagar", ["cafes", "coffee"], "Coffee", "pourover", ["beanlore"]),
+  p(
+    "bengalurucafe",
+    "Bengaluru Cafe",
+    "9th Main, 2nd Block",
+    "Jayanagar",
+    ["breakfast", "south"],
+    "Karnataka",
+    "dosa",
+    ["bangalore cafe"]
+  ),
+  p("beanlore", "Beanlore Coffee Roasters", "CMH Road", "Indiranagar", ["cafes", "coffee"], "Coffee", "pourover", [
+    "beanlore"
+  ]),
   p("guhfa", "Guhfa", "Bengaluru", "Bengaluru", ["meals"], "Indian", "meals"),
   p("farmlore", "Farmlore", "Bengaluru", "Bengaluru", ["meals"], "Tasting menu", "meals"),
   p("karavalli", "Karavalli", "Residency Road", "Central Bengaluru", ["meals"], "Southwest coast", "meals"),
@@ -17138,16 +17165,29 @@ var FOUND = [
   p("una", "Una Hacienda", "Bengaluru", "Bengaluru", ["pubs"], "Cocktail bar", "iced"),
   p("forbidden", "403 Forbidden Bar", "Bengaluru", "Bengaluru", ["pubs"], "Cocktail bar", "iced"),
   p("soka", "Soka Bar", "Bengaluru", "Bengaluru", ["pubs"], "Cocktail bar", "iced"),
-  p("subko", "Subko", "100 Feet Road", "Indiranagar", ["cafes", "coffee", "bakery"], "Coffee and bakes", "latte", ["subko craftery"]),
+  p("subko", "Subko", "100 Feet Road", "Indiranagar", ["cafes", "coffee", "bakery"], "Coffee and bakes", "latte", [
+    "subko craftery"
+  ]),
   p("groundup", "Ground Up", "Jayanagar", "Jayanagar", ["cafes", "coffee"], "Coffee", "pourover"),
   p("benki", "Benki", "Bengaluru", "Bengaluru", ["cafes", "coffee"], "Coffee", "pourover"),
   p("bonomi", "Bonomi Coffee", "4th Block", "Koramangala", ["cafes", "coffee"], "Coffee", "iced", ["bonomi"]),
   p("naivedyam", "Naivedyam", "Jayanagar", "Jayanagar", ["breakfast", "south"], "South Indian", "idli"),
   p("sanman", "Hotel Sanman", "Seshadripuram", "Seshadripuram", ["breakfast", "south"], "South Indian", "idli"),
-  p("khanavali", "Basaveshwara Khanavali", "Malleshwaram", "Malleshwaram", ["meals", "south"], "Uttara Karnataka", "meals"),
+  p(
+    "khanavali",
+    "Basaveshwara Khanavali",
+    "Malleshwaram",
+    "Malleshwaram",
+    ["meals", "south"],
+    "Uttara Karnataka",
+    "meals"
+  ),
   p("kura", "Kura", "Double Road", "Indiranagar", ["cafes", "bakery"], "Coffee and bakes", "croissant"),
   p("glasshouse", "The Glasshouse", "New BEL Road", "New BEL Road", ["pubs"], "Rooftop, wide menu", "beer"),
-  p("mala", "M\xE1 L\xE0 Kitchen", "100 Feet Road", "Indiranagar", ["meals"], "Chengdu Chinese", "meals", ["ma la kitchen", "mala"]),
+  p("mala", "M\xE1 L\xE0 Kitchen", "100 Feet Road", "Indiranagar", ["meals"], "Chengdu Chinese", "meals", [
+    "ma la kitchen",
+    "mala"
+  ]),
   p("mamacita", "Mamacita", "Church Street", "Central Bengaluru", ["pubs"], "Mexican", "chaat"),
   p("bahati", "Bahati", "Kasturba Road", "Central Bengaluru", ["pubs"], "Indian and street food", "chaat"),
   p("supasan", "Supa San", "Bagmane Solarium City", "Whitefield", ["pubs"], "Japanese", "beer"),
@@ -17157,9 +17197,26 @@ var FOUND = [
   p("xaria", "Xaria", "RR Nagar", "RR Nagar", ["meals"], "Multi-cuisine", "meals")
 ];
 var mentions = (place) => MENTIONS.filter((m) => m[0] === place).map(([, s, line]) => ({ ...SOURCES[s], line })).sort((a, b) => b.at.localeCompare(a.at));
-var ranked = (from) => [...new Set(MENTIONS.filter((m) => SOURCES[m[1]].from === from).map((m) => m[0]))].map((id2) => ({ id: id2, all: mentions(id2), hits: mentions(id2).filter((m) => m.from === from) }));
-var TALKED = ranked("X").sort((a, b) => b.hits.length - a.hits.length || b.hits[0].at.localeCompare(a.hits[0].at));
-var NEW = ["kura", "glasshouse", "mala", "mamacita", "bahati", "buco", "coffeeisland", "supasan", "goodfinds", "xaria"];
+var ranked = (from) => [...new Set(MENTIONS.filter((m) => SOURCES[m[1]].from === from).map((m) => m[0]))].map((id2) => ({
+  id: id2,
+  all: mentions(id2),
+  hits: mentions(id2).filter((m) => m.from === from)
+}));
+var TALKED = ranked("X").sort(
+  (a, b) => b.hits.length - a.hits.length || b.hits[0].at.localeCompare(a.hits[0].at)
+);
+var NEW = [
+  "kura",
+  "glasshouse",
+  "mala",
+  "mamacita",
+  "bahati",
+  "buco",
+  "coffeeisland",
+  "supasan",
+  "goodfinds",
+  "xaria"
+];
 var OPENED = ranked("guide").filter((x2) => NEW.includes(x2.id)).sort((a, b) => NEW.indexOf(a.id) - NEW.indexOf(b.id));
 var POSTS_READ = Object.values(SOURCES).filter((s) => s.from === "X").length;
 var GUIDES_READ = Object.values(SOURCES).filter((s) => s.from === "guide").length;
@@ -17167,7 +17224,15 @@ var day = (at, o) => (/* @__PURE__ */ new Date(at + "T12:00:00")).toLocaleDateSt
 var checkedOn = day(CHECKED, { day: "numeric", month: "long", year: "numeric" });
 
 // ../src/lib/data.ts
-var AREAS = ["Indiranagar", "Koramangala", "HSR Layout", "Jayanagar", "Basavanagudi", "Malleshwaram", "Central Bengaluru"];
+var AREAS = [
+  "Indiranagar",
+  "Koramangala",
+  "HSR Layout",
+  "Jayanagar",
+  "Basavanagudi",
+  "Malleshwaram",
+  "Central Bengaluru"
+];
 var CATS = {
   breakfast: "Breakfast",
   cafes: "Cafes",
@@ -17180,7 +17245,11 @@ var CATS = {
   western: "Burgers and pizza",
   pubs: "Pubs"
 };
-var KIND = Object.fromEntries(["breakfast", "cafes", "meals", "western", "bakery", "dessert", "street", "pubs", "south", "coffee"].map((k) => [k, `var(--kind-${k})`]));
+var KIND = Object.fromEntries(
+  ["breakfast", "cafes", "meals", "western", "bakery", "dessert", "street", "pubs", "south", "coffee"].map(
+    (k) => [k, `var(--kind-${k})`]
+  )
+);
 var INTENTS = {
   work: { label: "Work from cafe", dish: "latte", tint: "blue" },
   date: { label: "Date night", dish: "pizza", tint: "orange" },
@@ -17189,124 +17258,785 @@ var INTENTS = {
   budget: { label: "Under \u20B9300", dish: "dosa", tint: "sand" },
   group: { label: "Big table", dish: "beer", tint: "orange" }
 };
-var DIETS = { all: "I eat everything", egg: "Vegetarian and eggs", veg: "Vegetarian", vegan: "Vegan", jain: "Jain" };
+var DIETS = {
+  all: "I eat everything",
+  egg: "Vegetarian and eggs",
+  veg: "Vegetarian",
+  vegan: "Vegan",
+  jain: "Jain"
+};
 var p2 = (id2, name, spot, area, cats, cuisine, price, dish, good, aka = []) => ({ id: id2, name, spot, area, cats, cuisine, price, dish, good, aka });
 var PLACES = [
-  p2("mtr", "MTR", "Lalbagh Road", "Basavanagudi", ["breakfast", "south"], "Karnataka", 2, "dosa", ["family"], ["mavalli tiffin rooms", "mtr 1924"]),
-  p2("vb", "Vidyarthi Bhavan", "Gandhi Bazaar", "Basavanagudi", ["breakfast", "south"], "Karnataka", 1, "dosa", ["family", "budget"], ["vb", "vidyarthi bhavana"]),
-  p2("ctr", "CTR Shri Sagar", "7th Cross, Margosa Road", "Malleshwaram", ["breakfast", "south"], "Karnataka", 1, "dosa", ["budget", "family"], ["ctr", "central tiffin room", "shri sagar"]),
-  p2("brahmins", "Brahmin's Coffee Bar", "Shankarapuram", "Basavanagudi", ["breakfast", "south"], "Karnataka", 1, "idli", ["budget", "solo"], ["brahmins", "bcb", "brahmin coffee bar"]),
-  p2("veena", "Veena Stores", "15th Cross", "Malleshwaram", ["breakfast", "south"], "Karnataka", 1, "chowchow", ["budget", "solo"], ["veena stores", "veena's"]),
-  p2("taaza", "Taaza Thindi", "4th Block", "Jayanagar", ["breakfast", "south"], "Karnataka", 1, "chowchow", ["budget", "solo"], ["taaza tindi", "taza thindi"]),
-  p2("rameshwaram", "The Rameshwaram Cafe", "100 Feet Road", "Indiranagar", ["breakfast", "south"], "South Indian", 1, "idli", ["budget", "solo"], ["rameshwaram"]),
-  p2("airlines", "Airlines Hotel", "Lavelle Road", "Central Bengaluru", ["breakfast", "south"], "South Indian", 1, "filter", ["family", "budget", "group"], ["airlines"]),
-  p2("koshys", "Koshy's", "St Marks Road", "Central Bengaluru", ["cafes", "breakfast"], "Kerala and Continental", 2, "filter", ["solo", "date"], ["koshy", "koshys"]),
-  p2("nagarjuna", "Nagarjuna", "Residency Road", "Central Bengaluru", ["meals"], "Andhra", 2, "meals", ["group", "family"], ["nagarjuna residency"]),
-  p2("shivaji", "Shivaji Military Hotel", "8th Block", "Jayanagar", ["meals"], "Karnataka military", 1, "biryani", ["budget", "group"], ["shivaji", "shivaji military"]),
-  p2("meghana", "Meghana Foods", "5th Block", "Koramangala", ["meals"], "Andhra", 2, "biryani", ["group", "family"], ["meghana", "meghana biryani"]),
-  p2("truffles", "Truffles", "5th Block", "Koramangala", ["western"], "Burgers", 2, "burger", ["group", "budget"], ["truffles koramangala"]),
-  p2("toit", "Toit", "100 Feet Road", "Indiranagar", ["pubs", "western"], "Brewpub", 3, "beer", ["group", "date"], ["toit brewpub"]),
-  p2("dyu", "Dyu Art Cafe", "8th Block", "Koramangala", ["cafes", "coffee"], "Cafe", 2, "iced", ["date", "work", "solo"], ["dyu"]),
-  p2("thirdwave", "Third Wave Coffee", "27th Main", "HSR Layout", ["cafes", "coffee"], "Coffee", 2, "pourover", ["work", "solo"], ["third wave", "twc"]),
-  p2("bluetokai", "Blue Tokai", "12th Main", "Indiranagar", ["cafes", "coffee"], "Coffee", 2, "pourover", ["work", "solo"], ["blue tokai coffee"]),
-  p2("araku", "Araku Coffee", "12th Main", "Indiranagar", ["cafes", "coffee"], "Coffee and modern Indian", 3, "flight", ["date"], ["araku"]),
-  p2("kind", "The Kind Roastery", "Brew Room", "Indiranagar", ["cafes", "coffee"], "Coffee", 2, "latte", ["work", "solo"], ["kind roastery", "the kind", "kind roastery and brew room"]),
-  p2("paper", "Paper & Pie", "Indiranagar", "Indiranagar", ["cafes", "western"], "Pizza and coffee", 2, "pizza", ["work", "group"], ["paper and pie"]),
-  p2("matteo", "Matteo Coffea", "Church Street", "Central Bengaluru", ["cafes", "coffee"], "Coffee", 2, "iced", ["work", "solo"], ["matteo"]),
-  p2("champaca", "Champaca Cafe", "Vasanth Nagar", "Central Bengaluru", ["cafes"], "Bookshop cafe", 2, "cake", ["date", "solo"], ["champaca", "champaca bookstore"]),
-  p2("lavonne", "Lavonne Cafe", "100 Feet Road", "Indiranagar", ["bakery", "dessert", "cafes"], "Patisserie", 2, "croissant", ["date", "solo"], ["lavonne"]),
-  p2("glens", "Glen's Bakehouse", "Indiranagar", "Indiranagar", ["bakery", "dessert", "cafes"], "Bakery", 2, "cake", ["family", "group"], ["glens", "glen"]),
-  p2("corner", "Corner House", "Residency Road", "Central Bengaluru", ["dessert"], "Ice cream", 1, "sundae", ["family", "budget", "group"], ["corner house ice cream", "dbc"]),
-  p2("vvpuram", "VV Puram Food Street", "Sajjan Rao Circle", "Basavanagudi", ["street", "dessert"], "Street food", 1, "chaat", ["group", "budget"], ["vv puram", "food street", "thindi beedi"]),
-  p2("brik", "Brik Oven", "Church Street", "Central Bengaluru", ["western"], "Pizza", 2, "pizza", ["date", "group"], ["brick oven", "brik oven"])
+  p2(
+    "mtr",
+    "MTR",
+    "Lalbagh Road",
+    "Basavanagudi",
+    ["breakfast", "south"],
+    "Karnataka",
+    2,
+    "dosa",
+    ["family"],
+    ["mavalli tiffin rooms", "mtr 1924"]
+  ),
+  p2(
+    "vb",
+    "Vidyarthi Bhavan",
+    "Gandhi Bazaar",
+    "Basavanagudi",
+    ["breakfast", "south"],
+    "Karnataka",
+    1,
+    "dosa",
+    ["family", "budget"],
+    ["vb", "vidyarthi bhavana"]
+  ),
+  p2(
+    "ctr",
+    "CTR Shri Sagar",
+    "7th Cross, Margosa Road",
+    "Malleshwaram",
+    ["breakfast", "south"],
+    "Karnataka",
+    1,
+    "dosa",
+    ["budget", "family"],
+    ["ctr", "central tiffin room", "shri sagar"]
+  ),
+  p2(
+    "brahmins",
+    "Brahmin's Coffee Bar",
+    "Shankarapuram",
+    "Basavanagudi",
+    ["breakfast", "south"],
+    "Karnataka",
+    1,
+    "idli",
+    ["budget", "solo"],
+    ["brahmins", "bcb", "brahmin coffee bar"]
+  ),
+  p2(
+    "veena",
+    "Veena Stores",
+    "15th Cross",
+    "Malleshwaram",
+    ["breakfast", "south"],
+    "Karnataka",
+    1,
+    "chowchow",
+    ["budget", "solo"],
+    ["veena stores", "veena's"]
+  ),
+  p2(
+    "taaza",
+    "Taaza Thindi",
+    "4th Block",
+    "Jayanagar",
+    ["breakfast", "south"],
+    "Karnataka",
+    1,
+    "chowchow",
+    ["budget", "solo"],
+    ["taaza tindi", "taza thindi"]
+  ),
+  p2(
+    "rameshwaram",
+    "The Rameshwaram Cafe",
+    "100 Feet Road",
+    "Indiranagar",
+    ["breakfast", "south"],
+    "South Indian",
+    1,
+    "idli",
+    ["budget", "solo"],
+    ["rameshwaram"]
+  ),
+  p2(
+    "airlines",
+    "Airlines Hotel",
+    "Lavelle Road",
+    "Central Bengaluru",
+    ["breakfast", "south"],
+    "South Indian",
+    1,
+    "filter",
+    ["family", "budget", "group"],
+    ["airlines"]
+  ),
+  p2(
+    "koshys",
+    "Koshy's",
+    "St Marks Road",
+    "Central Bengaluru",
+    ["cafes", "breakfast"],
+    "Kerala and Continental",
+    2,
+    "filter",
+    ["solo", "date"],
+    ["koshy", "koshys"]
+  ),
+  p2(
+    "nagarjuna",
+    "Nagarjuna",
+    "Residency Road",
+    "Central Bengaluru",
+    ["meals"],
+    "Andhra",
+    2,
+    "meals",
+    ["group", "family"],
+    ["nagarjuna residency"]
+  ),
+  p2(
+    "shivaji",
+    "Shivaji Military Hotel",
+    "8th Block",
+    "Jayanagar",
+    ["meals"],
+    "Karnataka military",
+    1,
+    "biryani",
+    ["budget", "group"],
+    ["shivaji", "shivaji military"]
+  ),
+  p2(
+    "meghana",
+    "Meghana Foods",
+    "5th Block",
+    "Koramangala",
+    ["meals"],
+    "Andhra",
+    2,
+    "biryani",
+    ["group", "family"],
+    ["meghana", "meghana biryani"]
+  ),
+  p2(
+    "truffles",
+    "Truffles",
+    "5th Block",
+    "Koramangala",
+    ["western"],
+    "Burgers",
+    2,
+    "burger",
+    ["group", "budget"],
+    ["truffles koramangala"]
+  ),
+  p2(
+    "toit",
+    "Toit",
+    "100 Feet Road",
+    "Indiranagar",
+    ["pubs", "western"],
+    "Brewpub",
+    3,
+    "beer",
+    ["group", "date"],
+    ["toit brewpub"]
+  ),
+  p2(
+    "dyu",
+    "Dyu Art Cafe",
+    "8th Block",
+    "Koramangala",
+    ["cafes", "coffee"],
+    "Cafe",
+    2,
+    "iced",
+    ["date", "work", "solo"],
+    ["dyu"]
+  ),
+  p2(
+    "thirdwave",
+    "Third Wave Coffee",
+    "27th Main",
+    "HSR Layout",
+    ["cafes", "coffee"],
+    "Coffee",
+    2,
+    "pourover",
+    ["work", "solo"],
+    ["third wave", "twc"]
+  ),
+  p2(
+    "bluetokai",
+    "Blue Tokai",
+    "12th Main",
+    "Indiranagar",
+    ["cafes", "coffee"],
+    "Coffee",
+    2,
+    "pourover",
+    ["work", "solo"],
+    ["blue tokai coffee"]
+  ),
+  p2(
+    "araku",
+    "Araku Coffee",
+    "12th Main",
+    "Indiranagar",
+    ["cafes", "coffee"],
+    "Coffee and modern Indian",
+    3,
+    "flight",
+    ["date"],
+    ["araku"]
+  ),
+  p2(
+    "kind",
+    "The Kind Roastery",
+    "Brew Room",
+    "Indiranagar",
+    ["cafes", "coffee"],
+    "Coffee",
+    2,
+    "latte",
+    ["work", "solo"],
+    ["kind roastery", "the kind", "kind roastery and brew room"]
+  ),
+  p2(
+    "paper",
+    "Paper & Pie",
+    "Indiranagar",
+    "Indiranagar",
+    ["cafes", "western"],
+    "Pizza and coffee",
+    2,
+    "pizza",
+    ["work", "group"],
+    ["paper and pie"]
+  ),
+  p2(
+    "matteo",
+    "Matteo Coffea",
+    "Church Street",
+    "Central Bengaluru",
+    ["cafes", "coffee"],
+    "Coffee",
+    2,
+    "iced",
+    ["work", "solo"],
+    ["matteo"]
+  ),
+  p2(
+    "champaca",
+    "Champaca Cafe",
+    "Vasanth Nagar",
+    "Central Bengaluru",
+    ["cafes"],
+    "Bookshop cafe",
+    2,
+    "cake",
+    ["date", "solo"],
+    ["champaca", "champaca bookstore"]
+  ),
+  p2(
+    "lavonne",
+    "Lavonne Cafe",
+    "100 Feet Road",
+    "Indiranagar",
+    ["bakery", "dessert", "cafes"],
+    "Patisserie",
+    2,
+    "croissant",
+    ["date", "solo"],
+    ["lavonne"]
+  ),
+  p2(
+    "glens",
+    "Glen's Bakehouse",
+    "Indiranagar",
+    "Indiranagar",
+    ["bakery", "dessert", "cafes"],
+    "Bakery",
+    2,
+    "cake",
+    ["family", "group"],
+    ["glens", "glen"]
+  ),
+  p2(
+    "corner",
+    "Corner House",
+    "Residency Road",
+    "Central Bengaluru",
+    ["dessert"],
+    "Ice cream",
+    1,
+    "sundae",
+    ["family", "budget", "group"],
+    ["corner house ice cream", "dbc"]
+  ),
+  p2(
+    "vvpuram",
+    "VV Puram Food Street",
+    "Sajjan Rao Circle",
+    "Basavanagudi",
+    ["street", "dessert"],
+    "Street food",
+    1,
+    "chaat",
+    ["group", "budget"],
+    ["vv puram", "food street", "thindi beedi"]
+  ),
+  p2(
+    "brik",
+    "Brik Oven",
+    "Church Street",
+    "Central Bengaluru",
+    ["western"],
+    "Pizza",
+    2,
+    "pizza",
+    ["date", "group"],
+    ["brick oven", "brik oven"]
+  )
 ];
 var now = Date.now();
 var H = 36e5;
 var D = 24 * H;
 var ago = (ms) => now - ms;
 var ASKS = [
-  { kind: "ask", id: "a1", by: "arjun", at: ago(3 * H), title: "Quiet cafe in Indiranagar where I can work four hours without feeling guilty?", body: "Two calls in the afternoon, so not too loud. Happy to keep ordering.", area: "Indiranagar", cat: "cafes" },
-  { kind: "ask", id: "a2", by: "divya", at: ago(9 * H), title: "Parents are visiting. Where do we go for dosa on a Sunday that isn't an hour's wait?", body: "They walk slowly, so seating matters more than fame.", area: "Basavanagudi", cat: "breakfast" },
-  { kind: "ask", id: "a3", by: "farah", at: ago(1 * D + 2 * H), title: "Dinner for two in Koramangala where we can actually hear each other?", area: "Koramangala", budget: "\u20B9\u20B9", cat: "cafes" },
-  { kind: "ask", id: "a4", by: "ananya", at: ago(50 * 6e4), title: "HSR people, where's your Saturday breakfast that isn't a chain?", area: "HSR Layout", cat: "breakfast" },
-  { kind: "ask", id: "a5", by: "rohan", at: ago(2 * D), title: "Taking twelve people out for lunch. Who does a proper Andhra meal with a big table?", area: "Central Bengaluru", cat: "meals", budget: "\u20B9\u20B9" },
-  { kind: "ask", id: "a6", by: "nikhil", at: ago(5 * H), title: "Solo dinner near Church Street. Where do you go with just a book?", area: "Central Bengaluru" },
-  { kind: "ask", id: "a7", by: "divya", at: ago(3 * D), title: "What should I try first at VV Puram Food Street?", body: "Going hungry, going early.", area: "Basavanagudi", cat: "street", budget: "\u20B9" }
+  {
+    kind: "ask",
+    id: "a1",
+    by: "arjun",
+    at: ago(3 * H),
+    title: "Quiet cafe in Indiranagar where I can work four hours without feeling guilty?",
+    body: "Two calls in the afternoon, so not too loud. Happy to keep ordering.",
+    area: "Indiranagar",
+    cat: "cafes"
+  },
+  {
+    kind: "ask",
+    id: "a2",
+    by: "divya",
+    at: ago(9 * H),
+    title: "Parents are visiting. Where do we go for dosa on a Sunday that isn't an hour's wait?",
+    body: "They walk slowly, so seating matters more than fame.",
+    area: "Basavanagudi",
+    cat: "breakfast"
+  },
+  {
+    kind: "ask",
+    id: "a3",
+    by: "farah",
+    at: ago(1 * D + 2 * H),
+    title: "Dinner for two in Koramangala where we can actually hear each other?",
+    area: "Koramangala",
+    budget: "\u20B9\u20B9",
+    cat: "cafes"
+  },
+  {
+    kind: "ask",
+    id: "a4",
+    by: "ananya",
+    at: ago(50 * 6e4),
+    title: "HSR people, where's your Saturday breakfast that isn't a chain?",
+    area: "HSR Layout",
+    cat: "breakfast"
+  },
+  {
+    kind: "ask",
+    id: "a5",
+    by: "rohan",
+    at: ago(2 * D),
+    title: "Taking twelve people out for lunch. Who does a proper Andhra meal with a big table?",
+    area: "Central Bengaluru",
+    cat: "meals",
+    budget: "\u20B9\u20B9"
+  },
+  {
+    kind: "ask",
+    id: "a6",
+    by: "nikhil",
+    at: ago(5 * H),
+    title: "Solo dinner near Church Street. Where do you go with just a book?",
+    area: "Central Bengaluru"
+  },
+  {
+    kind: "ask",
+    id: "a7",
+    by: "divya",
+    at: ago(3 * D),
+    title: "What should I try first at VV Puram Food Street?",
+    body: "Going hungry, going early.",
+    area: "Basavanagudi",
+    cat: "street",
+    budget: "\u20B9"
+  }
 ];
 var r = (id2, by, place, at, been, text2, up, upBeen, askId, tags = []) => ({ kind: "rec", id: id2, by, place, at: ago(at), been, text: text2, up, upBeen, askId, tags });
 var RECS = [
-  r("r1", "farah", "kind", 2.5 * H, true, "Take the back room. The front fills with people chatting, the back stays calm till evening.", 14, 9, "a1", ["Work-friendly", "Quiet"]),
-  r("r2", "rohan", "bluetokai", 2 * H, true, "Good for the first two hours. I move before the lunch crowd.", 6, 4, "a1", ["Good coffee"]),
-  r("r3", "ananya", "paper", 1.6 * H, false, "A colleague swears by it for calls. On my list, not tried yet.", 3, 1, "a1", ["Calls"]),
-  r("r4", "karthik", "kind", 1.2 * H, true, "Agree with Farah. Sit near the wall for a plug.", 5, 3, "a1", ["Plug points"]),
-  r("r5", "karthik", "airlines", 8 * H, true, "Outdoor tables under the big tree, plenty of room. The dosa is good, the morning is better.", 21, 15, "a2", ["Seating", "Outdoors"]),
-  r("r6", "sneha", "mtr", 7 * H, true, "Go early and go for the rava idli, not only the dosa. Proper seats, and they will not rush your parents.", 17, 12, "a2", ["Seating", "Classic"]),
-  r("r7", "nikhil", "dyu", 1 * D, true, "Ask for the courtyard. It feels like someone\u2019s house, and nobody plays music at you.", 19, 11, "a3", ["Quiet", "Courtyard"]),
-  r("r8", "nikhil", "nagarjuna", 1.8 * D, true, "This is the one. Meals on a leaf, refills keep coming, and they are used to office groups.", 12, 8, "a5", ["Big table", "Spicy"]),
-  r("r9", "karthik", "vvpuram", 2.7 * D, true, "Start with something hot, share everything, and finish with gulkand and ice cream.", 9, 7, "a7", ["Share plates"]),
-  r("r10", "sneha", "veena", 25 / 60 * H, true, "Two idlis, extra chutney, eat standing on the pavement. That is the whole plan and it is perfect.", 33, 24, void 0, ["Early morning", "Idli"]),
-  r("r11", "rohan", "lavonne", 20 * H, true, "The plain croissant, before anything filled. You can hear it from the next table.", 26, 15, void 0, ["Croissant"]),
-  r("r12", "nikhil", "shivaji", 1.4 * D, true, "Mutton donne biryani. Go for an early lunch and take whichever table opens up.", 41, 30, void 0, ["Donne biryani", "Go early"]),
-  r("r13", "farah", "araku", 2.3 * D, true, "Go for the coffee flight if you like comparing notes. Good first-date energy, lots to talk about.", 15, 6, void 0, ["Coffee flight"]),
-  r("r14", "karthik", "brahmins", 3.2 * D, true, "Idli, vada, a flood of chutney. Do not ask for sambar.", 52, 41, void 0, ["Chutney", "No sambar"]),
-  r("r15", "arjun", "thirdwave", 2.2 * D, true, "My default Tuesday desk. Upstairs, by the window.", 8, 5, void 0, ["Work-friendly"]),
-  r("r16", "ananya", "corner", 2.6 * D, true, "Death by Chocolate, two spoons. One each is a mistake you make only once.", 37, 29, void 0, ["To share"]),
-  r("r17", "rohan", "truffles", 4 * D, true, "Still the burger I send visitors to. Expect a wait on weekends.", 18, 14, void 0, ["Burgers"])
+  r(
+    "r1",
+    "farah",
+    "kind",
+    2.5 * H,
+    true,
+    "Take the back room. The front fills with people chatting, the back stays calm till evening.",
+    14,
+    9,
+    "a1",
+    ["Work-friendly", "Quiet"]
+  ),
+  r(
+    "r2",
+    "rohan",
+    "bluetokai",
+    2 * H,
+    true,
+    "Good for the first two hours. I move before the lunch crowd.",
+    6,
+    4,
+    "a1",
+    ["Good coffee"]
+  ),
+  r(
+    "r3",
+    "ananya",
+    "paper",
+    1.6 * H,
+    false,
+    "A colleague swears by it for calls. On my list, not tried yet.",
+    3,
+    1,
+    "a1",
+    ["Calls"]
+  ),
+  r("r4", "karthik", "kind", 1.2 * H, true, "Agree with Farah. Sit near the wall for a plug.", 5, 3, "a1", [
+    "Plug points"
+  ]),
+  r(
+    "r5",
+    "karthik",
+    "airlines",
+    8 * H,
+    true,
+    "Outdoor tables under the big tree, plenty of room. The dosa is good, the morning is better.",
+    21,
+    15,
+    "a2",
+    ["Seating", "Outdoors"]
+  ),
+  r(
+    "r6",
+    "sneha",
+    "mtr",
+    7 * H,
+    true,
+    "Go early and go for the rava idli, not only the dosa. Proper seats, and they will not rush your parents.",
+    17,
+    12,
+    "a2",
+    ["Seating", "Classic"]
+  ),
+  r(
+    "r7",
+    "nikhil",
+    "dyu",
+    1 * D,
+    true,
+    "Ask for the courtyard. It feels like someone\u2019s house, and nobody plays music at you.",
+    19,
+    11,
+    "a3",
+    ["Quiet", "Courtyard"]
+  ),
+  r(
+    "r8",
+    "nikhil",
+    "nagarjuna",
+    1.8 * D,
+    true,
+    "This is the one. Meals on a leaf, refills keep coming, and they are used to office groups.",
+    12,
+    8,
+    "a5",
+    ["Big table", "Spicy"]
+  ),
+  r(
+    "r9",
+    "karthik",
+    "vvpuram",
+    2.7 * D,
+    true,
+    "Start with something hot, share everything, and finish with gulkand and ice cream.",
+    9,
+    7,
+    "a7",
+    ["Share plates"]
+  ),
+  r(
+    "r10",
+    "sneha",
+    "veena",
+    25 / 60 * H,
+    true,
+    "Two idlis, extra chutney, eat standing on the pavement. That is the whole plan and it is perfect.",
+    33,
+    24,
+    void 0,
+    ["Early morning", "Idli"]
+  ),
+  r(
+    "r11",
+    "rohan",
+    "lavonne",
+    20 * H,
+    true,
+    "The plain croissant, before anything filled. You can hear it from the next table.",
+    26,
+    15,
+    void 0,
+    ["Croissant"]
+  ),
+  r(
+    "r12",
+    "nikhil",
+    "shivaji",
+    1.4 * D,
+    true,
+    "Mutton donne biryani. Go for an early lunch and take whichever table opens up.",
+    41,
+    30,
+    void 0,
+    ["Donne biryani", "Go early"]
+  ),
+  r(
+    "r13",
+    "farah",
+    "araku",
+    2.3 * D,
+    true,
+    "Go for the coffee flight if you like comparing notes. Good first-date energy, lots to talk about.",
+    15,
+    6,
+    void 0,
+    ["Coffee flight"]
+  ),
+  r(
+    "r14",
+    "karthik",
+    "brahmins",
+    3.2 * D,
+    true,
+    "Idli, vada, a flood of chutney. Do not ask for sambar.",
+    52,
+    41,
+    void 0,
+    ["Chutney", "No sambar"]
+  ),
+  r("r15", "arjun", "thirdwave", 2.2 * D, true, "My default Tuesday desk. Upstairs, by the window.", 8, 5, void 0, [
+    "Work-friendly"
+  ]),
+  r(
+    "r16",
+    "ananya",
+    "corner",
+    2.6 * D,
+    true,
+    "Death by Chocolate, two spoons. One each is a mistake you make only once.",
+    37,
+    29,
+    void 0,
+    ["To share"]
+  ),
+  r(
+    "r17",
+    "rohan",
+    "truffles",
+    4 * D,
+    true,
+    "Still the burger I send visitors to. Expect a wait on weekends.",
+    18,
+    14,
+    void 0,
+    ["Burgers"]
+  )
 ];
 var LISTS = [
-  { kind: "list", id: "l1", by: "arjun", at: ago(2 * H), title: "Cafes that don't mind your laptop", desc: "Where I have worked a full afternoon and nobody gave me the look. Buy lunch, tip well.", saves: 128, items: [
-    { place: "kind", note: "Back room for quiet, wall seats for plugs." },
-    { place: "matteo", note: "Good for a morning of email. Church Street gets busy later." },
-    { place: "thirdwave", note: "Upstairs by the window. My Tuesday desk." },
-    { place: "dyu", note: "Better for reading than calls. Courtyard if it is cool out." },
-    { place: "bluetokai", note: "Two focused hours, then move on." }
-  ] },
-  { kind: "list", id: "l2", by: "sneha", at: ago(1.2 * D), title: "Malleshwaram before ten", desc: "A morning walk with three stops. Come hungry, wear comfortable shoes.", saves: 94, items: [
-    { place: "veena", note: "First stop. Idli and khara bath, standing." },
-    { place: "ctr", note: "Second stop. One benne masala dosa between two, or you will not make it to the end." },
-    { place: "airlines", note: "A short auto ride away for a slow coffee under the tree." }
-  ] },
-  { kind: "list", id: "l3", by: "karthik", at: ago(6 * H), title: "Take a first-timer here", desc: "Friends keep visiting. This is the list I send them now, in this order.", saves: 211, items: [
-    { place: "vb", note: "The dosa everyone will ask you about." },
-    { place: "brahmins", note: "Five minutes away. Idli and that chutney." },
-    { place: "koshys", note: "Afternoon. Order anything, stay long." },
-    { place: "nagarjuna", note: "Lunch on a leaf." },
-    { place: "corner", note: "Death by Chocolate to end the day." }
-  ] },
-  { kind: "list", id: "l4", by: "farah", at: ago(5 * D), title: "Dates where you can talk", desc: "Low noise, kind lighting, and something to do with your hands.", saves: 76, items: [
-    { place: "dyu", note: "Courtyard table. Go before sunset." },
-    { place: "champaca", note: "Books first, cake after. An easy exit if it is going badly." },
-    { place: "araku", note: "Coffee flight. Built-in conversation." },
-    { place: "brik", note: "Share a pizza, walk down Church Street." }
-  ] },
-  { kind: "list", id: "l5", by: "rohan", at: ago(6 * D), title: "Butter, sugar, repeat", desc: "My personal pastry map, in the order I would eat it.", saves: 58, items: [
-    { place: "lavonne", note: "Croissant, plain." },
-    { place: "glens", note: "Red velvet cupcake. Yes, really." },
-    { place: "corner", note: "For when pastry is not enough." }
-  ] }
+  {
+    kind: "list",
+    id: "l1",
+    by: "arjun",
+    at: ago(2 * H),
+    title: "Cafes that don't mind your laptop",
+    desc: "Where I have worked a full afternoon and nobody gave me the look. Buy lunch, tip well.",
+    saves: 128,
+    items: [
+      { place: "kind", note: "Back room for quiet, wall seats for plugs." },
+      { place: "matteo", note: "Good for a morning of email. Church Street gets busy later." },
+      { place: "thirdwave", note: "Upstairs by the window. My Tuesday desk." },
+      { place: "dyu", note: "Better for reading than calls. Courtyard if it is cool out." },
+      { place: "bluetokai", note: "Two focused hours, then move on." }
+    ]
+  },
+  {
+    kind: "list",
+    id: "l2",
+    by: "sneha",
+    at: ago(1.2 * D),
+    title: "Malleshwaram before ten",
+    desc: "A morning walk with three stops. Come hungry, wear comfortable shoes.",
+    saves: 94,
+    items: [
+      { place: "veena", note: "First stop. Idli and khara bath, standing." },
+      { place: "ctr", note: "Second stop. One benne masala dosa between two, or you will not make it to the end." },
+      { place: "airlines", note: "A short auto ride away for a slow coffee under the tree." }
+    ]
+  },
+  {
+    kind: "list",
+    id: "l3",
+    by: "karthik",
+    at: ago(6 * H),
+    title: "Take a first-timer here",
+    desc: "Friends keep visiting. This is the list I send them now, in this order.",
+    saves: 211,
+    items: [
+      { place: "vb", note: "The dosa everyone will ask you about." },
+      { place: "brahmins", note: "Five minutes away. Idli and that chutney." },
+      { place: "koshys", note: "Afternoon. Order anything, stay long." },
+      { place: "nagarjuna", note: "Lunch on a leaf." },
+      { place: "corner", note: "Death by Chocolate to end the day." }
+    ]
+  },
+  {
+    kind: "list",
+    id: "l4",
+    by: "farah",
+    at: ago(5 * D),
+    title: "Dates where you can talk",
+    desc: "Low noise, kind lighting, and something to do with your hands.",
+    saves: 76,
+    items: [
+      { place: "dyu", note: "Courtyard table. Go before sunset." },
+      { place: "champaca", note: "Books first, cake after. An easy exit if it is going badly." },
+      { place: "araku", note: "Coffee flight. Built-in conversation." },
+      { place: "brik", note: "Share a pizza, walk down Church Street." }
+    ]
+  },
+  {
+    kind: "list",
+    id: "l5",
+    by: "rohan",
+    at: ago(6 * D),
+    title: "Butter, sugar, repeat",
+    desc: "My personal pastry map, in the order I would eat it.",
+    saves: 58,
+    items: [
+      { place: "lavonne", note: "Croissant, plain." },
+      { place: "glens", note: "Red velvet cupcake. Yes, really." },
+      { place: "corner", note: "For when pastry is not enough." }
+    ]
+  }
 ];
 var VISITS = [
-  { kind: "visit", id: "v1", by: "divya", place: "shivaji", at: ago(4.4 * H), verdict: "loved", text: "Went at noon like Nikhil said. Shared a table with strangers, left with a new standard for biryani.", via: "r12" },
-  { kind: "visit", id: "v2", by: "arjun", place: "brahmins", at: ago(1.1 * D), verdict: "loved", text: "Alarm at 6.30 on a holiday. Worth it. Did not ask for sambar.", via: "r14" },
-  { kind: "visit", id: "v3", by: "ananya", place: "araku", at: ago(1.9 * D), verdict: "fine", text: "Lovely room. A bit formal for us, but the coffee was great.", via: "r13" }
+  {
+    kind: "visit",
+    id: "v1",
+    by: "divya",
+    place: "shivaji",
+    at: ago(4.4 * H),
+    verdict: "loved",
+    text: "Went at noon like Nikhil said. Shared a table with strangers, left with a new standard for biryani.",
+    via: "r12"
+  },
+  {
+    kind: "visit",
+    id: "v2",
+    by: "arjun",
+    place: "brahmins",
+    at: ago(1.1 * D),
+    verdict: "loved",
+    text: "Alarm at 6.30 on a holiday. Worth it. Did not ask for sambar.",
+    via: "r14"
+  },
+  {
+    kind: "visit",
+    id: "v3",
+    by: "ananya",
+    place: "araku",
+    at: ago(1.9 * D),
+    verdict: "fine",
+    text: "Lovely room. A bit formal for us, but the coffee was great.",
+    via: "r13"
+  }
 ];
 var COMMENTS = [
-  { id: "c1", on: "a1", by: "sneha", text: "What time are your calls? That changes the answer.", at: ago(2.8 * H), thanks: 4 },
+  {
+    id: "c1",
+    on: "a1",
+    by: "sneha",
+    text: "What time are your calls? That changes the answer.",
+    at: ago(2.8 * H),
+    thanks: 4
+  },
   { id: "c2", on: "a1", by: "arjun", text: "Three and four thirty. Both short.", at: ago(2.7 * H), parent: "c1" },
   { id: "c3", on: "a1", by: "nikhil", text: "Following. I need this for Koramangala too.", at: ago(1 * H) },
-  { id: "c4", on: "a2", by: "ananya", text: "Weekday morning is a different world if they can wait till Monday.", at: ago(6 * H), thanks: 6 },
+  {
+    id: "c4",
+    on: "a2",
+    by: "ananya",
+    text: "Weekday morning is a different world if they can wait till Monday.",
+    at: ago(6 * H),
+    thanks: 6
+  },
   { id: "c5", on: "a3", by: "karthik", text: "Is it an anniversary or just a Tuesday?", at: ago(22 * H) },
-  { id: "c6", on: "r10", by: "karthik", text: "And one khara bath to share. Do not skip it.", at: ago(10 * 6e4), thanks: 3 },
+  {
+    id: "c6",
+    on: "r10",
+    by: "karthik",
+    text: "And one khara bath to share. Do not skip it.",
+    at: ago(10 * 6e4),
+    thanks: 3
+  },
   { id: "c7", on: "r12", by: "divya", text: "Going this weekend. Is it easy to get a seat?", at: ago(1.2 * D) },
-  { id: "c8", on: "r12", by: "nikhil", text: "If you are early. After one you are queueing.", at: ago(1.1 * D), parent: "c7", thanks: 7 },
+  {
+    id: "c8",
+    on: "r12",
+    by: "nikhil",
+    text: "If you are early. After one you are queueing.",
+    at: ago(1.1 * D),
+    parent: "c7",
+    thanks: 7
+  },
   { id: "c9", on: "l3", by: "divya", text: "Did this in one day. Skipped dinner. No regrets.", at: ago(2 * D) },
   { id: "c10", on: "r14", by: "ananya", text: "The chutney really is the point.", at: ago(2.8 * D), thanks: 5 }
 ];
 var NOTICES = [
   { id: "n1", type: "follow", by: "sneha", to: "person-sneha", line: "followed you", at: ago(40 * 6e4) },
-  { needs: ["list", "l3"], id: "n2", type: "comment", by: "karthik", to: "list-l3", line: "updated a collection you saved", quote: "Take a first-timer here", at: ago(6 * H) },
-  { needs: ["ask", "a2"], id: "n3", type: "answer", by: "karthik", to: "ask-a2", line: "answered a question you saved", quote: "Parents are visiting. Where do we go for dosa on a Sunday that isn't an hour's wait?", at: ago(8 * H) },
-  { needs: ["place", "araku"], id: "n4", type: "visit", by: "ananya", to: "rec-r13", line: "went to a place you saved", quote: "Araku Coffee", at: ago(1.9 * D) },
+  {
+    needs: ["list", "l3"],
+    id: "n2",
+    type: "comment",
+    by: "karthik",
+    to: "list-l3",
+    line: "updated a collection you saved",
+    quote: "Take a first-timer here",
+    at: ago(6 * H)
+  },
+  {
+    needs: ["ask", "a2"],
+    id: "n3",
+    type: "answer",
+    by: "karthik",
+    to: "ask-a2",
+    line: "answered a question you saved",
+    quote: "Parents are visiting. Where do we go for dosa on a Sunday that isn't an hour's wait?",
+    at: ago(8 * H)
+  },
+  {
+    needs: ["place", "araku"],
+    id: "n4",
+    type: "visit",
+    by: "ananya",
+    to: "rec-r13",
+    line: "went to a place you saved",
+    quote: "Araku Coffee",
+    at: ago(1.9 * D)
+  },
   { id: "n5", type: "follow", by: "rohan", to: "person-rohan", line: "followed you", at: ago(3 * D) }
 ];
 
@@ -17327,11 +18057,31 @@ var AREA_AT = {
 };
 
 // ../src/lib/guess.ts
-var STOP = new Set("a an the in on at for of to is it i me my we our where can what who that this without with and or not near best good place places somewhere anyone go do does take any there feeling isnt".split(" "));
+var STOP = new Set(
+  "a an the in on at for of to is it i me my we our where can what who that this without with and or not near best good place places somewhere anyone go do does take any there feeling isnt".split(
+    " "
+  )
+);
 
 // ../src/game/rules.ts
-var hood = (name, art, tint, of2, area = name) => ({ page: "hood", name, line: of2, goal: 2, art, tint, area });
-var food = (name, line, art, tint, cats) => ({ page: "food", name, line, goal: 2, art, tint, cats });
+var hood = (name, art, tint, of2, area = name) => ({
+  page: "hood",
+  name,
+  line: of2,
+  goal: 2,
+  art,
+  tint,
+  area
+});
+var food = (name, line, art, tint, cats) => ({
+  page: "food",
+  name,
+  line,
+  goal: 2,
+  art,
+  tint,
+  cats
+});
 var STAMPS = {
   indiranagar: hood("Indiranagar", "st-metro", "peach", "For the Purple Line, and everything a walk from it"),
   koramangala: hood("Koramangala", "st-signal", "sand", "For the signal everyone gives directions from"),
@@ -17348,14 +18098,78 @@ var STAMPS = {
   dessert: food("Sweet tooth", "Two places for dessert", "sundae", "sky", ["dessert"]),
   western: food("Burger and slice", "Two places for burgers or pizza", "burger", "peach", ["western"]),
   pubs: food("Pub night", "Two pubs", "beer", "blue", ["pubs"]),
-  first: { page: "mile", name: "First find", line: "Tell people about the first place you ate at", goal: 1, won: "Your passport is open", art: "st-cloche", tint: "sand" },
-  gem: { page: "mile", name: "Hidden gem", line: "Eat somewhere only one or two people have mentioned", goal: 1, won: "Word hasn\u2019t got round about this one yet", art: "st-gem", tint: "sky" },
-  fave: { page: "mile", name: "Crowd favourite", line: "Eat at three places people here keep recommending", goal: 3, won: "Three places this city swears by", art: "st-heart", tint: "peach" },
-  trail: { page: "mile", name: "Trail finished", line: "Go to every place in someone's collection", goal: 1, won: "Every stop, start to finish", art: "st-flag", tint: "blue" },
-  curator: { page: "mile", name: "First collection", line: "Publish a collection of three places or more", goal: 1, won: "People can follow your list now", art: "lists", tint: "orange" },
-  taste: { page: "mile", name: "Trusted taste", line: "Ten people find your tips helpful", goal: 10, won: "Ten people have found your tips helpful", art: "st-spoon", tint: "blue" },
-  company: { page: "mile", name: "Good company", line: "Five people thank you for a comment", goal: 5, won: "Five people were glad you joined in", art: "st-talk", tint: "peach" },
-  spree: { page: "mile", name: "Up for anything", line: "Finish five challenges", goal: 5, won: "That\u2019s five challenges done", art: "st-chilli", tint: "sand" }
+  first: {
+    page: "mile",
+    name: "First find",
+    line: "Tell people about the first place you ate at",
+    goal: 1,
+    won: "Your passport is open",
+    art: "st-cloche",
+    tint: "sand"
+  },
+  gem: {
+    page: "mile",
+    name: "Hidden gem",
+    line: "Eat somewhere only one or two people have mentioned",
+    goal: 1,
+    won: "Word hasn\u2019t got round about this one yet",
+    art: "st-gem",
+    tint: "sky"
+  },
+  fave: {
+    page: "mile",
+    name: "Crowd favourite",
+    line: "Eat at three places people here keep recommending",
+    goal: 3,
+    won: "Three places this city swears by",
+    art: "st-heart",
+    tint: "peach"
+  },
+  trail: {
+    page: "mile",
+    name: "Trail finished",
+    line: "Go to every place in someone's collection",
+    goal: 1,
+    won: "Every stop, start to finish",
+    art: "st-flag",
+    tint: "blue"
+  },
+  curator: {
+    page: "mile",
+    name: "First collection",
+    line: "Publish a collection of three places or more",
+    goal: 1,
+    won: "People can follow your list now",
+    art: "lists",
+    tint: "orange"
+  },
+  taste: {
+    page: "mile",
+    name: "Trusted taste",
+    line: "Ten people find your tips helpful",
+    goal: 10,
+    won: "Ten people have found your tips helpful",
+    art: "st-spoon",
+    tint: "blue"
+  },
+  company: {
+    page: "mile",
+    name: "Good company",
+    line: "Five people thank you for a comment",
+    goal: 5,
+    won: "Five people were glad you joined in",
+    art: "st-talk",
+    tint: "peach"
+  },
+  spree: {
+    page: "mile",
+    name: "Up for anything",
+    line: "Finish five challenges",
+    goal: 5,
+    won: "That\u2019s five challenges done",
+    art: "st-chilli",
+    tint: "sand"
+  }
 };
 var STAMP_IDS = Object.keys(STAMPS);
 var stamp = (id2) => STAMPS[id2];
@@ -17373,8 +18187,31 @@ var Refused = class extends Error {
 };
 
 // ../src/lib/look.ts
-var AVATARS = { croissant: "Croissant", bao: "Dumpling", pizza: "Pizza", avocado: "Avocado", broccoli: "Broccoli", sushi: "Sushi", coffee: "Coffee", boba: "Boba", burger: "Burger", chilli: "Chilli", egg: "Fried egg", grapes: "Grapes", fries: "Fries", donut: "Donut" };
-var MOODS = { default: "Default", happy: "Happy", wink: "Wink", surprised: "Surprised", cool: "Cool", sleepy: "Sleepy", excited: "Excited" };
+var AVATARS = {
+  croissant: "Croissant",
+  bao: "Dumpling",
+  pizza: "Pizza",
+  avocado: "Avocado",
+  broccoli: "Broccoli",
+  sushi: "Sushi",
+  coffee: "Coffee",
+  boba: "Boba",
+  burger: "Burger",
+  chilli: "Chilli",
+  egg: "Fried egg",
+  grapes: "Grapes",
+  fries: "Fries",
+  donut: "Donut"
+};
+var MOODS = {
+  default: "Default",
+  happy: "Happy",
+  wink: "Wink",
+  surprised: "Surprised",
+  cool: "Cool",
+  sleepy: "Sleepy",
+  excited: "Excited"
+};
 var EVERYONE = Object.keys(AVATARS);
 var EVERY_MOOD = Object.keys(MOODS);
 
@@ -17422,16 +18259,54 @@ var PROFILE = {
   areas: some(of(AREAS), 7),
   follow: maybe(some(personId, 20)),
   look: maybe(shape({ id: key(AVATARS), mood: maybe(key(MOODS)) })),
-  eats: maybe(shape({ likes: some(like(/^[a-z]{2,12}$/), 20), diet: maybe(key(DIETS)), heat: maybe(of([0, 1, 2, 3])), with: some(key(INTENTS), 6), budget: maybe(of([1, 2, 3])) }))
+  eats: maybe(
+    shape({
+      likes: some(like(/^[a-z]{2,12}$/), 20),
+      diet: maybe(key(DIETS)),
+      heat: maybe(of([0, 1, 2, 3])),
+      with: some(key(INTENTS), 6),
+      budget: maybe(of([1, 2, 3]))
+    })
+  )
 };
 var SHAPES_IN = {
   "sign-in": { email: text(200), profile: maybe(shape(PROFILE)) },
   enter: { token: like(/^[\w-]{40,50}$/) },
   me: PROFILE,
-  asks: { id, title: text(140, 8), body: maybe(text(400, 0)), area: maybe(of(AREAS)), cat: maybe(key(CATS)), budget: maybe(of(["\u20B9", "\u20B9\u20B9", "\u20B9\u20B9\u20B9"])), photo: maybe(id) },
-  recs: { id, place: placeId, text: text(400, 6), been: flag, link: maybe(like(/^https?:\/\/[^\s<>"]+$/, 500)), ask: maybe(id), tags: maybe(some(text(20), 9)), photo: maybe(id) },
-  lists: { id, title: text(60), desc: maybe(text(180, 0)), items: (v) => some(shape({ place: placeId, note: text(200, 0) }), 40)(v) && v.length >= 2, photo: maybe(id) },
-  visits: { id, place: placeId, verdict: of(["loved", "fine", "no"]), text: maybe(text(400, 0)), photo: maybe(id), tip: maybe(id) },
+  asks: {
+    id,
+    title: text(140, 8),
+    body: maybe(text(400, 0)),
+    area: maybe(of(AREAS)),
+    cat: maybe(key(CATS)),
+    budget: maybe(of(["\u20B9", "\u20B9\u20B9", "\u20B9\u20B9\u20B9"])),
+    photo: maybe(id)
+  },
+  recs: {
+    id,
+    place: placeId,
+    text: text(400, 6),
+    been: flag,
+    link: maybe(like(/^https?:\/\/[^\s<>"]+$/, 500)),
+    ask: maybe(id),
+    tags: maybe(some(text(20), 9)),
+    photo: maybe(id)
+  },
+  lists: {
+    id,
+    title: text(60),
+    desc: maybe(text(180, 0)),
+    items: (v) => some(shape({ place: placeId, note: text(200, 0) }), 40)(v) && v.length >= 2,
+    photo: maybe(id)
+  },
+  visits: {
+    id,
+    place: placeId,
+    verdict: of(["loved", "fine", "no"]),
+    text: maybe(text(400, 0)),
+    photo: maybe(id),
+    tip: maybe(id)
+  },
   places: { id: like(/^p-[0-9a-f-]{36}$/), name: text(60, 2), area: of(AREAS), cat: maybe(key(CATS)) },
   saves: { kind: of(["place", "list", "ask"]), ref: placeId, via: maybe(placeId) },
   comments: { id, about: id, text: text(400), parent: maybe(id) },
@@ -17445,7 +18320,11 @@ var import_nodemailer = __toESM(require_nodemailer(), 1);
 // setup.ts
 async function prepare(db) {
   await migrate(db);
-  for (const p3 of [...PLACES, ...FOUND]) await db.q("insert into places (id, name, area, cats) values ($1,$2,$3,$4) on conflict (id) do update set name = excluded.name, area = excluded.area, cats = excluded.cats", [p3.id, p3.name, p3.area, p3.cats]);
+  for (const p3 of [...PLACES, ...FOUND])
+    await db.q(
+      "insert into places (id, name, area, cats) values ($1,$2,$3,$4) on conflict (id) do update set name = excluded.name, area = excluded.area, cats = excluded.cats",
+      [p3.id, p3.name, p3.area, p3.cats]
+    );
 }
 
 // migrate.ts

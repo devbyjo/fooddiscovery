@@ -16923,10 +16923,26 @@ var SOURCES = {
   fourps: x("1973336258496831683", "2025-10-01"),
   quaint: x("1970409663444459948", "2025-09-23"),
   orderly: x("1964180733662282062", "2025-09-06"),
-  curly: g("Curly Tales", "2026-11-30", "https://curlytales.com/india/food/bored-of-your-usual-spots-new-restaurants-in-bengaluru-to-eat-drink-chill-at/"),
-  balcony: g("The Balcony Stories", "2026-12-17", "https://thebalconystories.com/where-to-eat-christmas-bengaluru-2026/"),
-  esquire: g("Esquire India", "2026-12-10", "https://www.esquireindia.co.in/food-and-drinks/what-to-eat/esquire-india-december-2026-hotlist-must-visit-cafes-and-restaurants-across-bengaluru-mumbai-and-more"),
-  tripzilla: g("TripZilla", "2026-09-09", "https://www.tripzilla.in/travel/bangalore/new-cafes-in-bengaluru-you-should-know-about-in-september-2026/27614"),
+  curly: g(
+    "Curly Tales",
+    "2026-11-30",
+    "https://curlytales.com/india/food/bored-of-your-usual-spots-new-restaurants-in-bengaluru-to-eat-drink-chill-at/"
+  ),
+  balcony: g(
+    "The Balcony Stories",
+    "2026-12-17",
+    "https://thebalconystories.com/where-to-eat-christmas-bengaluru-2026/"
+  ),
+  esquire: g(
+    "Esquire India",
+    "2026-12-10",
+    "https://www.esquireindia.co.in/food-and-drinks/what-to-eat/esquire-india-december-2026-hotlist-must-visit-cafes-and-restaurants-across-bengaluru-mumbai-and-more"
+  ),
+  tripzilla: g(
+    "TripZilla",
+    "2026-09-09",
+    "https://www.tripzilla.in/travel/bangalore/new-cafes-in-bengaluru-you-should-know-about-in-september-2026/27614"
+  ),
   desk: g("holydamn", "2026-12-20", "https://holydamn.in/bangalore-work-cafes/"),
   social: g("Social Offline", "2026-06-01", "https://socialoffline.in/blogs/best-cafes-in-bangalore/")
 };
@@ -16991,8 +17007,19 @@ var MENTIONS = [
 ];
 var p = (id2, name, spot, area, cats, cuisine, dish, aka = []) => ({ id: id2, name, spot, area, cats, cuisine, dish, good: [], aka });
 var FOUND = [
-  p("bengalurucafe", "Bengaluru Cafe", "9th Main, 2nd Block", "Jayanagar", ["breakfast", "south"], "Karnataka", "dosa", ["bangalore cafe"]),
-  p("beanlore", "Beanlore Coffee Roasters", "CMH Road", "Indiranagar", ["cafes", "coffee"], "Coffee", "pourover", ["beanlore"]),
+  p(
+    "bengalurucafe",
+    "Bengaluru Cafe",
+    "9th Main, 2nd Block",
+    "Jayanagar",
+    ["breakfast", "south"],
+    "Karnataka",
+    "dosa",
+    ["bangalore cafe"]
+  ),
+  p("beanlore", "Beanlore Coffee Roasters", "CMH Road", "Indiranagar", ["cafes", "coffee"], "Coffee", "pourover", [
+    "beanlore"
+  ]),
   p("guhfa", "Guhfa", "Bengaluru", "Bengaluru", ["meals"], "Indian", "meals"),
   p("farmlore", "Farmlore", "Bengaluru", "Bengaluru", ["meals"], "Tasting menu", "meals"),
   p("karavalli", "Karavalli", "Residency Road", "Central Bengaluru", ["meals"], "Southwest coast", "meals"),
@@ -17002,16 +17029,29 @@ var FOUND = [
   p("una", "Una Hacienda", "Bengaluru", "Bengaluru", ["pubs"], "Cocktail bar", "iced"),
   p("forbidden", "403 Forbidden Bar", "Bengaluru", "Bengaluru", ["pubs"], "Cocktail bar", "iced"),
   p("soka", "Soka Bar", "Bengaluru", "Bengaluru", ["pubs"], "Cocktail bar", "iced"),
-  p("subko", "Subko", "100 Feet Road", "Indiranagar", ["cafes", "coffee", "bakery"], "Coffee and bakes", "latte", ["subko craftery"]),
+  p("subko", "Subko", "100 Feet Road", "Indiranagar", ["cafes", "coffee", "bakery"], "Coffee and bakes", "latte", [
+    "subko craftery"
+  ]),
   p("groundup", "Ground Up", "Jayanagar", "Jayanagar", ["cafes", "coffee"], "Coffee", "pourover"),
   p("benki", "Benki", "Bengaluru", "Bengaluru", ["cafes", "coffee"], "Coffee", "pourover"),
   p("bonomi", "Bonomi Coffee", "4th Block", "Koramangala", ["cafes", "coffee"], "Coffee", "iced", ["bonomi"]),
   p("naivedyam", "Naivedyam", "Jayanagar", "Jayanagar", ["breakfast", "south"], "South Indian", "idli"),
   p("sanman", "Hotel Sanman", "Seshadripuram", "Seshadripuram", ["breakfast", "south"], "South Indian", "idli"),
-  p("khanavali", "Basaveshwara Khanavali", "Malleshwaram", "Malleshwaram", ["meals", "south"], "Uttara Karnataka", "meals"),
+  p(
+    "khanavali",
+    "Basaveshwara Khanavali",
+    "Malleshwaram",
+    "Malleshwaram",
+    ["meals", "south"],
+    "Uttara Karnataka",
+    "meals"
+  ),
   p("kura", "Kura", "Double Road", "Indiranagar", ["cafes", "bakery"], "Coffee and bakes", "croissant"),
   p("glasshouse", "The Glasshouse", "New BEL Road", "New BEL Road", ["pubs"], "Rooftop, wide menu", "beer"),
-  p("mala", "M\xE1 L\xE0 Kitchen", "100 Feet Road", "Indiranagar", ["meals"], "Chengdu Chinese", "meals", ["ma la kitchen", "mala"]),
+  p("mala", "M\xE1 L\xE0 Kitchen", "100 Feet Road", "Indiranagar", ["meals"], "Chengdu Chinese", "meals", [
+    "ma la kitchen",
+    "mala"
+  ]),
   p("mamacita", "Mamacita", "Church Street", "Central Bengaluru", ["pubs"], "Mexican", "chaat"),
   p("bahati", "Bahati", "Kasturba Road", "Central Bengaluru", ["pubs"], "Indian and street food", "chaat"),
   p("supasan", "Supa San", "Bagmane Solarium City", "Whitefield", ["pubs"], "Japanese", "beer"),
@@ -17021,9 +17061,26 @@ var FOUND = [
   p("xaria", "Xaria", "RR Nagar", "RR Nagar", ["meals"], "Multi-cuisine", "meals")
 ];
 var mentions = (place) => MENTIONS.filter((m) => m[0] === place).map(([, s, line]) => ({ ...SOURCES[s], line })).sort((a, b) => b.at.localeCompare(a.at));
-var ranked = (from) => [...new Set(MENTIONS.filter((m) => SOURCES[m[1]].from === from).map((m) => m[0]))].map((id2) => ({ id: id2, all: mentions(id2), hits: mentions(id2).filter((m) => m.from === from) }));
-var TALKED = ranked("X").sort((a, b) => b.hits.length - a.hits.length || b.hits[0].at.localeCompare(a.hits[0].at));
-var NEW = ["kura", "glasshouse", "mala", "mamacita", "bahati", "buco", "coffeeisland", "supasan", "goodfinds", "xaria"];
+var ranked = (from) => [...new Set(MENTIONS.filter((m) => SOURCES[m[1]].from === from).map((m) => m[0]))].map((id2) => ({
+  id: id2,
+  all: mentions(id2),
+  hits: mentions(id2).filter((m) => m.from === from)
+}));
+var TALKED = ranked("X").sort(
+  (a, b) => b.hits.length - a.hits.length || b.hits[0].at.localeCompare(a.hits[0].at)
+);
+var NEW = [
+  "kura",
+  "glasshouse",
+  "mala",
+  "mamacita",
+  "bahati",
+  "buco",
+  "coffeeisland",
+  "supasan",
+  "goodfinds",
+  "xaria"
+];
 var OPENED = ranked("guide").filter((x2) => NEW.includes(x2.id)).sort((a, b) => NEW.indexOf(a.id) - NEW.indexOf(b.id));
 var POSTS_READ = Object.values(SOURCES).filter((s) => s.from === "X").length;
 var GUIDES_READ = Object.values(SOURCES).filter((s) => s.from === "guide").length;
@@ -17031,7 +17088,15 @@ var day = (at, o) => (/* @__PURE__ */ new Date(at + "T12:00:00")).toLocaleDateSt
 var checkedOn = day(CHECKED, { day: "numeric", month: "long", year: "numeric" });
 
 // ../src/lib/data.ts
-var AREAS = ["Indiranagar", "Koramangala", "HSR Layout", "Jayanagar", "Basavanagudi", "Malleshwaram", "Central Bengaluru"];
+var AREAS = [
+  "Indiranagar",
+  "Koramangala",
+  "HSR Layout",
+  "Jayanagar",
+  "Basavanagudi",
+  "Malleshwaram",
+  "Central Bengaluru"
+];
 var CATS = {
   breakfast: "Breakfast",
   cafes: "Cafes",
@@ -17044,7 +17109,11 @@ var CATS = {
   western: "Burgers and pizza",
   pubs: "Pubs"
 };
-var KIND = Object.fromEntries(["breakfast", "cafes", "meals", "western", "bakery", "dessert", "street", "pubs", "south", "coffee"].map((k) => [k, `var(--kind-${k})`]));
+var KIND = Object.fromEntries(
+  ["breakfast", "cafes", "meals", "western", "bakery", "dessert", "street", "pubs", "south", "coffee"].map(
+    (k) => [k, `var(--kind-${k})`]
+  )
+);
 var INTENTS = {
   work: { label: "Work from cafe", dish: "latte", tint: "blue" },
   date: { label: "Date night", dish: "pizza", tint: "orange" },
@@ -17053,124 +17122,785 @@ var INTENTS = {
   budget: { label: "Under \u20B9300", dish: "dosa", tint: "sand" },
   group: { label: "Big table", dish: "beer", tint: "orange" }
 };
-var DIETS = { all: "I eat everything", egg: "Vegetarian and eggs", veg: "Vegetarian", vegan: "Vegan", jain: "Jain" };
+var DIETS = {
+  all: "I eat everything",
+  egg: "Vegetarian and eggs",
+  veg: "Vegetarian",
+  vegan: "Vegan",
+  jain: "Jain"
+};
 var p2 = (id2, name, spot, area, cats, cuisine, price, dish, good, aka = []) => ({ id: id2, name, spot, area, cats, cuisine, price, dish, good, aka });
 var PLACES = [
-  p2("mtr", "MTR", "Lalbagh Road", "Basavanagudi", ["breakfast", "south"], "Karnataka", 2, "dosa", ["family"], ["mavalli tiffin rooms", "mtr 1924"]),
-  p2("vb", "Vidyarthi Bhavan", "Gandhi Bazaar", "Basavanagudi", ["breakfast", "south"], "Karnataka", 1, "dosa", ["family", "budget"], ["vb", "vidyarthi bhavana"]),
-  p2("ctr", "CTR Shri Sagar", "7th Cross, Margosa Road", "Malleshwaram", ["breakfast", "south"], "Karnataka", 1, "dosa", ["budget", "family"], ["ctr", "central tiffin room", "shri sagar"]),
-  p2("brahmins", "Brahmin's Coffee Bar", "Shankarapuram", "Basavanagudi", ["breakfast", "south"], "Karnataka", 1, "idli", ["budget", "solo"], ["brahmins", "bcb", "brahmin coffee bar"]),
-  p2("veena", "Veena Stores", "15th Cross", "Malleshwaram", ["breakfast", "south"], "Karnataka", 1, "chowchow", ["budget", "solo"], ["veena stores", "veena's"]),
-  p2("taaza", "Taaza Thindi", "4th Block", "Jayanagar", ["breakfast", "south"], "Karnataka", 1, "chowchow", ["budget", "solo"], ["taaza tindi", "taza thindi"]),
-  p2("rameshwaram", "The Rameshwaram Cafe", "100 Feet Road", "Indiranagar", ["breakfast", "south"], "South Indian", 1, "idli", ["budget", "solo"], ["rameshwaram"]),
-  p2("airlines", "Airlines Hotel", "Lavelle Road", "Central Bengaluru", ["breakfast", "south"], "South Indian", 1, "filter", ["family", "budget", "group"], ["airlines"]),
-  p2("koshys", "Koshy's", "St Marks Road", "Central Bengaluru", ["cafes", "breakfast"], "Kerala and Continental", 2, "filter", ["solo", "date"], ["koshy", "koshys"]),
-  p2("nagarjuna", "Nagarjuna", "Residency Road", "Central Bengaluru", ["meals"], "Andhra", 2, "meals", ["group", "family"], ["nagarjuna residency"]),
-  p2("shivaji", "Shivaji Military Hotel", "8th Block", "Jayanagar", ["meals"], "Karnataka military", 1, "biryani", ["budget", "group"], ["shivaji", "shivaji military"]),
-  p2("meghana", "Meghana Foods", "5th Block", "Koramangala", ["meals"], "Andhra", 2, "biryani", ["group", "family"], ["meghana", "meghana biryani"]),
-  p2("truffles", "Truffles", "5th Block", "Koramangala", ["western"], "Burgers", 2, "burger", ["group", "budget"], ["truffles koramangala"]),
-  p2("toit", "Toit", "100 Feet Road", "Indiranagar", ["pubs", "western"], "Brewpub", 3, "beer", ["group", "date"], ["toit brewpub"]),
-  p2("dyu", "Dyu Art Cafe", "8th Block", "Koramangala", ["cafes", "coffee"], "Cafe", 2, "iced", ["date", "work", "solo"], ["dyu"]),
-  p2("thirdwave", "Third Wave Coffee", "27th Main", "HSR Layout", ["cafes", "coffee"], "Coffee", 2, "pourover", ["work", "solo"], ["third wave", "twc"]),
-  p2("bluetokai", "Blue Tokai", "12th Main", "Indiranagar", ["cafes", "coffee"], "Coffee", 2, "pourover", ["work", "solo"], ["blue tokai coffee"]),
-  p2("araku", "Araku Coffee", "12th Main", "Indiranagar", ["cafes", "coffee"], "Coffee and modern Indian", 3, "flight", ["date"], ["araku"]),
-  p2("kind", "The Kind Roastery", "Brew Room", "Indiranagar", ["cafes", "coffee"], "Coffee", 2, "latte", ["work", "solo"], ["kind roastery", "the kind", "kind roastery and brew room"]),
-  p2("paper", "Paper & Pie", "Indiranagar", "Indiranagar", ["cafes", "western"], "Pizza and coffee", 2, "pizza", ["work", "group"], ["paper and pie"]),
-  p2("matteo", "Matteo Coffea", "Church Street", "Central Bengaluru", ["cafes", "coffee"], "Coffee", 2, "iced", ["work", "solo"], ["matteo"]),
-  p2("champaca", "Champaca Cafe", "Vasanth Nagar", "Central Bengaluru", ["cafes"], "Bookshop cafe", 2, "cake", ["date", "solo"], ["champaca", "champaca bookstore"]),
-  p2("lavonne", "Lavonne Cafe", "100 Feet Road", "Indiranagar", ["bakery", "dessert", "cafes"], "Patisserie", 2, "croissant", ["date", "solo"], ["lavonne"]),
-  p2("glens", "Glen's Bakehouse", "Indiranagar", "Indiranagar", ["bakery", "dessert", "cafes"], "Bakery", 2, "cake", ["family", "group"], ["glens", "glen"]),
-  p2("corner", "Corner House", "Residency Road", "Central Bengaluru", ["dessert"], "Ice cream", 1, "sundae", ["family", "budget", "group"], ["corner house ice cream", "dbc"]),
-  p2("vvpuram", "VV Puram Food Street", "Sajjan Rao Circle", "Basavanagudi", ["street", "dessert"], "Street food", 1, "chaat", ["group", "budget"], ["vv puram", "food street", "thindi beedi"]),
-  p2("brik", "Brik Oven", "Church Street", "Central Bengaluru", ["western"], "Pizza", 2, "pizza", ["date", "group"], ["brick oven", "brik oven"])
+  p2(
+    "mtr",
+    "MTR",
+    "Lalbagh Road",
+    "Basavanagudi",
+    ["breakfast", "south"],
+    "Karnataka",
+    2,
+    "dosa",
+    ["family"],
+    ["mavalli tiffin rooms", "mtr 1924"]
+  ),
+  p2(
+    "vb",
+    "Vidyarthi Bhavan",
+    "Gandhi Bazaar",
+    "Basavanagudi",
+    ["breakfast", "south"],
+    "Karnataka",
+    1,
+    "dosa",
+    ["family", "budget"],
+    ["vb", "vidyarthi bhavana"]
+  ),
+  p2(
+    "ctr",
+    "CTR Shri Sagar",
+    "7th Cross, Margosa Road",
+    "Malleshwaram",
+    ["breakfast", "south"],
+    "Karnataka",
+    1,
+    "dosa",
+    ["budget", "family"],
+    ["ctr", "central tiffin room", "shri sagar"]
+  ),
+  p2(
+    "brahmins",
+    "Brahmin's Coffee Bar",
+    "Shankarapuram",
+    "Basavanagudi",
+    ["breakfast", "south"],
+    "Karnataka",
+    1,
+    "idli",
+    ["budget", "solo"],
+    ["brahmins", "bcb", "brahmin coffee bar"]
+  ),
+  p2(
+    "veena",
+    "Veena Stores",
+    "15th Cross",
+    "Malleshwaram",
+    ["breakfast", "south"],
+    "Karnataka",
+    1,
+    "chowchow",
+    ["budget", "solo"],
+    ["veena stores", "veena's"]
+  ),
+  p2(
+    "taaza",
+    "Taaza Thindi",
+    "4th Block",
+    "Jayanagar",
+    ["breakfast", "south"],
+    "Karnataka",
+    1,
+    "chowchow",
+    ["budget", "solo"],
+    ["taaza tindi", "taza thindi"]
+  ),
+  p2(
+    "rameshwaram",
+    "The Rameshwaram Cafe",
+    "100 Feet Road",
+    "Indiranagar",
+    ["breakfast", "south"],
+    "South Indian",
+    1,
+    "idli",
+    ["budget", "solo"],
+    ["rameshwaram"]
+  ),
+  p2(
+    "airlines",
+    "Airlines Hotel",
+    "Lavelle Road",
+    "Central Bengaluru",
+    ["breakfast", "south"],
+    "South Indian",
+    1,
+    "filter",
+    ["family", "budget", "group"],
+    ["airlines"]
+  ),
+  p2(
+    "koshys",
+    "Koshy's",
+    "St Marks Road",
+    "Central Bengaluru",
+    ["cafes", "breakfast"],
+    "Kerala and Continental",
+    2,
+    "filter",
+    ["solo", "date"],
+    ["koshy", "koshys"]
+  ),
+  p2(
+    "nagarjuna",
+    "Nagarjuna",
+    "Residency Road",
+    "Central Bengaluru",
+    ["meals"],
+    "Andhra",
+    2,
+    "meals",
+    ["group", "family"],
+    ["nagarjuna residency"]
+  ),
+  p2(
+    "shivaji",
+    "Shivaji Military Hotel",
+    "8th Block",
+    "Jayanagar",
+    ["meals"],
+    "Karnataka military",
+    1,
+    "biryani",
+    ["budget", "group"],
+    ["shivaji", "shivaji military"]
+  ),
+  p2(
+    "meghana",
+    "Meghana Foods",
+    "5th Block",
+    "Koramangala",
+    ["meals"],
+    "Andhra",
+    2,
+    "biryani",
+    ["group", "family"],
+    ["meghana", "meghana biryani"]
+  ),
+  p2(
+    "truffles",
+    "Truffles",
+    "5th Block",
+    "Koramangala",
+    ["western"],
+    "Burgers",
+    2,
+    "burger",
+    ["group", "budget"],
+    ["truffles koramangala"]
+  ),
+  p2(
+    "toit",
+    "Toit",
+    "100 Feet Road",
+    "Indiranagar",
+    ["pubs", "western"],
+    "Brewpub",
+    3,
+    "beer",
+    ["group", "date"],
+    ["toit brewpub"]
+  ),
+  p2(
+    "dyu",
+    "Dyu Art Cafe",
+    "8th Block",
+    "Koramangala",
+    ["cafes", "coffee"],
+    "Cafe",
+    2,
+    "iced",
+    ["date", "work", "solo"],
+    ["dyu"]
+  ),
+  p2(
+    "thirdwave",
+    "Third Wave Coffee",
+    "27th Main",
+    "HSR Layout",
+    ["cafes", "coffee"],
+    "Coffee",
+    2,
+    "pourover",
+    ["work", "solo"],
+    ["third wave", "twc"]
+  ),
+  p2(
+    "bluetokai",
+    "Blue Tokai",
+    "12th Main",
+    "Indiranagar",
+    ["cafes", "coffee"],
+    "Coffee",
+    2,
+    "pourover",
+    ["work", "solo"],
+    ["blue tokai coffee"]
+  ),
+  p2(
+    "araku",
+    "Araku Coffee",
+    "12th Main",
+    "Indiranagar",
+    ["cafes", "coffee"],
+    "Coffee and modern Indian",
+    3,
+    "flight",
+    ["date"],
+    ["araku"]
+  ),
+  p2(
+    "kind",
+    "The Kind Roastery",
+    "Brew Room",
+    "Indiranagar",
+    ["cafes", "coffee"],
+    "Coffee",
+    2,
+    "latte",
+    ["work", "solo"],
+    ["kind roastery", "the kind", "kind roastery and brew room"]
+  ),
+  p2(
+    "paper",
+    "Paper & Pie",
+    "Indiranagar",
+    "Indiranagar",
+    ["cafes", "western"],
+    "Pizza and coffee",
+    2,
+    "pizza",
+    ["work", "group"],
+    ["paper and pie"]
+  ),
+  p2(
+    "matteo",
+    "Matteo Coffea",
+    "Church Street",
+    "Central Bengaluru",
+    ["cafes", "coffee"],
+    "Coffee",
+    2,
+    "iced",
+    ["work", "solo"],
+    ["matteo"]
+  ),
+  p2(
+    "champaca",
+    "Champaca Cafe",
+    "Vasanth Nagar",
+    "Central Bengaluru",
+    ["cafes"],
+    "Bookshop cafe",
+    2,
+    "cake",
+    ["date", "solo"],
+    ["champaca", "champaca bookstore"]
+  ),
+  p2(
+    "lavonne",
+    "Lavonne Cafe",
+    "100 Feet Road",
+    "Indiranagar",
+    ["bakery", "dessert", "cafes"],
+    "Patisserie",
+    2,
+    "croissant",
+    ["date", "solo"],
+    ["lavonne"]
+  ),
+  p2(
+    "glens",
+    "Glen's Bakehouse",
+    "Indiranagar",
+    "Indiranagar",
+    ["bakery", "dessert", "cafes"],
+    "Bakery",
+    2,
+    "cake",
+    ["family", "group"],
+    ["glens", "glen"]
+  ),
+  p2(
+    "corner",
+    "Corner House",
+    "Residency Road",
+    "Central Bengaluru",
+    ["dessert"],
+    "Ice cream",
+    1,
+    "sundae",
+    ["family", "budget", "group"],
+    ["corner house ice cream", "dbc"]
+  ),
+  p2(
+    "vvpuram",
+    "VV Puram Food Street",
+    "Sajjan Rao Circle",
+    "Basavanagudi",
+    ["street", "dessert"],
+    "Street food",
+    1,
+    "chaat",
+    ["group", "budget"],
+    ["vv puram", "food street", "thindi beedi"]
+  ),
+  p2(
+    "brik",
+    "Brik Oven",
+    "Church Street",
+    "Central Bengaluru",
+    ["western"],
+    "Pizza",
+    2,
+    "pizza",
+    ["date", "group"],
+    ["brick oven", "brik oven"]
+  )
 ];
 var now = Date.now();
 var H = 36e5;
 var D = 24 * H;
 var ago = (ms2) => now - ms2;
 var ASKS = [
-  { kind: "ask", id: "a1", by: "arjun", at: ago(3 * H), title: "Quiet cafe in Indiranagar where I can work four hours without feeling guilty?", body: "Two calls in the afternoon, so not too loud. Happy to keep ordering.", area: "Indiranagar", cat: "cafes" },
-  { kind: "ask", id: "a2", by: "divya", at: ago(9 * H), title: "Parents are visiting. Where do we go for dosa on a Sunday that isn't an hour's wait?", body: "They walk slowly, so seating matters more than fame.", area: "Basavanagudi", cat: "breakfast" },
-  { kind: "ask", id: "a3", by: "farah", at: ago(1 * D + 2 * H), title: "Dinner for two in Koramangala where we can actually hear each other?", area: "Koramangala", budget: "\u20B9\u20B9", cat: "cafes" },
-  { kind: "ask", id: "a4", by: "ananya", at: ago(50 * 6e4), title: "HSR people, where's your Saturday breakfast that isn't a chain?", area: "HSR Layout", cat: "breakfast" },
-  { kind: "ask", id: "a5", by: "rohan", at: ago(2 * D), title: "Taking twelve people out for lunch. Who does a proper Andhra meal with a big table?", area: "Central Bengaluru", cat: "meals", budget: "\u20B9\u20B9" },
-  { kind: "ask", id: "a6", by: "nikhil", at: ago(5 * H), title: "Solo dinner near Church Street. Where do you go with just a book?", area: "Central Bengaluru" },
-  { kind: "ask", id: "a7", by: "divya", at: ago(3 * D), title: "What should I try first at VV Puram Food Street?", body: "Going hungry, going early.", area: "Basavanagudi", cat: "street", budget: "\u20B9" }
+  {
+    kind: "ask",
+    id: "a1",
+    by: "arjun",
+    at: ago(3 * H),
+    title: "Quiet cafe in Indiranagar where I can work four hours without feeling guilty?",
+    body: "Two calls in the afternoon, so not too loud. Happy to keep ordering.",
+    area: "Indiranagar",
+    cat: "cafes"
+  },
+  {
+    kind: "ask",
+    id: "a2",
+    by: "divya",
+    at: ago(9 * H),
+    title: "Parents are visiting. Where do we go for dosa on a Sunday that isn't an hour's wait?",
+    body: "They walk slowly, so seating matters more than fame.",
+    area: "Basavanagudi",
+    cat: "breakfast"
+  },
+  {
+    kind: "ask",
+    id: "a3",
+    by: "farah",
+    at: ago(1 * D + 2 * H),
+    title: "Dinner for two in Koramangala where we can actually hear each other?",
+    area: "Koramangala",
+    budget: "\u20B9\u20B9",
+    cat: "cafes"
+  },
+  {
+    kind: "ask",
+    id: "a4",
+    by: "ananya",
+    at: ago(50 * 6e4),
+    title: "HSR people, where's your Saturday breakfast that isn't a chain?",
+    area: "HSR Layout",
+    cat: "breakfast"
+  },
+  {
+    kind: "ask",
+    id: "a5",
+    by: "rohan",
+    at: ago(2 * D),
+    title: "Taking twelve people out for lunch. Who does a proper Andhra meal with a big table?",
+    area: "Central Bengaluru",
+    cat: "meals",
+    budget: "\u20B9\u20B9"
+  },
+  {
+    kind: "ask",
+    id: "a6",
+    by: "nikhil",
+    at: ago(5 * H),
+    title: "Solo dinner near Church Street. Where do you go with just a book?",
+    area: "Central Bengaluru"
+  },
+  {
+    kind: "ask",
+    id: "a7",
+    by: "divya",
+    at: ago(3 * D),
+    title: "What should I try first at VV Puram Food Street?",
+    body: "Going hungry, going early.",
+    area: "Basavanagudi",
+    cat: "street",
+    budget: "\u20B9"
+  }
 ];
 var r = (id2, by, place, at, been, text2, up, upBeen, askId, tags = []) => ({ kind: "rec", id: id2, by, place, at: ago(at), been, text: text2, up, upBeen, askId, tags });
 var RECS = [
-  r("r1", "farah", "kind", 2.5 * H, true, "Take the back room. The front fills with people chatting, the back stays calm till evening.", 14, 9, "a1", ["Work-friendly", "Quiet"]),
-  r("r2", "rohan", "bluetokai", 2 * H, true, "Good for the first two hours. I move before the lunch crowd.", 6, 4, "a1", ["Good coffee"]),
-  r("r3", "ananya", "paper", 1.6 * H, false, "A colleague swears by it for calls. On my list, not tried yet.", 3, 1, "a1", ["Calls"]),
-  r("r4", "karthik", "kind", 1.2 * H, true, "Agree with Farah. Sit near the wall for a plug.", 5, 3, "a1", ["Plug points"]),
-  r("r5", "karthik", "airlines", 8 * H, true, "Outdoor tables under the big tree, plenty of room. The dosa is good, the morning is better.", 21, 15, "a2", ["Seating", "Outdoors"]),
-  r("r6", "sneha", "mtr", 7 * H, true, "Go early and go for the rava idli, not only the dosa. Proper seats, and they will not rush your parents.", 17, 12, "a2", ["Seating", "Classic"]),
-  r("r7", "nikhil", "dyu", 1 * D, true, "Ask for the courtyard. It feels like someone\u2019s house, and nobody plays music at you.", 19, 11, "a3", ["Quiet", "Courtyard"]),
-  r("r8", "nikhil", "nagarjuna", 1.8 * D, true, "This is the one. Meals on a leaf, refills keep coming, and they are used to office groups.", 12, 8, "a5", ["Big table", "Spicy"]),
-  r("r9", "karthik", "vvpuram", 2.7 * D, true, "Start with something hot, share everything, and finish with gulkand and ice cream.", 9, 7, "a7", ["Share plates"]),
-  r("r10", "sneha", "veena", 25 / 60 * H, true, "Two idlis, extra chutney, eat standing on the pavement. That is the whole plan and it is perfect.", 33, 24, void 0, ["Early morning", "Idli"]),
-  r("r11", "rohan", "lavonne", 20 * H, true, "The plain croissant, before anything filled. You can hear it from the next table.", 26, 15, void 0, ["Croissant"]),
-  r("r12", "nikhil", "shivaji", 1.4 * D, true, "Mutton donne biryani. Go for an early lunch and take whichever table opens up.", 41, 30, void 0, ["Donne biryani", "Go early"]),
-  r("r13", "farah", "araku", 2.3 * D, true, "Go for the coffee flight if you like comparing notes. Good first-date energy, lots to talk about.", 15, 6, void 0, ["Coffee flight"]),
-  r("r14", "karthik", "brahmins", 3.2 * D, true, "Idli, vada, a flood of chutney. Do not ask for sambar.", 52, 41, void 0, ["Chutney", "No sambar"]),
-  r("r15", "arjun", "thirdwave", 2.2 * D, true, "My default Tuesday desk. Upstairs, by the window.", 8, 5, void 0, ["Work-friendly"]),
-  r("r16", "ananya", "corner", 2.6 * D, true, "Death by Chocolate, two spoons. One each is a mistake you make only once.", 37, 29, void 0, ["To share"]),
-  r("r17", "rohan", "truffles", 4 * D, true, "Still the burger I send visitors to. Expect a wait on weekends.", 18, 14, void 0, ["Burgers"])
+  r(
+    "r1",
+    "farah",
+    "kind",
+    2.5 * H,
+    true,
+    "Take the back room. The front fills with people chatting, the back stays calm till evening.",
+    14,
+    9,
+    "a1",
+    ["Work-friendly", "Quiet"]
+  ),
+  r(
+    "r2",
+    "rohan",
+    "bluetokai",
+    2 * H,
+    true,
+    "Good for the first two hours. I move before the lunch crowd.",
+    6,
+    4,
+    "a1",
+    ["Good coffee"]
+  ),
+  r(
+    "r3",
+    "ananya",
+    "paper",
+    1.6 * H,
+    false,
+    "A colleague swears by it for calls. On my list, not tried yet.",
+    3,
+    1,
+    "a1",
+    ["Calls"]
+  ),
+  r("r4", "karthik", "kind", 1.2 * H, true, "Agree with Farah. Sit near the wall for a plug.", 5, 3, "a1", [
+    "Plug points"
+  ]),
+  r(
+    "r5",
+    "karthik",
+    "airlines",
+    8 * H,
+    true,
+    "Outdoor tables under the big tree, plenty of room. The dosa is good, the morning is better.",
+    21,
+    15,
+    "a2",
+    ["Seating", "Outdoors"]
+  ),
+  r(
+    "r6",
+    "sneha",
+    "mtr",
+    7 * H,
+    true,
+    "Go early and go for the rava idli, not only the dosa. Proper seats, and they will not rush your parents.",
+    17,
+    12,
+    "a2",
+    ["Seating", "Classic"]
+  ),
+  r(
+    "r7",
+    "nikhil",
+    "dyu",
+    1 * D,
+    true,
+    "Ask for the courtyard. It feels like someone\u2019s house, and nobody plays music at you.",
+    19,
+    11,
+    "a3",
+    ["Quiet", "Courtyard"]
+  ),
+  r(
+    "r8",
+    "nikhil",
+    "nagarjuna",
+    1.8 * D,
+    true,
+    "This is the one. Meals on a leaf, refills keep coming, and they are used to office groups.",
+    12,
+    8,
+    "a5",
+    ["Big table", "Spicy"]
+  ),
+  r(
+    "r9",
+    "karthik",
+    "vvpuram",
+    2.7 * D,
+    true,
+    "Start with something hot, share everything, and finish with gulkand and ice cream.",
+    9,
+    7,
+    "a7",
+    ["Share plates"]
+  ),
+  r(
+    "r10",
+    "sneha",
+    "veena",
+    25 / 60 * H,
+    true,
+    "Two idlis, extra chutney, eat standing on the pavement. That is the whole plan and it is perfect.",
+    33,
+    24,
+    void 0,
+    ["Early morning", "Idli"]
+  ),
+  r(
+    "r11",
+    "rohan",
+    "lavonne",
+    20 * H,
+    true,
+    "The plain croissant, before anything filled. You can hear it from the next table.",
+    26,
+    15,
+    void 0,
+    ["Croissant"]
+  ),
+  r(
+    "r12",
+    "nikhil",
+    "shivaji",
+    1.4 * D,
+    true,
+    "Mutton donne biryani. Go for an early lunch and take whichever table opens up.",
+    41,
+    30,
+    void 0,
+    ["Donne biryani", "Go early"]
+  ),
+  r(
+    "r13",
+    "farah",
+    "araku",
+    2.3 * D,
+    true,
+    "Go for the coffee flight if you like comparing notes. Good first-date energy, lots to talk about.",
+    15,
+    6,
+    void 0,
+    ["Coffee flight"]
+  ),
+  r(
+    "r14",
+    "karthik",
+    "brahmins",
+    3.2 * D,
+    true,
+    "Idli, vada, a flood of chutney. Do not ask for sambar.",
+    52,
+    41,
+    void 0,
+    ["Chutney", "No sambar"]
+  ),
+  r("r15", "arjun", "thirdwave", 2.2 * D, true, "My default Tuesday desk. Upstairs, by the window.", 8, 5, void 0, [
+    "Work-friendly"
+  ]),
+  r(
+    "r16",
+    "ananya",
+    "corner",
+    2.6 * D,
+    true,
+    "Death by Chocolate, two spoons. One each is a mistake you make only once.",
+    37,
+    29,
+    void 0,
+    ["To share"]
+  ),
+  r(
+    "r17",
+    "rohan",
+    "truffles",
+    4 * D,
+    true,
+    "Still the burger I send visitors to. Expect a wait on weekends.",
+    18,
+    14,
+    void 0,
+    ["Burgers"]
+  )
 ];
 var LISTS = [
-  { kind: "list", id: "l1", by: "arjun", at: ago(2 * H), title: "Cafes that don't mind your laptop", desc: "Where I have worked a full afternoon and nobody gave me the look. Buy lunch, tip well.", saves: 128, items: [
-    { place: "kind", note: "Back room for quiet, wall seats for plugs." },
-    { place: "matteo", note: "Good for a morning of email. Church Street gets busy later." },
-    { place: "thirdwave", note: "Upstairs by the window. My Tuesday desk." },
-    { place: "dyu", note: "Better for reading than calls. Courtyard if it is cool out." },
-    { place: "bluetokai", note: "Two focused hours, then move on." }
-  ] },
-  { kind: "list", id: "l2", by: "sneha", at: ago(1.2 * D), title: "Malleshwaram before ten", desc: "A morning walk with three stops. Come hungry, wear comfortable shoes.", saves: 94, items: [
-    { place: "veena", note: "First stop. Idli and khara bath, standing." },
-    { place: "ctr", note: "Second stop. One benne masala dosa between two, or you will not make it to the end." },
-    { place: "airlines", note: "A short auto ride away for a slow coffee under the tree." }
-  ] },
-  { kind: "list", id: "l3", by: "karthik", at: ago(6 * H), title: "Take a first-timer here", desc: "Friends keep visiting. This is the list I send them now, in this order.", saves: 211, items: [
-    { place: "vb", note: "The dosa everyone will ask you about." },
-    { place: "brahmins", note: "Five minutes away. Idli and that chutney." },
-    { place: "koshys", note: "Afternoon. Order anything, stay long." },
-    { place: "nagarjuna", note: "Lunch on a leaf." },
-    { place: "corner", note: "Death by Chocolate to end the day." }
-  ] },
-  { kind: "list", id: "l4", by: "farah", at: ago(5 * D), title: "Dates where you can talk", desc: "Low noise, kind lighting, and something to do with your hands.", saves: 76, items: [
-    { place: "dyu", note: "Courtyard table. Go before sunset." },
-    { place: "champaca", note: "Books first, cake after. An easy exit if it is going badly." },
-    { place: "araku", note: "Coffee flight. Built-in conversation." },
-    { place: "brik", note: "Share a pizza, walk down Church Street." }
-  ] },
-  { kind: "list", id: "l5", by: "rohan", at: ago(6 * D), title: "Butter, sugar, repeat", desc: "My personal pastry map, in the order I would eat it.", saves: 58, items: [
-    { place: "lavonne", note: "Croissant, plain." },
-    { place: "glens", note: "Red velvet cupcake. Yes, really." },
-    { place: "corner", note: "For when pastry is not enough." }
-  ] }
+  {
+    kind: "list",
+    id: "l1",
+    by: "arjun",
+    at: ago(2 * H),
+    title: "Cafes that don't mind your laptop",
+    desc: "Where I have worked a full afternoon and nobody gave me the look. Buy lunch, tip well.",
+    saves: 128,
+    items: [
+      { place: "kind", note: "Back room for quiet, wall seats for plugs." },
+      { place: "matteo", note: "Good for a morning of email. Church Street gets busy later." },
+      { place: "thirdwave", note: "Upstairs by the window. My Tuesday desk." },
+      { place: "dyu", note: "Better for reading than calls. Courtyard if it is cool out." },
+      { place: "bluetokai", note: "Two focused hours, then move on." }
+    ]
+  },
+  {
+    kind: "list",
+    id: "l2",
+    by: "sneha",
+    at: ago(1.2 * D),
+    title: "Malleshwaram before ten",
+    desc: "A morning walk with three stops. Come hungry, wear comfortable shoes.",
+    saves: 94,
+    items: [
+      { place: "veena", note: "First stop. Idli and khara bath, standing." },
+      { place: "ctr", note: "Second stop. One benne masala dosa between two, or you will not make it to the end." },
+      { place: "airlines", note: "A short auto ride away for a slow coffee under the tree." }
+    ]
+  },
+  {
+    kind: "list",
+    id: "l3",
+    by: "karthik",
+    at: ago(6 * H),
+    title: "Take a first-timer here",
+    desc: "Friends keep visiting. This is the list I send them now, in this order.",
+    saves: 211,
+    items: [
+      { place: "vb", note: "The dosa everyone will ask you about." },
+      { place: "brahmins", note: "Five minutes away. Idli and that chutney." },
+      { place: "koshys", note: "Afternoon. Order anything, stay long." },
+      { place: "nagarjuna", note: "Lunch on a leaf." },
+      { place: "corner", note: "Death by Chocolate to end the day." }
+    ]
+  },
+  {
+    kind: "list",
+    id: "l4",
+    by: "farah",
+    at: ago(5 * D),
+    title: "Dates where you can talk",
+    desc: "Low noise, kind lighting, and something to do with your hands.",
+    saves: 76,
+    items: [
+      { place: "dyu", note: "Courtyard table. Go before sunset." },
+      { place: "champaca", note: "Books first, cake after. An easy exit if it is going badly." },
+      { place: "araku", note: "Coffee flight. Built-in conversation." },
+      { place: "brik", note: "Share a pizza, walk down Church Street." }
+    ]
+  },
+  {
+    kind: "list",
+    id: "l5",
+    by: "rohan",
+    at: ago(6 * D),
+    title: "Butter, sugar, repeat",
+    desc: "My personal pastry map, in the order I would eat it.",
+    saves: 58,
+    items: [
+      { place: "lavonne", note: "Croissant, plain." },
+      { place: "glens", note: "Red velvet cupcake. Yes, really." },
+      { place: "corner", note: "For when pastry is not enough." }
+    ]
+  }
 ];
 var VISITS = [
-  { kind: "visit", id: "v1", by: "divya", place: "shivaji", at: ago(4.4 * H), verdict: "loved", text: "Went at noon like Nikhil said. Shared a table with strangers, left with a new standard for biryani.", via: "r12" },
-  { kind: "visit", id: "v2", by: "arjun", place: "brahmins", at: ago(1.1 * D), verdict: "loved", text: "Alarm at 6.30 on a holiday. Worth it. Did not ask for sambar.", via: "r14" },
-  { kind: "visit", id: "v3", by: "ananya", place: "araku", at: ago(1.9 * D), verdict: "fine", text: "Lovely room. A bit formal for us, but the coffee was great.", via: "r13" }
+  {
+    kind: "visit",
+    id: "v1",
+    by: "divya",
+    place: "shivaji",
+    at: ago(4.4 * H),
+    verdict: "loved",
+    text: "Went at noon like Nikhil said. Shared a table with strangers, left with a new standard for biryani.",
+    via: "r12"
+  },
+  {
+    kind: "visit",
+    id: "v2",
+    by: "arjun",
+    place: "brahmins",
+    at: ago(1.1 * D),
+    verdict: "loved",
+    text: "Alarm at 6.30 on a holiday. Worth it. Did not ask for sambar.",
+    via: "r14"
+  },
+  {
+    kind: "visit",
+    id: "v3",
+    by: "ananya",
+    place: "araku",
+    at: ago(1.9 * D),
+    verdict: "fine",
+    text: "Lovely room. A bit formal for us, but the coffee was great.",
+    via: "r13"
+  }
 ];
 var COMMENTS = [
-  { id: "c1", on: "a1", by: "sneha", text: "What time are your calls? That changes the answer.", at: ago(2.8 * H), thanks: 4 },
+  {
+    id: "c1",
+    on: "a1",
+    by: "sneha",
+    text: "What time are your calls? That changes the answer.",
+    at: ago(2.8 * H),
+    thanks: 4
+  },
   { id: "c2", on: "a1", by: "arjun", text: "Three and four thirty. Both short.", at: ago(2.7 * H), parent: "c1" },
   { id: "c3", on: "a1", by: "nikhil", text: "Following. I need this for Koramangala too.", at: ago(1 * H) },
-  { id: "c4", on: "a2", by: "ananya", text: "Weekday morning is a different world if they can wait till Monday.", at: ago(6 * H), thanks: 6 },
+  {
+    id: "c4",
+    on: "a2",
+    by: "ananya",
+    text: "Weekday morning is a different world if they can wait till Monday.",
+    at: ago(6 * H),
+    thanks: 6
+  },
   { id: "c5", on: "a3", by: "karthik", text: "Is it an anniversary or just a Tuesday?", at: ago(22 * H) },
-  { id: "c6", on: "r10", by: "karthik", text: "And one khara bath to share. Do not skip it.", at: ago(10 * 6e4), thanks: 3 },
+  {
+    id: "c6",
+    on: "r10",
+    by: "karthik",
+    text: "And one khara bath to share. Do not skip it.",
+    at: ago(10 * 6e4),
+    thanks: 3
+  },
   { id: "c7", on: "r12", by: "divya", text: "Going this weekend. Is it easy to get a seat?", at: ago(1.2 * D) },
-  { id: "c8", on: "r12", by: "nikhil", text: "If you are early. After one you are queueing.", at: ago(1.1 * D), parent: "c7", thanks: 7 },
+  {
+    id: "c8",
+    on: "r12",
+    by: "nikhil",
+    text: "If you are early. After one you are queueing.",
+    at: ago(1.1 * D),
+    parent: "c7",
+    thanks: 7
+  },
   { id: "c9", on: "l3", by: "divya", text: "Did this in one day. Skipped dinner. No regrets.", at: ago(2 * D) },
   { id: "c10", on: "r14", by: "ananya", text: "The chutney really is the point.", at: ago(2.8 * D), thanks: 5 }
 ];
 var NOTICES = [
   { id: "n1", type: "follow", by: "sneha", to: "person-sneha", line: "followed you", at: ago(40 * 6e4) },
-  { needs: ["list", "l3"], id: "n2", type: "comment", by: "karthik", to: "list-l3", line: "updated a collection you saved", quote: "Take a first-timer here", at: ago(6 * H) },
-  { needs: ["ask", "a2"], id: "n3", type: "answer", by: "karthik", to: "ask-a2", line: "answered a question you saved", quote: "Parents are visiting. Where do we go for dosa on a Sunday that isn't an hour's wait?", at: ago(8 * H) },
-  { needs: ["place", "araku"], id: "n4", type: "visit", by: "ananya", to: "rec-r13", line: "went to a place you saved", quote: "Araku Coffee", at: ago(1.9 * D) },
+  {
+    needs: ["list", "l3"],
+    id: "n2",
+    type: "comment",
+    by: "karthik",
+    to: "list-l3",
+    line: "updated a collection you saved",
+    quote: "Take a first-timer here",
+    at: ago(6 * H)
+  },
+  {
+    needs: ["ask", "a2"],
+    id: "n3",
+    type: "answer",
+    by: "karthik",
+    to: "ask-a2",
+    line: "answered a question you saved",
+    quote: "Parents are visiting. Where do we go for dosa on a Sunday that isn't an hour's wait?",
+    at: ago(8 * H)
+  },
+  {
+    needs: ["place", "araku"],
+    id: "n4",
+    type: "visit",
+    by: "ananya",
+    to: "rec-r13",
+    line: "went to a place you saved",
+    quote: "Araku Coffee",
+    at: ago(1.9 * D)
+  },
   { id: "n5", type: "follow", by: "rohan", to: "person-rohan", line: "followed you", at: ago(3 * D) }
 ];
 
@@ -17181,44 +17911,44 @@ var KX = 111320 * Math.cos(LAT0 * Math.PI / 180);
 var KY = 110574;
 var toMap = (lat, lon) => ({ x: (lon - LON0) * KX / 10, y: -(lat - LAT0) * KY / 10 });
 var PINS = {
-  "mtr": [-211.5, 108.4],
-  "vb": [-363.7, 221],
-  "ctr": [-386.2, -368.2],
-  "brahmins": [-391.6, 120.5],
-  "veena": [-373.6, -447.9],
-  "taaza": [-157.3, 412.4],
-  "rameshwaram": [388.4, -202.4],
-  "airlines": [-61.3, -92.6],
-  "koshys": [-38, -118.3],
-  "nagarjuna": [25.3, -78.4],
-  "shivaji": [-271.2, 500.9],
-  "meghana": [122.6, 339.5],
-  "truffles": [100.9, 349.4],
-  "toit": [386.2, -158.1],
-  "dyu": [139.9, 256.5],
-  "thirdwave": [508, 586.2],
-  "bluetokai": [390.5, -55.3],
-  "araku": [430.7, -61.9],
-  "kind": [406.8, -58.6],
-  "paper": [363.4, -132.7],
-  "matteo": [17.4, -107.3],
-  "champaca": [-105.2, -252.1],
-  "lavonne": [389.5, -127.2],
-  "glens": [382.9, -154.8],
-  "corner": [57, -93.9],
-  "vvpuram": [-306, 134.7],
-  "brik": [-16.3, -112.8],
-  "bengalurucafe": [-228.5, 300],
-  "beanlore": [404, -146],
-  "karavalli": [6, -68],
-  "janot": [150, -84],
-  "slice": [-125, -251],
-  "fourps": [416, -62],
-  "subko": [389, -178],
-  "kura": [345, -146],
-  "mala": [391, -92],
-  "mamacita": [3, -110],
-  "bahati": [-69, -122]
+  mtr: [-211.5, 108.4],
+  vb: [-363.7, 221],
+  ctr: [-386.2, -368.2],
+  brahmins: [-391.6, 120.5],
+  veena: [-373.6, -447.9],
+  taaza: [-157.3, 412.4],
+  rameshwaram: [388.4, -202.4],
+  airlines: [-61.3, -92.6],
+  koshys: [-38, -118.3],
+  nagarjuna: [25.3, -78.4],
+  shivaji: [-271.2, 500.9],
+  meghana: [122.6, 339.5],
+  truffles: [100.9, 349.4],
+  toit: [386.2, -158.1],
+  dyu: [139.9, 256.5],
+  thirdwave: [508, 586.2],
+  bluetokai: [390.5, -55.3],
+  araku: [430.7, -61.9],
+  kind: [406.8, -58.6],
+  paper: [363.4, -132.7],
+  matteo: [17.4, -107.3],
+  champaca: [-105.2, -252.1],
+  lavonne: [389.5, -127.2],
+  glens: [382.9, -154.8],
+  corner: [57, -93.9],
+  vvpuram: [-306, 134.7],
+  brik: [-16.3, -112.8],
+  bengalurucafe: [-228.5, 300],
+  beanlore: [404, -146],
+  karavalli: [6, -68],
+  janot: [150, -84],
+  slice: [-125, -251],
+  fourps: [416, -62],
+  subko: [389, -178],
+  kura: [345, -146],
+  mala: [391, -92],
+  mamacita: [3, -110],
+  bahati: [-69, -122]
 };
 var pin = (p3) => PINS[p3.id] ? { x: PINS[p3.id][0], y: PINS[p3.id][1] } : void 0;
 var AREA_AT = {
@@ -17234,24 +17964,105 @@ var km = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) / 100;
 
 // ../src/lib/guess.ts
 var norm = (s) => s.toLowerCase().replace(/&/g, " and ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-var STOP = new Set("a an the in on at for of to is it i me my we our where can what who that this without with and or not near best good place places somewhere anyone go do does take any there feeling isnt".split(" "));
+var STOP = new Set(
+  "a an the in on at for of to is it i me my we our where can what who that this without with and or not near best good place places somewhere anyone go do does take any there feeling isnt".split(
+    " "
+  )
+);
 
 // ../src/game/rules.ts
-var XP = { rec: 20, answer: 15, list: 35, visit: 20, save: 2, comment: 5, endorsed: 5, thanked: 0, followed: 0, trail: 0 };
-var PER_DAY = { rec: 5, answer: 5, list: 2, visit: 3, save: 5, comment: 3, endorsed: 10, thanked: 99, followed: 99, trail: 99 };
+var XP = {
+  rec: 20,
+  answer: 15,
+  list: 35,
+  visit: 20,
+  save: 2,
+  comment: 5,
+  endorsed: 5,
+  thanked: 0,
+  followed: 0,
+  trail: 0
+};
+var PER_DAY = {
+  rec: 5,
+  answer: 5,
+  list: 2,
+  visit: 3,
+  save: 5,
+  comment: 3,
+  endorsed: 10,
+  thanked: 99,
+  followed: 99,
+  trail: 99
+};
 var DAY_LIMIT = 150;
-var ENOUGH = { recWords: 5, listPlaces: 3, commentWords: 6, visitWords: 3, gem: 2, fave: 8, sameText: 0.8, sameList: 0.7, visitAgainDays: 30 };
+var ENOUGH = {
+  recWords: 5,
+  listPlaces: 3,
+  commentWords: 6,
+  visitWords: 3,
+  gem: 2,
+  fave: 8,
+  sameText: 0.8,
+  sameList: 0.7,
+  visitAgainDays: 30
+};
 var TRUST = { minAccountDays: 1, fromSamePerson: 3, traded: 3, windowDays: 30 };
-var FAMOUS = ["mtr", "vb", "ctr", "brahmins", "veena", "taaza", "rameshwaram", "airlines", "koshys", "nagarjuna", "shivaji", "meghana", "truffles", "toit", "thirdwave", "bluetokai", "lavonne", "glens", "corner", "vvpuram"];
+var FAMOUS = [
+  "mtr",
+  "vb",
+  "ctr",
+  "brahmins",
+  "veena",
+  "taaza",
+  "rameshwaram",
+  "airlines",
+  "koshys",
+  "nagarjuna",
+  "shivaji",
+  "meghana",
+  "truffles",
+  "toit",
+  "thirdwave",
+  "bluetokai",
+  "lavonne",
+  "glens",
+  "corner",
+  "vvpuram"
+];
 var LEVELS = [
   { name: "Curious Explorer", line: "You came for the food", needs: {} },
   { name: "Food Scout", line: "You go out and report back", needs: { finds: 3, tips: 1 } },
   { name: "Hidden Gem Hunter", line: "You find places before the crowd does", needs: { finds: 8, areas: 3, gems: 2 } },
-  { name: "Local Foodie", line: "You know your way around the city by taste", needs: { finds: 15, areas: 5, foods: 5, people: 5 } },
-  { name: "Taste Curator", line: "People plan their weekends around your picks", needs: { finds: 25, lists: 2, people: 20 } }
+  {
+    name: "Local Foodie",
+    line: "You know your way around the city by taste",
+    needs: { finds: 15, areas: 5, foods: 5, people: 5 }
+  },
+  {
+    name: "Taste Curator",
+    line: "People plan their weekends around your picks",
+    needs: { finds: 25, lists: 2, people: 20 }
+  }
 ];
-var hood = (name, art, tint, of2, area = name) => ({ page: "hood", name, line: of2, goal: 2, art, tint, area });
-var food = (name, line, art, tint, cats) => ({ page: "food", name, line, goal: 2, art, tint, cats });
+var hood = (name, art, tint, of2, area = name) => ({
+  page: "hood",
+  name,
+  line: of2,
+  goal: 2,
+  art,
+  tint,
+  area
+});
+var food = (name, line, art, tint, cats) => ({
+  page: "food",
+  name,
+  line,
+  goal: 2,
+  art,
+  tint,
+  cats
+});
 var STAMPS = {
   indiranagar: hood("Indiranagar", "st-metro", "peach", "For the Purple Line, and everything a walk from it"),
   koramangala: hood("Koramangala", "st-signal", "sand", "For the signal everyone gives directions from"),
@@ -17268,29 +18079,128 @@ var STAMPS = {
   dessert: food("Sweet tooth", "Two places for dessert", "sundae", "sky", ["dessert"]),
   western: food("Burger and slice", "Two places for burgers or pizza", "burger", "peach", ["western"]),
   pubs: food("Pub night", "Two pubs", "beer", "blue", ["pubs"]),
-  first: { page: "mile", name: "First find", line: "Tell people about the first place you ate at", goal: 1, won: "Your passport is open", art: "st-cloche", tint: "sand" },
-  gem: { page: "mile", name: "Hidden gem", line: "Eat somewhere only one or two people have mentioned", goal: 1, won: "Word hasn\u2019t got round about this one yet", art: "st-gem", tint: "sky" },
-  fave: { page: "mile", name: "Crowd favourite", line: "Eat at three places people here keep recommending", goal: 3, won: "Three places this city swears by", art: "st-heart", tint: "peach" },
-  trail: { page: "mile", name: "Trail finished", line: "Go to every place in someone's collection", goal: 1, won: "Every stop, start to finish", art: "st-flag", tint: "blue" },
-  curator: { page: "mile", name: "First collection", line: "Publish a collection of three places or more", goal: 1, won: "People can follow your list now", art: "lists", tint: "orange" },
-  taste: { page: "mile", name: "Trusted taste", line: "Ten people find your tips helpful", goal: 10, won: "Ten people have found your tips helpful", art: "st-spoon", tint: "blue" },
-  company: { page: "mile", name: "Good company", line: "Five people thank you for a comment", goal: 5, won: "Five people were glad you joined in", art: "st-talk", tint: "peach" },
-  spree: { page: "mile", name: "Up for anything", line: "Finish five challenges", goal: 5, won: "That\u2019s five challenges done", art: "st-chilli", tint: "sand" }
+  first: {
+    page: "mile",
+    name: "First find",
+    line: "Tell people about the first place you ate at",
+    goal: 1,
+    won: "Your passport is open",
+    art: "st-cloche",
+    tint: "sand"
+  },
+  gem: {
+    page: "mile",
+    name: "Hidden gem",
+    line: "Eat somewhere only one or two people have mentioned",
+    goal: 1,
+    won: "Word hasn\u2019t got round about this one yet",
+    art: "st-gem",
+    tint: "sky"
+  },
+  fave: {
+    page: "mile",
+    name: "Crowd favourite",
+    line: "Eat at three places people here keep recommending",
+    goal: 3,
+    won: "Three places this city swears by",
+    art: "st-heart",
+    tint: "peach"
+  },
+  trail: {
+    page: "mile",
+    name: "Trail finished",
+    line: "Go to every place in someone's collection",
+    goal: 1,
+    won: "Every stop, start to finish",
+    art: "st-flag",
+    tint: "blue"
+  },
+  curator: {
+    page: "mile",
+    name: "First collection",
+    line: "Publish a collection of three places or more",
+    goal: 1,
+    won: "People can follow your list now",
+    art: "lists",
+    tint: "orange"
+  },
+  taste: {
+    page: "mile",
+    name: "Trusted taste",
+    line: "Ten people find your tips helpful",
+    goal: 10,
+    won: "Ten people have found your tips helpful",
+    art: "st-spoon",
+    tint: "blue"
+  },
+  company: {
+    page: "mile",
+    name: "Good company",
+    line: "Five people thank you for a comment",
+    goal: 5,
+    won: "Five people were glad you joined in",
+    art: "st-talk",
+    tint: "peach"
+  },
+  spree: {
+    page: "mile",
+    name: "Up for anything",
+    line: "Finish five challenges",
+    goal: 5,
+    won: "That\u2019s five challenges done",
+    art: "st-chilli",
+    tint: "sand"
+  }
 };
 var STAMP_IDS = Object.keys(STAMPS);
 var stamp = (id2) => STAMPS[id2];
 var CHALLENGES = {
   cafes: { group: 0, name: "Cafe hopping", line: (n) => `Find ${n} new cafes`, goal: [3, 5] },
-  newfood: { group: 0, name: "Something different", line: () => "Try a kind of food you haven't told us about yet", goal: [1, 1] },
-  hood: { group: 0, name: "Off your usual route", line: (n) => `Eat at ${n} places in an area that's new to you`, goal: [2, 3] },
-  gem: { group: 0, name: "Off the radar", line: (n) => n > 1 ? `Eat at ${n} places only one or two people have mentioned` : "Eat at a place only one or two people have mentioned", goal: [1, 2] },
+  newfood: {
+    group: 0,
+    name: "Something different",
+    line: () => "Try a kind of food you haven't told us about yet",
+    goal: [1, 1]
+  },
+  hood: {
+    group: 0,
+    name: "Off your usual route",
+    line: (n) => `Eat at ${n} places in an area that's new to you`,
+    goal: [2, 3]
+  },
+  gem: {
+    group: 0,
+    name: "Off the radar",
+    line: (n) => n > 1 ? `Eat at ${n} places only one or two people have mentioned` : "Eat at a place only one or two people have mentioned",
+    goal: [1, 2]
+  },
   trail: { group: 0, name: "Follow the trail", line: () => "Go to every place in someone's collection", goal: [1, 1] },
   visits: { group: 1, name: "How was it?", line: (n) => `Say how ${n} visits went`, goal: [3, 5] },
   sharer: { group: 1, name: "Pass it on", line: (n) => `Recommend ${n} places you like`, goal: [3, 4] },
-  curator: { group: 1, name: "Set the table", line: () => "Publish a collection of three places or more", goal: [1, 1] },
-  taker: { group: 2, name: "Take their word", line: (n) => `Eat at ${n} places someone here recommended`, goal: [2, 4] },
-  saver: { group: 2, name: "Same taste", line: (n) => `Save ${n} tips from people who like what you like`, goal: [5, 5] },
-  helper: { group: 2, name: "Lend a hand", line: (n) => n > 1 ? `Answer ${n} people's questions with a place` : "Answer someone's question with a place", goal: [1, 3] }
+  curator: {
+    group: 1,
+    name: "Set the table",
+    line: () => "Publish a collection of three places or more",
+    goal: [1, 1]
+  },
+  taker: {
+    group: 2,
+    name: "Take their word",
+    line: (n) => `Eat at ${n} places someone here recommended`,
+    goal: [2, 4]
+  },
+  saver: {
+    group: 2,
+    name: "Same taste",
+    line: (n) => `Save ${n} tips from people who like what you like`,
+    goal: [5, 5]
+  },
+  helper: {
+    group: 2,
+    name: "Lend a hand",
+    line: (n) => n > 1 ? `Answer ${n} people's questions with a place` : "Answer someone's question with a place",
+    goal: [1, 3]
+  }
 };
 
 // ../src/game/engine.ts
@@ -17309,17 +18219,28 @@ var tipped = (e) => e.counts && (e.kind === "rec" || e.kind === "answer");
 var ate = (e) => e.counts && (e.kind === "visit" || tipped(e) && !!e.been);
 function findsOf(on) {
   const out = /* @__PURE__ */ new Map();
-  for (const e of on) if (ate(e)) {
-    const f = out.get(e.place);
-    if (f) {
-      f.gem ||= !!e.gem;
-      f.fave ||= !!e.fave;
-    } else out.set(e.place, { place: e.place, area: e.area, cats: e.cats ?? [], at: e.at, gem: !!e.gem, fave: !!e.fave });
-  }
+  for (const e of on)
+    if (ate(e)) {
+      const f = out.get(e.place);
+      if (f) {
+        f.gem ||= !!e.gem;
+        f.fave ||= !!e.fave;
+      } else
+        out.set(e.place, {
+          place: e.place,
+          area: e.area,
+          cats: e.cats ?? [],
+          at: e.at,
+          gem: !!e.gem,
+          fave: !!e.fave
+        });
+    }
   return [...out.values()];
 }
 var uniq = (xs) => [...new Set(xs)];
-var words = (t) => uniq(t.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter((w) => w.length > 1));
+var words = (t) => uniq(
+  t.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter((w) => w.length > 1)
+);
 var alike = (a, b) => {
   const both = a.filter((x2) => b.includes(x2)).length, all = (/* @__PURE__ */ new Set([...a, ...b])).size;
   return all ? both / all : 0;
@@ -17328,11 +18249,27 @@ var rare = (place, knownBy2) => knownBy2 > 0 && knownBy2 <= ENOUGH.gem && !FAMOU
 function judge(log, a) {
   const past = live(log), day2 = dayOf(a.at), said = "text" in a ? words(a.text) : [], sig = said.slice(0, 40).join(" ") || void 0;
   const base = { at: a.at, ref: a.ref, ..."place" in a ? { place: a.place, area: a.area, cats: a.cats } : {} };
-  const no = (kind, key3, why, extra = {}) => ({ ...base, kind, key: key3, xp: 0, counts: false, why, ...extra });
+  const no = (kind, key3, why, extra = {}) => ({
+    ...base,
+    kind,
+    key: key3,
+    xp: 0,
+    counts: false,
+    why,
+    ...extra
+  });
   const yes = (kind, key3, worth, extra = {}) => {
     const today = past.filter((e) => dayOf(e.at) === day2 && e.xp > 0), left = DAY_LIMIT - today.reduce((n, e) => n + e.xp, 0);
     const xp = today.filter((e) => e.kind === kind).length >= PER_DAY[kind] ? 0 : Math.max(0, Math.min(worth, left));
-    return { ...base, kind, key: key3, xp, counts: true, ...worth > 0 && xp === 0 ? { why: "limit" } : {}, ...extra };
+    return {
+      ...base,
+      kind,
+      key: key3,
+      xp,
+      counts: true,
+      ...worth > 0 && xp === 0 ? { why: "limit" } : {},
+      ...extra
+    };
   };
   const used = (key3) => past.some((e) => e.counts && e.key === key3);
   const copied = () => said.length > 0 && past.some((e) => e.sig && e.ref !== a.ref && alike(said, e.sig.split(" ")) >= ENOUGH.sameText);
@@ -17347,7 +18284,10 @@ function judge(log, a) {
   }
   if (a.kind === "visit") {
     const key3 = `visit:${a.place}:${day2}`;
-    if (past.some((e) => e.kind === "visit" && e.counts && e.place === a.place && day2 - dayOf(e.at) < ENOUGH.visitAgainDays)) return no("visit", key3, "repeat");
+    if (past.some(
+      (e) => e.kind === "visit" && e.counts && e.place === a.place && day2 - dayOf(e.at) < ENOUGH.visitAgainDays
+    ))
+      return no("visit", key3, "repeat");
     if (a.photo && past.some((e) => e.photo === a.photo)) return no("visit", key3, "copy");
     if (!a.photo && said.length < ENOUGH.visitWords) return no("visit", key3, "photo");
     return yes("visit", key3, a.photo ? XP.visit : 0, { photo: a.photo, tip: a.tip, ...crowd(a.knownBy) });
@@ -17356,7 +18296,8 @@ function judge(log, a) {
     const key3 = "list:" + a.ref, set = uniq(a.places);
     if (used(key3)) return no("list", key3, "repeat");
     if (set.length < ENOUGH.listPlaces) return no("list", key3, "short");
-    if (past.some((e) => e.kind === "list" && e.counts && alike(set, (e.sig ?? "").split(" ")) >= ENOUGH.sameList)) return no("list", key3, "copy");
+    if (past.some((e) => e.kind === "list" && e.counts && alike(set, (e.sig ?? "").split(" ")) >= ENOUGH.sameList))
+      return no("list", key3, "copy");
     return yes("list", key3, XP.list, { sig: set.join(" ") });
   }
   if (a.kind === "save") {
@@ -17380,7 +18321,8 @@ function judge(log, a) {
     if (used(key3)) return no(kind, key3, "repeat", { by: a.by });
     if (a.accountDays < TRUST.minAccountDays) return no(kind, key3, "newcomer", { by: a.by });
     if (a.traded >= TRUST.traded) return no(kind, key3, "traded", { by: a.by });
-    if (past.filter((e) => e.kind === kind && e.counts && e.by === a.by && a.at - e.at < TRUST.windowDays * DAY).length >= TRUST.fromSamePerson) return no(kind, key3, "pair", { by: a.by });
+    if (past.filter((e) => e.kind === kind && e.counts && e.by === a.by && a.at - e.at < TRUST.windowDays * DAY).length >= TRUST.fromSamePerson)
+      return no(kind, key3, "pair", { by: a.by });
     return yes(kind, key3, XP[kind], { by: a.by });
   }
   if (a.kind !== "followed") throw new Error("unknown action");
@@ -17451,23 +18393,45 @@ function settle(g2, at) {
   const has = (key2) => live(log).some((e) => e.key === key2);
   for (const x2 of GROUPS) {
     const c = challengesFor({ ...g2, log }, x2);
-    if (c.n >= c.goal) log = add(log, { at, kind: "challenge", ref: c.id, key: `challenge:${x2}:${c.k}`, xp: 0, counts: true });
+    if (c.n >= c.goal)
+      log = add(log, { at, kind: "challenge", ref: c.id, key: `challenge:${x2}:${c.k}`, xp: 0, counts: true });
   }
-  for (const id2 of STAMP_IDS) if (!has("stamp:" + id2) && stampCount(log, id2) >= stamp(id2).goal) log = add(log, { at, kind: "stamp", ref: id2, key: "stamp:" + id2, xp: 0, counts: true });
+  for (const id2 of STAMP_IDS)
+    if (!has("stamp:" + id2) && stampCount(log, id2) >= stamp(id2).goal)
+      log = add(log, { at, kind: "stamp", ref: id2, key: "stamp:" + id2, xp: 0, counts: true });
   return { ...g2, log };
 }
 function news(a, b) {
   const fresh2 = b.log.slice(a.log.length), up = levelOf(measure(b.log));
   if (!fresh2.some((e) => e.counts)) return { moments: [] };
-  const moments = [...fresh2.filter((e) => e.kind === "stamp").map((e) => ({ kind: "stamp", id: e.ref })), ...up > levelOf(measure(a.log)) ? [{ kind: "level", level: up }] : [], ...fresh2.filter((e) => e.kind === "challenge").map((e) => ({ kind: "challenge", id: e.ref }))];
-  const got = new Set(live(b.log).filter((e) => e.kind === "stamp").map((e) => e.ref));
-  const near = [...STAMP_IDS.filter((id2) => !got.has(id2)).map((id2) => ({ kind: "stamp", id: id2, n: stampCount(b.log, id2), was: stampCount(a.log, id2), goal: stamp(id2).goal })), ...GROUPS.map((x2) => ({ now: challengesFor(b, x2), was: challengesFor(a, x2) })).filter((x2) => x2.now.k === x2.was.k).map(({ now: now2, was }) => ({ kind: "challenge", id: now2.id, n: now2.n, was: was.n, goal: now2.goal }))].filter((x2) => x2.n > x2.was && x2.n < x2.goal).map(({ was: _, ...x2 }) => x2).sort((x2, y) => y.n / y.goal - x2.n / x2.goal);
+  const moments = [
+    ...fresh2.filter((e) => e.kind === "stamp").map((e) => ({ kind: "stamp", id: e.ref })),
+    ...up > levelOf(measure(a.log)) ? [{ kind: "level", level: up }] : [],
+    ...fresh2.filter((e) => e.kind === "challenge").map((e) => ({ kind: "challenge", id: e.ref }))
+  ];
+  const got = new Set(
+    live(b.log).filter((e) => e.kind === "stamp").map((e) => e.ref)
+  );
+  const near = [
+    ...STAMP_IDS.filter((id2) => !got.has(id2)).map((id2) => ({
+      kind: "stamp",
+      id: id2,
+      n: stampCount(b.log, id2),
+      was: stampCount(a.log, id2),
+      goal: stamp(id2).goal
+    })),
+    ...GROUPS.map((x2) => ({ now: challengesFor(b, x2), was: challengesFor(a, x2) })).filter((x2) => x2.now.k === x2.was.k).map(({ now: now2, was }) => ({ kind: "challenge", id: now2.id, n: now2.n, was: was.n, goal: now2.goal }))
+  ].filter((x2) => x2.n > x2.was && x2.n < x2.goal).map(({ was: _, ...x2 }) => x2).sort((x2, y) => y.n / y.goal - x2.n / x2.goal);
   return { moments, moved: near[0] };
 }
-var swap = (g2, group) => ({ ...g2, skips: GROUPS.map((x2) => (g2.skips?.[x2] ?? 0) + Number(x2 === group)) });
+var swap = (g2, group) => ({
+  ...g2,
+  skips: GROUPS.map((x2) => (g2.skips?.[x2] ?? 0) + Number(x2 === group))
+});
 function record(g2, a) {
   const e = judge(g2.log, a);
-  if (e.why === "repeat" && a.kind !== "rec" && a.kind !== "visit") return { game: g2, xp: 0, counts: false, why: e.why, moments: [] };
+  if (e.why === "repeat" && a.kind !== "rec" && a.kind !== "visit")
+    return { game: g2, xp: 0, counts: false, why: e.why, moments: [] };
   const game = settle({ ...g2, log: add(g2.log, e) }, a.at);
   return { game, xp: total(game.log) - total(g2.log), counts: e.counts, why: e.why, ...news(g2, game) };
 }
@@ -17476,16 +18440,21 @@ function takeBack(g2, ref, at, by, mine = true) {
   const off = (e) => {
     log = add(log, { at, kind: "off", ref: e.ref, key: e.key, xp: -e.xp, counts: false, of: e.id });
   };
-  const hit = live(log).filter((e) => e.ref === ref && e.kind !== "challenge" && e.kind !== "stamp" && (!by || e.by === by));
+  const hit = live(log).filter(
+    (e) => e.ref === ref && e.kind !== "challenge" && e.kind !== "stamp" && (!by || e.by === by)
+  );
   hit.forEach(off);
   if (mine) {
     const been = findsOf(live(log)).map((f) => f.place);
-    for (const e of live(log).filter((x2) => x2.kind === "trail" && !x2.sig.split(" ").every((p3) => been.includes(p3)))) off(e);
+    for (const e of live(log).filter((x2) => x2.kind === "trail" && !x2.sig.split(" ").every((p3) => been.includes(p3))))
+      off(e);
     for (const x2 of GROUPS) {
       const e = live(log).findLast((y) => y.key.startsWith(`challenge:${x2}:`));
-      if (e && challengesFor({ ...g2, log: log.map((y) => y.id === e.id ? { ...y, key: "checking" } : y) }, x2).n < challengesFor({ ...g2, log: g2.log.slice(0, +e.id.slice(1)) }, x2).goal) off(e);
+      if (e && challengesFor({ ...g2, log: log.map((y) => y.id === e.id ? { ...y, key: "checking" } : y) }, x2).n < challengesFor({ ...g2, log: g2.log.slice(0, +e.id.slice(1)) }, x2).goal)
+        off(e);
     }
-    for (const e of live(log).filter((x2) => x2.kind === "stamp")) if (stampCount(log, e.ref) < stamp(e.ref).goal) off(e);
+    for (const e of live(log).filter((x2) => x2.kind === "stamp"))
+      if (stampCount(log, e.ref) < stamp(e.ref).goal) off(e);
   }
   return { ...g2, log };
 }
@@ -17495,13 +18464,19 @@ function putBack(g2, ref, at) {
   if (!last) return g2;
   for (const x2 of log.filter((e) => e.kind === "off" && e.at === last.at && !on.has(e.of))) {
     const e = log.find((y) => y.id === x2.of);
-    if (!live(log).some((y) => y.key === e.key && y.counts)) log = add(log, { at, kind: "on", ref: e.ref, key: e.key, xp: e.xp, counts: false, of: e.id });
+    if (!live(log).some((y) => y.key === e.key && y.counts))
+      log = add(log, { at, kind: "on", ref: e.ref, key: e.key, xp: e.xp, counts: false, of: e.id });
   }
   return { ...g2, log };
 }
 function read(g2) {
   const on = live(g2.log), m = measure(g2.log), level = levelOf(m), to = LEVELS[level], needs = to ? Object.entries(to.needs).map(([id2, goal]) => ({ id: id2, goal, n: Math.min(goal, m[id2]) })) : [], finds = findsOf(on);
-  const stamps = STAMP_IDS.map((id2) => ({ id: id2, goal: stamp(id2).goal, n: Math.min(stamp(id2).goal, stampCount(g2.log, id2)), at: on.find((e) => e.key === "stamp:" + id2)?.at })), left = stamps.filter((s) => !s.at);
+  const stamps = STAMP_IDS.map((id2) => ({
+    id: id2,
+    goal: stamp(id2).goal,
+    n: Math.min(stamp(id2).goal, stampCount(g2.log, id2)),
+    at: on.find((e) => e.key === "stamp:" + id2)?.at
+  })), left = stamps.filter((s) => !s.at);
   return {
     started: on.some((e) => e.counts),
     level,
@@ -17514,7 +18489,11 @@ function read(g2) {
     finds,
     challenges: GROUPS.map((x2) => challengesFor(g2, x2)),
     done: on.filter((e) => e.kind === "challenge").length,
-    impact: { people: m.people, visits: on.filter((e) => e.kind === "followed" && e.counts).length, calls: on.filter((e) => e.kind === "endorsed" && e.counts).length }
+    impact: {
+      people: m.people,
+      visits: on.filter((e) => e.kind === "followed" && e.counts).length,
+      calls: on.filter((e) => e.kind === "endorsed" && e.counts).length
+    }
   };
 }
 function audit(log) {
@@ -17522,8 +18501,10 @@ function audit(log) {
   keys.filter((k, i) => keys.indexOf(k) !== i).forEach((k) => bad.push("rewarded twice: " + k));
   log.forEach((e, i) => {
     if (e.id !== "e" + i) bad.push("out of order: " + e.id);
-    if (e.of && !log.slice(0, i).some((x2) => x2.id === e.of && Math.abs(x2.xp) === Math.abs(e.xp))) bad.push("takes back something else: " + e.id);
-    if (e.kind !== "off" && (e.xp < 0 || e.xp > 0 && !e.counts && e.kind !== "on")) bad.push("XP without a reason: " + e.id);
+    if (e.of && !log.slice(0, i).some((x2) => x2.id === e.of && Math.abs(x2.xp) === Math.abs(e.xp)))
+      bad.push("takes back something else: " + e.id);
+    if (e.kind !== "off" && (e.xp < 0 || e.xp > 0 && !e.counts && e.kind !== "on"))
+      bad.push("XP without a reason: " + e.id);
   });
   on.forEach((e) => byDay.set(dayOf(e.at), (byDay.get(dayOf(e.at)) ?? 0) + e.xp));
   byDay.forEach((n, d) => n > DAY_LIMIT && bad.push(`over the daily limit on day ${d}`));
@@ -17538,7 +18519,8 @@ function step(g2, a, lists, me = "you") {
   const been = findsOf(live(r2.game.log)).map((f) => f.place);
   for (const l of lists) {
     const places = l.items.map((i) => i.place);
-    if (l.by === me || places.length < ENOUGH.listPlaces || !places.includes(a.place) || !places.every((p3) => been.includes(p3))) continue;
+    if (l.by === me || places.length < ENOUGH.listPlaces || !places.includes(a.place) || !places.every((p3) => been.includes(p3)))
+      continue;
     const t = record(r2.game, { kind: "trail", ref: l.id, at: a.at, places, own: false });
     r2 = { ...r2, game: t.game, moments: [...r2.moments, ...t.moments], moved: t.moved ?? r2.moved };
   }
@@ -17557,26 +18539,52 @@ var Refused = class extends Error {
 };
 var iso = (at) => new Date(at).toISOString();
 async function load(q, person) {
-  const rows = await q("select n, at, kind, ref, key, xp, counts, reverses, detail from xp_events where person = $1 order by n", [person]);
+  const rows = await q(
+    "select n, at, kind, ref, key, xp, counts, reverses, detail from xp_events where person = $1 order by n",
+    [person]
+  );
   const [p3] = await q("select skips from people where id = $1", [person]);
-  return { user: person, v: 2, skips: p3?.skips, log: rows.map((r2) => ({ ...r2.detail, id: "e" + r2.n, at: r2.at.getTime(), kind: r2.kind, ref: r2.ref, key: r2.key, xp: r2.xp, counts: r2.counts, ...r2.reverses === null ? {} : { of: "e" + r2.reverses } })) };
+  return {
+    user: person,
+    v: 2,
+    skips: p3?.skips,
+    log: rows.map((r2) => ({
+      ...r2.detail,
+      id: "e" + r2.n,
+      at: r2.at.getTime(),
+      kind: r2.kind,
+      ref: r2.ref,
+      key: r2.key,
+      xp: r2.xp,
+      counts: r2.counts,
+      ...r2.reverses === null ? {} : { of: "e" + r2.reverses }
+    }))
+  };
 }
 async function store(q, before, after) {
   for (const e of after.log.slice(before.log.length)) {
     const { id: id2, at, kind, ref, key: key2, xp, counts, of: of2, ...detail } = e, n = +id2.slice(1), back = of2 ? +of2.slice(1) : null;
-    await q("insert into xp_events (person, n, at, kind, ref, key, xp, counts, reverses, detail) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)", [after.user, n, iso(at), kind, ref, key2, xp, counts, back, JSON.stringify(detail)]);
+    await q(
+      "insert into xp_events (person, n, at, kind, ref, key, xp, counts, reverses, detail) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)",
+      [after.user, n, iso(at), kind, ref, key2, xp, counts, back, JSON.stringify(detail)]
+    );
     if (kind === "off") await q("delete from xp_claims where person = $1 and n = $2", [after.user, back]);
     else if (counts || kind === "on") {
-      if (kind !== "on" || after.log[back].counts) await q("insert into xp_claims (person, key, n) values ($1,$2,$3)", [after.user, key2, back ?? n]);
+      if (kind !== "on" || after.log[back].counts)
+        await q("insert into xp_claims (person, key, n) values ($1,$2,$3)", [after.user, key2, back ?? n]);
     }
   }
-  if (after.log.length > before.log.length) await q("update people set level = $2 where id = $1", [after.user, levelOf(measure(after.log))]);
+  if (after.log.length > before.log.length)
+    await q("update people set level = $2 where id = $1", [after.user, levelOf(measure(after.log))]);
 }
 var lock = async (q, ...people) => {
   for (const p3 of [...new Set(people)].sort()) await q("select pg_advisory_xact_lock(hashtextextended($1, 0))", [p3]);
 };
 async function act(q, person, a) {
-  const lists = a.kind === "visit" || a.kind === "rec" ? await q("select id, author as by, items from lists where author <> $1 and removed_at is null and items @> $2::jsonb order by at desc limit 200", [person, JSON.stringify([{ place: a.place }])]) : [];
+  const lists = a.kind === "visit" || a.kind === "rec" ? await q(
+    "select id, author as by, items from lists where author <> $1 and removed_at is null and items @> $2::jsonb order by at desc limit 200",
+    [person, JSON.stringify([{ place: a.place }])]
+  ) : [];
   const g2 = await load(q, person), r2 = step(g2, a, lists, person);
   await store(q, g2, r2.game);
   return r2;
@@ -17586,16 +18594,28 @@ var one = async (rows, code) => {
   if (!r2) throw new Refused(404, code);
   return r2;
 };
-var placeOf = (q, id2) => one(q("select id, area, cats from places where id = $1", [id2]), "no_such_place");
+var placeOf = (q, id2) => one(
+  q("select id, area, cats from places where id = $1", [id2]),
+  "no_such_place"
+);
 var photoOf = async (q, me, id2) => {
   if (!id2) return;
-  const p3 = await one(q("select p.sha256, exists (select 1 from photos o where o.sha256 = p.sha256 and o.author <> p.author) as seen from photos p where p.id = $1 and p.author = $2", [id2, me]), "no_such_photo");
+  const p3 = await one(
+    q(
+      "select p.sha256, exists (select 1 from photos o where o.sha256 = p.sha256 and o.author <> p.author) as seen from photos p where p.id = $1 and p.author = $2",
+      [id2, me]
+    ),
+    "no_such_photo"
+  );
   return p3.seen ? void 0 : p3.sha256;
 };
 var reply = ({ counts, why, moments, moved }) => ({ counts, why, moments, moved });
 var counted = (g2) => live(g2.log).filter((e) => e.counts).length;
 var knownBy = async (q, me, place) => {
-  const [r2] = await q("select count(distinct r.author)::int + coalesce(sum((select count(*) from endorsements e where e.rec = r.id and e.person <> $1)), 0)::int as n, count(*)::int as tips from recs r where r.place = $2 and r.author <> $1 and r.removed_at is null", [me, place]);
+  const [r2] = await q(
+    "select count(distinct r.author)::int + coalesce(sum((select count(*) from endorsements e where e.rec = r.id and e.person <> $1)), 0)::int as n, count(*)::int as tips from recs r where r.place = $2 and r.author <> $1 and r.removed_at is null",
+    [me, place]
+  );
   return { knownBy: r2.n + mentions(place).length, tip: r2.tips > 0 };
 };
 var SAME_TASTE = (a, b) => `(select count(*) from jsonb_array_elements_text(${a}.eats->'likes') x where x in (select jsonb_array_elements_text(${b}.eats->'likes'))) >= 2`;
@@ -17604,76 +18624,212 @@ function service(db, now2 = Date.now) {
   return {
     recommend: (me, b) => db.tx(async (q) => {
       await lock(q, me);
-      const p3 = await placeOf(q, b.place), ask = b.ask ? await one(q("select author from asks where id = $1 and removed_at is null", [b.ask]), "no_such_question") : void 0;
+      const p3 = await placeOf(q, b.place), ask = b.ask ? await one(
+        q("select author from asks where id = $1 and removed_at is null", [b.ask]),
+        "no_such_question"
+      ) : void 0;
       const { knownBy: known2 } = await knownBy(q, me, p3.id);
       await photoOf(q, me, b.photo);
-      const made = await q("insert into recs (id, author, place, been, body, link, ask, at, tags, photo) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) on conflict (id) do nothing returning id", [b.id, me, p3.id, b.been, b.text.trim(), b.link ?? null, b.ask ?? null, iso(now2()), b.tags ?? [], b.photo ?? null]);
+      const made = await q(
+        "insert into recs (id, author, place, been, body, link, ask, at, tags, photo) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) on conflict (id) do nothing returning id",
+        [
+          b.id,
+          me,
+          p3.id,
+          b.been,
+          b.text.trim(),
+          b.link ?? null,
+          b.ask ?? null,
+          iso(now2()),
+          b.tags ?? [],
+          b.photo ?? null
+        ]
+      );
       if (!made.length) return again;
-      return reply(await act(q, me, { kind: "rec", ref: b.id, at: now2(), place: p3.id, area: p3.area, cats: p3.cats, text: b.text, been: b.been, sourced: !!b.link, knownBy: known2, ask: ask && ask.author !== me ? b.ask : void 0 }));
+      return reply(
+        await act(q, me, {
+          kind: "rec",
+          ref: b.id,
+          at: now2(),
+          place: p3.id,
+          area: p3.area,
+          cats: p3.cats,
+          text: b.text,
+          been: b.been,
+          sourced: !!b.link,
+          knownBy: known2,
+          ask: ask && ask.author !== me ? b.ask : void 0
+        })
+      );
     }),
     collect: (me, b) => db.tx(async (q) => {
       await lock(q, me);
       await photoOf(q, me, b.photo);
       const ids = b.items.map((i) => i.place), real = await q("select id from places where id = any($1)", [ids]);
       if (real.length !== new Set(ids).size) throw new Refused(404, "no_such_place");
-      const made = await q("insert into lists (id, author, title, body, items, photo, at) values ($1,$2,$3,$4,$5,$6,$7) on conflict (id) do update set title = excluded.title, body = excluded.body, items = excluded.items, photo = excluded.photo, at = excluded.at where lists.author = excluded.author and lists.removed_at is null returning id", [b.id, me, b.title.trim(), (b.desc ?? "").trim(), JSON.stringify(b.items), b.photo ?? null, iso(now2())]);
+      const made = await q(
+        "insert into lists (id, author, title, body, items, photo, at) values ($1,$2,$3,$4,$5,$6,$7) on conflict (id) do update set title = excluded.title, body = excluded.body, items = excluded.items, photo = excluded.photo, at = excluded.at where lists.author = excluded.author and lists.removed_at is null returning id",
+        [b.id, me, b.title.trim(), (b.desc ?? "").trim(), JSON.stringify(b.items), b.photo ?? null, iso(now2())]
+      );
       if (!made.length) throw new Refused(403, "not_yours");
       return reply(await act(q, me, { kind: "list", ref: b.id, at: now2(), places: ids }));
     }),
     visit: (me, b) => db.tx(async (q) => {
-      const p3 = await placeOf(q, b.place), tip = b.tip ? (await q("select author from recs where id = $1 and place = $2 and removed_at is null", [b.tip, p3.id]))[0] : void 0;
+      const p3 = await placeOf(q, b.place), tip = b.tip ? (await q(
+        "select author from recs where id = $1 and place = $2 and removed_at is null",
+        [b.tip, p3.id]
+      ))[0] : void 0;
       await lock(q, me, ...tip ? [tip.author] : []);
       const photo = await photoOf(q, me, b.photo);
-      const made = await q("insert into visits (id, author, place, verdict, body, photo, tip, at) values ($1,$2,$3,$4,$5,$6,$7,$8) on conflict (id) do nothing returning id", [b.id, me, p3.id, b.verdict, (b.text ?? "").trim(), b.photo ?? null, tip ? b.tip : null, iso(now2())]);
+      const made = await q(
+        "insert into visits (id, author, place, verdict, body, photo, tip, at) values ($1,$2,$3,$4,$5,$6,$7,$8) on conflict (id) do nothing returning id",
+        [b.id, me, p3.id, b.verdict, (b.text ?? "").trim(), b.photo ?? null, tip ? b.tip : null, iso(now2())]
+      );
       if (!made.length) return again;
-      const r2 = await act(q, me, { kind: "visit", ref: b.id, at: now2(), place: p3.id, area: p3.area, cats: p3.cats, text: b.text ?? "", photo, ...await knownBy(q, me, p3.id) });
-      if (tip) await act(q, tip.author, { kind: "followed", ref: b.id, at: now2(), by: me, self: tip.author === me, rec: b.tip });
+      const r2 = await act(q, me, {
+        kind: "visit",
+        ref: b.id,
+        at: now2(),
+        place: p3.id,
+        area: p3.area,
+        cats: p3.cats,
+        text: b.text ?? "",
+        photo,
+        ...await knownBy(q, me, p3.id)
+      });
+      if (tip)
+        await act(q, tip.author, {
+          kind: "followed",
+          ref: b.id,
+          at: now2(),
+          by: me,
+          self: tip.author === me,
+          rec: b.tip
+        });
       return reply(r2);
     }),
     save: (me, b) => db.tx(async (q) => {
       await lock(q, me);
-      const p3 = b.kind === "place" ? await placeOf(q, b.ref) : (await one(q(`select 1 from ${b.kind}s where id::text = $1 and removed_at is null`, [b.ref]), "no_such_post"), void 0);
-      const made = await q("insert into saves (person, kind, ref, via, at) values ($1,$2,$3,$4,$5) on conflict do nothing returning ref", [me, b.kind, b.ref, b.via ?? null, iso(now2())]);
+      const p3 = b.kind === "place" ? await placeOf(q, b.ref) : (await one(
+        q(`select 1 from ${b.kind}s where id::text = $1 and removed_at is null`, [b.ref]),
+        "no_such_post"
+      ), void 0);
+      const made = await q(
+        "insert into saves (person, kind, ref, via, at) values ($1,$2,$3,$4,$5) on conflict do nothing returning ref",
+        [me, b.kind, b.ref, b.via ?? null, iso(now2())]
+      );
       if (!made.length || !p3) return again;
-      const [tip] = await q(`select count(*) > 0 as yes, coalesce(bool_or(($3::text is null or r.id::text = $3) and ${SAME_TASTE("w", "m")}), false) as near from recs r join people w on w.id = r.author join people m on m.id = $2 where r.place = $1 and r.author <> $2 and r.removed_at is null`, [p3.id, me, b.via ?? null]);
-      return reply(await act(q, me, { kind: "save", ref: p3.id, at: now2(), place: p3.id, area: p3.area, cats: p3.cats, tip: tip.yes, near: tip.near }));
+      const [tip] = await q(
+        `select count(*) > 0 as yes, coalesce(bool_or(($3::text is null or r.id::text = $3) and ${SAME_TASTE("w", "m")}), false) as near from recs r join people w on w.id = r.author join people m on m.id = $2 where r.place = $1 and r.author <> $2 and r.removed_at is null`,
+        [p3.id, me, b.via ?? null]
+      );
+      return reply(
+        await act(q, me, {
+          kind: "save",
+          ref: p3.id,
+          at: now2(),
+          place: p3.id,
+          area: p3.area,
+          cats: p3.cats,
+          tip: tip.yes,
+          near: tip.near
+        })
+      );
     }),
     unsave: (me, kind, ref) => db.q("delete from saves where person = $1 and kind = $2 and ref = $3", [me, kind, ref]).then(() => ({ ok: true })),
     comment: (me, b) => db.tx(async (q) => {
       await lock(q, me);
-      const owner = (await q("select author from asks where id = $1 and removed_at is null union all select author from recs where id = $1 and removed_at is null union all select author from lists where id = $1 and removed_at is null", [b.about]))[0];
+      const owner = (await q(
+        "select author from asks where id = $1 and removed_at is null union all select author from recs where id = $1 and removed_at is null union all select author from lists where id = $1 and removed_at is null",
+        [b.about]
+      ))[0];
       if (!owner) throw new Refused(404, "no_such_post");
-      const [others] = await q("select exists (select 1 from comments where about = $1 and author <> $2) as yes", [b.about, me]);
-      const made = await q("insert into comments (id, author, about, body, at, parent) select $1,$2,$3,$4,$5,(select id from comments where id = $6 and about = $3) on conflict (id) do nothing returning id", [b.id, me, b.about, b.text.trim(), iso(now2()), b.parent ?? null]);
+      const [others] = await q(
+        "select exists (select 1 from comments where about = $1 and author <> $2) as yes",
+        [b.about, me]
+      );
+      const made = await q(
+        "insert into comments (id, author, about, body, at, parent) select $1,$2,$3,$4,$5,(select id from comments where id = $6 and about = $3) on conflict (id) do nothing returning id",
+        [b.id, me, b.about, b.text.trim(), iso(now2()), b.parent ?? null]
+      );
       if (!made.length) return again;
-      return reply(await act(q, me, { kind: "comment", ref: b.id, on: b.about, at: now2(), text: b.text, alone: owner.author === me && !others.yes }));
+      return reply(
+        await act(q, me, {
+          kind: "comment",
+          ref: b.id,
+          on: b.about,
+          at: now2(),
+          text: b.text,
+          alone: owner.author === me && !others.yes
+        })
+      );
     }),
     /** It counts for the person who wrote the tip. */
     endorse: (me, rec) => db.tx(async (q) => {
-      const r2 = await one(q("select author from recs where id = $1 and removed_at is null", [rec]), "no_such_tip");
+      const r2 = await one(
+        q("select author from recs where id = $1 and removed_at is null", [rec]),
+        "no_such_tip"
+      );
       if (r2.author === me) throw new Refused(409, "own_tip");
       await lock(q, me, r2.author);
-      const made = await q("insert into endorsements (rec, person, at) values ($1,$2,$3) on conflict do nothing returning rec", [rec, me, iso(now2())]);
+      const made = await q(
+        "insert into endorsements (rec, person, at) values ($1,$2,$3) on conflict do nothing returning rec",
+        [rec, me, iso(now2())]
+      );
       if (!made.length) return { ok: true, repeat: true };
-      const [t] = await q(`select extract(epoch from ($3::timestamptz - p.created_at)) / 86400 as days, (select count(*)::int from endorsements e join recs x on x.id = e.rec where e.person = $2 and x.author = $1 and e.at > $3::timestamptz - interval '30 days') as traded from people p where p.id = $1`, [me, r2.author, iso(now2())]);
-      await act(q, r2.author, { kind: "endorsed", ref: rec, at: now2(), by: me, self: false, accountDays: Number(t.days), traded: t.traded });
+      const [t] = await q(
+        `select extract(epoch from ($3::timestamptz - p.created_at)) / 86400 as days, (select count(*)::int from endorsements e join recs x on x.id = e.rec where e.person = $2 and x.author = $1 and e.at > $3::timestamptz - interval '30 days') as traded from people p where p.id = $1`,
+        [me, r2.author, iso(now2())]
+      );
+      await act(q, r2.author, {
+        kind: "endorsed",
+        ref: rec,
+        at: now2(),
+        by: me,
+        self: false,
+        accountDays: Number(t.days),
+        traded: t.traded
+      });
       return { ok: true };
     }),
     /** The same for a comment. */
     thank: (me, comment) => db.tx(async (q) => {
-      const c = await one(q("select author from comments where id = $1 and removed_at is null", [comment]), "no_such_post");
+      const c = await one(
+        q("select author from comments where id = $1 and removed_at is null", [comment]),
+        "no_such_post"
+      );
       if (c.author === me) throw new Refused(409, "own_comment");
       await lock(q, me, c.author);
-      const made = await q("insert into comment_thanks (comment, person, at) values ($1,$2,$3) on conflict do nothing returning comment", [comment, me, iso(now2())]);
+      const made = await q(
+        "insert into comment_thanks (comment, person, at) values ($1,$2,$3) on conflict do nothing returning comment",
+        [comment, me, iso(now2())]
+      );
       if (!made.length) return { ok: true, repeat: true };
-      const [t] = await q(`select extract(epoch from ($3::timestamptz - p.created_at)) / 86400 as days, (select count(*)::int from comment_thanks e join comments x on x.id = e.comment where e.person = $2 and x.author = $1 and e.at > $3::timestamptz - interval '30 days') as traded from people p where p.id = $1`, [me, c.author, iso(now2())]);
-      await act(q, c.author, { kind: "thanked", ref: comment, at: now2(), by: me, self: false, accountDays: Number(t.days), traded: t.traded });
+      const [t] = await q(
+        `select extract(epoch from ($3::timestamptz - p.created_at)) / 86400 as days, (select count(*)::int from comment_thanks e join comments x on x.id = e.comment where e.person = $2 and x.author = $1 and e.at > $3::timestamptz - interval '30 days') as traded from people p where p.id = $1`,
+        [me, c.author, iso(now2())]
+      );
+      await act(q, c.author, {
+        kind: "thanked",
+        ref: comment,
+        at: now2(),
+        by: me,
+        self: false,
+        accountDays: Number(t.days),
+        traded: t.traded
+      });
       return { ok: true };
     }),
     unthank: (me, comment) => db.tx(async (q) => {
-      const c = await one(q("select author from comments where id = $1", [comment]), "no_such_post");
+      const c = await one(
+        q("select author from comments where id = $1", [comment]),
+        "no_such_post"
+      );
       await lock(q, me, c.author);
-      const gone = await q("delete from comment_thanks where comment = $1 and person = $2 returning comment", [comment, me]);
+      const gone = await q("delete from comment_thanks where comment = $1 and person = $2 returning comment", [
+        comment,
+        me
+      ]);
       if (gone.length) {
         const g2 = await load(q, c.author);
         await store(q, g2, takeBack(g2, comment, now2(), me, false));
@@ -17692,11 +18848,20 @@ function service(db, now2 = Date.now) {
     }),
     /** Yours to delete and restore. An admin can delete anyone's, and what it counted towards goes with it. */
     remove: (me, kind, id2, back = false, admin = false) => db.tx(async (q) => {
-      const [post] = await q(`select author from ${kind} where id = $1 and removed_at is ${back ? "not null" : "null"}`, [id2]);
+      const [post] = await q(
+        `select author from ${kind} where id = $1 and removed_at is ${back ? "not null" : "null"}`,
+        [id2]
+      );
       if (!post || post.author !== me && !admin) throw new Refused(404, "no_such_post");
-      const tip = kind === "visits" ? (await q("select r.author from visits v join recs r on r.id = v.tip where v.id = $1", [id2]))[0]?.author : void 0, all = /* @__PURE__ */ new Set([post.author, ...tip ? [tip] : []]);
+      const tip = kind === "visits" ? (await q(
+        "select r.author from visits v join recs r on r.id = v.tip where v.id = $1",
+        [id2]
+      ))[0]?.author : void 0, all = /* @__PURE__ */ new Set([post.author, ...tip ? [tip] : []]);
       await lock(q, ...all);
-      const hit = await q(`update ${kind} set removed_at = $2 where id = $1 and removed_at is ${back ? "not null" : "null"} returning id`, [id2, back ? null : iso(now2())]);
+      const hit = await q(
+        `update ${kind} set removed_at = $2 where id = $1 and removed_at is ${back ? "not null" : "null"} returning id`,
+        [id2, back ? null : iso(now2())]
+      );
       if (!hit.length) throw new Refused(404, "no_such_post");
       if (admin) await q("update reports set closed_at = $2 where ref = $1 and closed_at is null", [id2, iso(now2())]);
       let lost = 0;
@@ -17715,34 +18880,76 @@ function service(db, now2 = Date.now) {
     }),
     ask: (me, b) => db.tx(async (q) => {
       await photoOf(q, me, b.photo);
-      await q("insert into asks (id, author, title, body, area, cat, budget, photo, at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9) on conflict (id) do nothing", [b.id, me, b.title.trim(), (b.body ?? "").trim(), b.area ?? null, b.cat ?? null, b.budget ?? null, b.photo ?? null, iso(now2())]);
+      await q(
+        "insert into asks (id, author, title, body, area, cat, budget, photo, at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9) on conflict (id) do nothing",
+        [
+          b.id,
+          me,
+          b.title.trim(),
+          (b.body ?? "").trim(),
+          b.area ?? null,
+          b.cat ?? null,
+          b.budget ?? null,
+          b.photo ?? null,
+          iso(now2())
+        ]
+      );
       return again;
     }),
     addPlace: async (me, b) => {
-      const [n] = await db.q("select count(*)::int as n from places where added_by = $1 and at > $2", [me, iso(now2() - 864e5)]);
+      const [n] = await db.q("select count(*)::int as n from places where added_by = $1 and at > $2", [
+        me,
+        iso(now2() - 864e5)
+      ]);
       if (n.n >= 10) throw new Refused(429, "enough_places");
-      await db.q("insert into places (id, name, area, cats, added_by, at) values ($1,$2,$3,$4,$5,$6) on conflict (id) do nothing", [b.id, b.name.trim(), b.area, b.cat ? [b.cat] : [], me, iso(now2())]);
+      await db.q(
+        "insert into places (id, name, area, cats, added_by, at) values ($1,$2,$3,$4,$5,$6) on conflict (id) do nothing",
+        [b.id, b.name.trim(), b.area, b.cat ? [b.cat] : [], me, iso(now2())]
+      );
       return { ok: true };
     },
     photo: async (me, bytes) => {
       if (bytes.length > 6e5) throw new Refused(413, "too_big");
       if (bytes[0] !== 255 || bytes[1] !== 216 || bytes[2] !== 255) throw new Refused(415, "not_a_jpeg");
-      const [n] = await db.q("select count(*)::int as n from photos where author = $1 and at > $2", [me, iso(now2() - 864e5)]);
+      const [n] = await db.q("select count(*)::int as n from photos where author = $1 and at > $2", [
+        me,
+        iso(now2() - 864e5)
+      ]);
       if (n.n >= 30) throw new Refused(429, "enough_photos");
       const id2 = randomUUID();
-      await db.q("insert into photos (id, author, sha256, bytes, at) values ($1,$2,$3,$4,$5)", [id2, me, createHash("sha256").update(bytes).digest("hex"), Buffer.from(bytes), iso(now2())]);
+      await db.q("insert into photos (id, author, sha256, bytes, at) values ($1,$2,$3,$4,$5)", [
+        id2,
+        me,
+        createHash("sha256").update(bytes).digest("hex"),
+        Buffer.from(bytes),
+        iso(now2())
+      ]);
       return { id: id2 };
     },
     seePhoto: async (id2) => (await one(db.q("select bytes from photos where id = $1", [id2]), "no_such_photo")).bytes,
     follow: async (me, who, on) => {
       if (me === who) throw new Refused(409, "yourself");
-      await db.q(on ? "insert into follows (person, who, at) select $1, id, $3 from people where id = $2 on conflict do nothing" : "delete from follows where person = $1 and who = $2", on ? [me, who, iso(now2())] : [me, who]);
+      await db.q(
+        on ? "insert into follows (person, who, at) select $1, id, $3 from people where id = $2 on conflict do nothing" : "delete from follows where person = $1 and who = $2",
+        on ? [me, who, iso(now2())] : [me, who]
+      );
       return { ok: true };
     },
     /** Everything about you that you can change. */
     update: async (me, p3) => {
-      await db.q("update people set name = $2, taste = $3, areas = $4, look = $5, eats = $6 where id = $1", [me, p3.name, p3.taste, p3.areas, JSON.stringify(p3.look ?? null), JSON.stringify(p3.eats ?? null)]);
-      for (const w of p3.follow ?? []) await db.q("insert into follows (person, who, at) select $1, id, $3 from people where id = $2 and id <> $1 on conflict do nothing", [me, w, iso(now2())]);
+      await db.q("update people set name = $2, taste = $3, areas = $4, look = $5, eats = $6 where id = $1", [
+        me,
+        p3.name,
+        p3.taste,
+        p3.areas,
+        JSON.stringify(p3.look ?? null),
+        JSON.stringify(p3.eats ?? null)
+      ]);
+      for (const w of p3.follow ?? [])
+        await db.q(
+          "insert into follows (person, who, at) select $1, id, $3 from people where id = $2 and id <> $1 on conflict do nothing",
+          [me, w, iso(now2())]
+        );
       return { ok: true };
     },
     /** The person and everything they posted, gone for good. What they did for others still counts. */
@@ -17753,18 +18960,29 @@ function service(db, now2 = Date.now) {
       return { ok: true };
     }),
     report: async (me, b) => {
-      await one(db.q(`select 1 from ${b.kind} where id = $1 and removed_at is null and author <> $2`, [b.ref, me]), "no_such_post");
-      await db.q("insert into reports (reporter, kind, ref, reason, at) values ($1,$2,$3,$4,$5) on conflict do nothing", [me, b.kind, b.ref, b.reason, iso(now2())]);
+      await one(
+        db.q(`select 1 from ${b.kind} where id = $1 and removed_at is null and author <> $2`, [b.ref, me]),
+        "no_such_post"
+      );
+      await db.q(
+        "insert into reports (reporter, kind, ref, reason, at) values ($1,$2,$3,$4,$5) on conflict do nothing",
+        [me, b.kind, b.ref, b.reason, iso(now2())]
+      );
       return { ok: true };
     },
-    reports: () => db.q(`select r.kind, r.ref, count(*)::int as n, array_agg(distinct r.reason) as reasons, max(coalesce(a.title, c.body, l.title, v.body, m.body)) as text, max(p.name) as who from reports r left join asks a on a.id = r.ref left join recs c on c.id = r.ref left join lists l on l.id = r.ref left join visits v on v.id = r.ref left join comments m on m.id = r.ref left join people p on p.id = coalesce(a.author, c.author, l.author, v.author, m.author) where r.closed_at is null group by r.kind, r.ref order by n desc limit 50`),
+    reports: () => db.q(
+      `select r.kind, r.ref, count(*)::int as n, array_agg(distinct r.reason) as reasons, max(coalesce(a.title, c.body, l.title, v.body, m.body)) as text, max(p.name) as who from reports r left join asks a on a.id = r.ref left join recs c on c.id = r.ref left join lists l on l.id = r.ref left join visits v on v.id = r.ref left join comments m on m.id = r.ref left join people p on p.id = coalesce(a.author, c.author, l.author, v.author, m.author) where r.closed_at is null group by r.kind, r.ref order by n desc limit 50`
+    ),
     keepPost: async (ref) => {
       await db.q("update reports set closed_at = $2 where ref = $1 and closed_at is null", [ref, iso(now2())]);
       return { ok: true };
     },
     /** Counts one more change this minute, wherever the request landed. */
     tap: async (me, most) => {
-      const [t] = await db.q("insert into taps (person, minute, n) values ($1, date_trunc('minute', $2::timestamptz), 1) on conflict (person, minute) do update set n = taps.n + 1 returning n", [me, (/* @__PURE__ */ new Date()).toISOString()]);
+      const [t] = await db.q(
+        "insert into taps (person, minute, n) values ($1, date_trunc('minute', $2::timestamptz), 1) on conflict (person, minute) do update set n = taps.n + 1 returning n",
+        [me, (/* @__PURE__ */ new Date()).toISOString()]
+      );
       if (t.n > most) throw new Refused(429, "slow_down");
       if (t.n === 1) await db.q("delete from taps where person = $1 and minute < now() - interval '1 hour'", [me]);
     },
@@ -17785,15 +19003,20 @@ var known = (id2) => {
 };
 function inMemory() {
   const ids = /* @__PURE__ */ new Map(), used = /* @__PURE__ */ new Map();
-  return { find: async (p3) => known(p3), id: async (p3) => ids.get(p3), keep: async (p3, id2) => {
-    if (id2) ids.set(p3, id2);
-    else ids.delete(p3);
-  }, count: async (m, most) => {
-    const n = used.get(m) ?? 0;
-    if (n >= most) return false;
-    used.set(m, n + 1);
-    return true;
-  } };
+  return {
+    find: async (p3) => known(p3),
+    id: async (p3) => ids.get(p3),
+    keep: async (p3, id2) => {
+      if (id2) ids.set(p3, id2);
+      else ids.delete(p3);
+    },
+    count: async (m, most) => {
+      const n = used.get(m) ?? 0;
+      if (n >= most) return false;
+      used.set(m, n + 1);
+      return true;
+    }
+  };
 }
 function inDb(db) {
   return {
@@ -17803,12 +19026,22 @@ function inDb(db) {
       const [r2] = await db.q("select name, area from places where id = $1", [p3]);
       return r2 && { name: r2.name, spot: r2.area, aka: [] };
     },
-    id: async (p3) => (await db.q("select google from google_ids where place = $1 and at > now() - interval '11 months'", [p3]))[0]?.google,
+    id: async (p3) => (await db.q(
+      "select google from google_ids where place = $1 and at > now() - interval '11 months'",
+      [p3]
+    ))[0]?.google,
     keep: async (p3, id2) => {
-      if (id2) await db.q("insert into google_ids (place, google) values ($1,$2) on conflict (place) do update set google = excluded.google, at = now()", [p3, id2]);
+      if (id2)
+        await db.q(
+          "insert into google_ids (place, google) values ($1,$2) on conflict (place) do update set google = excluded.google, at = now()",
+          [p3, id2]
+        );
       else await db.q("delete from google_ids where place = $1", [p3]);
     },
-    count: async (m, most) => (await db.q("insert into google_use (month, n) select $1, 1 where $2 > 0 on conflict (month) do update set n = google_use.n + 1 where google_use.n < $2 returning n", [m, most])).length > 0
+    count: async (m, most) => (await db.q(
+      "insert into google_use (month, n) select $1, 1 where $2 > 0 on conflict (month) do update set n = google_use.n + 1 where google_use.n < $2 returning n",
+      [m, most]
+    )).length > 0
   };
 }
 var https = (u) => u?.startsWith("//") ? "https:" + u : u?.startsWith("https://") ? u : void 0;
@@ -17817,7 +19050,16 @@ function google(key2, store2, { most = 900, get = fetch, now: now2 = Date.now } 
   async function ask(path, mask, body) {
     let r2;
     try {
-      r2 = await get("https://places.googleapis.com/v1/" + path, { method: body ? "POST" : "GET", headers: { "x-goog-api-key": key2, ...mask ? { "x-goog-fieldmask": mask } : {}, "content-type": "application/json" }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(8e3) });
+      r2 = await get("https://places.googleapis.com/v1/" + path, {
+        method: body ? "POST" : "GET",
+        headers: {
+          "x-goog-api-key": key2,
+          ...mask ? { "x-goog-fieldmask": mask } : {},
+          "content-type": "application/json"
+        },
+        body: body && JSON.stringify(body),
+        signal: AbortSignal.timeout(8e3)
+      });
     } catch {
       throw new Refused(502, "google_quiet");
     }
@@ -17831,10 +19073,16 @@ function google(key2, store2, { most = 900, get = fetch, now: now2 = Date.now } 
     if ((nowhere.get(place) ?? 0) > now2()) throw new Refused(404, "no_photos");
     const p3 = await store2.find(place);
     if (!p3) throw new Refused(404, "no_such_place");
-    const { places = [] } = await ask("places:searchText", "places.id,places.displayName,places.location", { textQuery: `${p3.name}, ${p3.spot}, Bengaluru`, regionCode: "IN", pageSize: 5 });
+    const { places = [] } = await ask(
+      "places:searchText",
+      "places.id,places.displayName,places.location",
+      { textQuery: `${p3.name}, ${p3.spot}, Bengaluru`, regionCode: "IN", pageSize: 5 }
+    );
     const names = [p3.name, ...p3.aka].map(norm).filter((n) => n.length > 2), fits = (f) => {
       const n = norm(f.displayName?.text ?? "");
-      return !!n && names.some((x2) => ` ${n} `.includes(` ${x2} `) || x2.startsWith(n + " ") || n.replaceAll(" ", "").startsWith(x2.replaceAll(" ", "")));
+      return !!n && names.some(
+        (x2) => ` ${n} `.includes(` ${x2} `) || x2.startsWith(n + " ") || n.replaceAll(" ", "").startsWith(x2.replaceAll(" ", ""))
+      );
     };
     const near = (f) => {
       if (!f.location) return false;
@@ -17854,6 +19102,7 @@ function google(key2, store2, { most = 900, get = fetch, now: now2 = Date.now } 
     id2 ??= await match(place);
     let photos;
     try {
+      ;
       ({ photos } = await ask("places/" + encodeURIComponent(id2), "photos"));
     } catch (e) {
       if (fresh2 || e.message !== "google_moved") throw e;
@@ -17865,17 +19114,36 @@ function google(key2, store2, { most = 900, get = fetch, now: now2 = Date.now } 
     if (!p3) throw new Refused(404, "no_photos");
     if (!/^places\/[\w-]+\/photos\/[\w-]+$/.test(p3.name)) throw new Refused(502, "google_quiet");
     if (!await store2.count(new Date(now2()).toISOString().slice(0, 7), most)) throw new Refused(429, "photos_over");
-    const { photoUri } = await ask(p3.name + "/media?maxWidthPx=1400&maxHeightPx=1400&skipHttpRedirect=true", "");
-    return { total: photos.length, url: photoUri, w: p3.widthPx, h: p3.heightPx, by: (p3.authorAttributions ?? []).map((a) => ({ name: a.displayName ?? "Someone on Google", url: https(a.uri), face: https(a.photoUri) })), page: https(p3.googleMapsUri), flag: https(p3.flagContentUri) };
+    const { photoUri } = await ask(
+      p3.name + "/media?maxWidthPx=1400&maxHeightPx=1400&skipHttpRedirect=true",
+      ""
+    );
+    return {
+      total: photos.length,
+      url: photoUri,
+      w: p3.widthPx,
+      h: p3.heightPx,
+      by: (p3.authorAttributions ?? []).map((a) => ({
+        name: a.displayName ?? "Someone on Google",
+        url: https(a.uri),
+        face: https(a.photoUri)
+      })),
+      page: https(p3.googleMapsUri),
+      flag: https(p3.flagContentUri)
+    };
   };
 }
 var fromKey = (store2) => process.env.GOOGLE_MAPS_KEY ? google(process.env.GOOGLE_MAPS_KEY.trim(), store2, { most: Number(process.env.GOOGLE_PHOTOS_A_MONTH ?? 900) }) : void 0;
-var answer = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
+var answer = (data, status = 200) => new Response(JSON.stringify(data), {
+  status,
+  headers: { "content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff" }
+});
 function gallery(shots, perMinute = 40) {
   const taps = /* @__PURE__ */ new Map();
   return async (req, [, place, n]) => {
     if (!place) return answer({ on: !!shots });
-    if (!shots || req.method !== "GET" || !/^[a-z0-9-]{1,40}$/.test(place) || !/^\d$/.test(n ?? "")) throw new Refused(404, "not_found");
+    if (!shots || req.method !== "GET" || !/^[a-z0-9-]{1,40}$/.test(place) || !/^\d$/.test(n ?? ""))
+      throw new Refused(404, "not_found");
     const from = (req.headers.get("x-forwarded-for") ?? "here").split(",")[0].trim(), t = Math.floor(Date.now() / 6e4), was = taps.get(from), k = was?.t === t ? was.n + 1 : 1;
     if (taps.size > 5e3) taps.clear();
     taps.set(from, { t, n: k });
@@ -17939,8 +19207,31 @@ function connect(url) {
 }
 
 // ../src/lib/look.ts
-var AVATARS = { croissant: "Croissant", bao: "Dumpling", pizza: "Pizza", avocado: "Avocado", broccoli: "Broccoli", sushi: "Sushi", coffee: "Coffee", boba: "Boba", burger: "Burger", chilli: "Chilli", egg: "Fried egg", grapes: "Grapes", fries: "Fries", donut: "Donut" };
-var MOODS = { default: "Default", happy: "Happy", wink: "Wink", surprised: "Surprised", cool: "Cool", sleepy: "Sleepy", excited: "Excited" };
+var AVATARS = {
+  croissant: "Croissant",
+  bao: "Dumpling",
+  pizza: "Pizza",
+  avocado: "Avocado",
+  broccoli: "Broccoli",
+  sushi: "Sushi",
+  coffee: "Coffee",
+  boba: "Boba",
+  burger: "Burger",
+  chilli: "Chilli",
+  egg: "Fried egg",
+  grapes: "Grapes",
+  fries: "Fries",
+  donut: "Donut"
+};
+var MOODS = {
+  default: "Default",
+  happy: "Happy",
+  wink: "Wink",
+  surprised: "Surprised",
+  cool: "Cool",
+  sleepy: "Sleepy",
+  excited: "Excited"
+};
 var EVERYONE = Object.keys(AVATARS);
 var EVERY_MOOD = Object.keys(MOODS);
 
@@ -17959,10 +19250,16 @@ function signin(db, send, site, now2 = Date.now) {
     async ask(raw, from, profile) {
       const email = raw.trim().toLowerCase();
       if (!EMAIL.test(email) || email.length > 200) throw new Refused(400, "bad_email");
-      const [n] = await db.q("select count(*) filter (where email = $1 and created_at > $3)::int as mail, count(*) filter (where from_sha256 = $2 and created_at > $4)::int as ip from sign_in_links where email = $1 or from_sha256 = $2", [email, sha(from), iso2(-15 * MIN), iso2(-60 * MIN)]);
+      const [n] = await db.q(
+        "select count(*) filter (where email = $1 and created_at > $3)::int as mail, count(*) filter (where from_sha256 = $2 and created_at > $4)::int as ip from sign_in_links where email = $1 or from_sha256 = $2",
+        [email, sha(from), iso2(-15 * MIN), iso2(-60 * MIN)]
+      );
       if (n.mail >= 3 || n.ip >= 20) throw new Refused(429, "too_many_links");
       const token = secret();
-      await db.q("insert into sign_in_links (token_sha256, email, profile, from_sha256, created_at, expires_at) values ($1,$2,$3,$4,$5,$6)", [sha(token), email, profile ? JSON.stringify(profile) : null, sha(from), iso2(), iso2(20 * MIN)]);
+      await db.q(
+        "insert into sign_in_links (token_sha256, email, profile, from_sha256, created_at, expires_at) values ($1,$2,$3,$4,$5,$6)",
+        [sha(token), email, profile ? JSON.stringify(profile) : null, sha(from), iso2(), iso2(20 * MIN)]
+      );
       try {
         await send(email, `${site}/#enter-${token}`);
       } catch (e) {
@@ -17974,10 +19271,16 @@ function signin(db, send, site, now2 = Date.now) {
     },
     /** Works once. A new address becomes a new person, wearing whatever they set up before asking for the link. */
     enter: (token) => db.tx(async (q) => {
-      const [l] = await q("update sign_in_links set used_at = $2 where token_sha256 = $1 and used_at is null and expires_at > $2 returning email, profile", [sha(token), iso2()]);
+      const [l] = await q(
+        "update sign_in_links set used_at = $2 where token_sha256 = $1 and used_at is null and expires_at > $2 returning email, profile",
+        [sha(token), iso2()]
+      );
       if (!l) throw new Refused(410, "link_over");
       await q("select pg_advisory_xact_lock(hashtextextended($1, 1))", [l.email]);
-      let [a] = await q("select a.person, p.name from accounts a join people p on p.id = a.person where a.email = $1", [l.email]);
+      let [a] = await q(
+        "select a.person, p.name from accounts a join people p on p.id = a.person where a.email = $1",
+        [l.email]
+      );
       if (!a) {
         a = { person: "m" + randomUUID2().replaceAll("-", "").slice(0, 16), name: "" };
         await q("insert into people (id, created_at) values ($1,$2)", [a.person, iso2()]);
@@ -17985,16 +19288,35 @@ function signin(db, send, site, now2 = Date.now) {
       }
       const p3 = l.profile;
       if (!a.name && p3) {
-        await q("update people set name = $2, taste = $3, areas = $4, look = $5, eats = $6 where id = $1", [a.person, p3.name, p3.taste, p3.areas, JSON.stringify(p3.look ?? null), JSON.stringify(p3.eats ?? null)]);
-        for (const w of p3.follow ?? []) await q("insert into follows (person, who, at) select $1, id, $3 from people where id = $2 and id <> $1 on conflict do nothing", [a.person, w, iso2()]);
+        await q("update people set name = $2, taste = $3, areas = $4, look = $5, eats = $6 where id = $1", [
+          a.person,
+          p3.name,
+          p3.taste,
+          p3.areas,
+          JSON.stringify(p3.look ?? null),
+          JSON.stringify(p3.eats ?? null)
+        ]);
+        for (const w of p3.follow ?? [])
+          await q(
+            "insert into follows (person, who, at) select $1, id, $3 from people where id = $2 and id <> $1 on conflict do nothing",
+            [a.person, w, iso2()]
+          );
       }
       const session = secret();
-      await q("insert into sessions (token_sha256, person, created_at, expires_at) values ($1,$2,$3,$4)", [sha(session), a.person, iso2(), iso2(SESSION_SECONDS * 1e3)]);
+      await q("insert into sessions (token_sha256, person, created_at, expires_at) values ($1,$2,$3,$4)", [
+        sha(session),
+        a.person,
+        iso2(),
+        iso2(SESSION_SECONDS * 1e3)
+      ]);
       await q("delete from sessions where expires_at < $1", [iso2()]);
       await q("delete from sign_in_links where created_at < $1", [iso2(-1440 * MIN)]);
       return { session };
     }),
-    who: async (session) => session ? (await db.q("select person from sessions where token_sha256 = $1 and expires_at > $2", [sha(session), iso2()]))[0]?.person : void 0,
+    who: async (session) => session ? (await db.q("select person from sessions where token_sha256 = $1 and expires_at > $2", [
+      sha(session),
+      iso2()
+    ]))[0]?.person : void 0,
     leave: async (session) => {
       if (session) await db.q("delete from sessions where token_sha256 = $1", [sha(session)]);
       return { ok: true };
@@ -18010,40 +19332,96 @@ var tidy = (rows) => rows.map((r2) => Object.fromEntries(Object.entries(r2).filt
 async function world(db, s, me, admin = false) {
   const m = me ?? "", by = (t) => `case when ${t}.author = $1 then 'you' else ${t}.author end as by`;
   const [people, places, asks, recs, lists, visits, comments] = await Promise.all([
-    db.q(`select p.id, p.name, coalesce(p.areas[1], 'Bengaluru') as area, p.taste, p.look, p.level, (select count(*)::int from follows f where f.who = p.id and f.person <> $1) as followers, coalesce((select ${SAME_TASTE("p", "m")} from people m where m.id = $1), false) as near from people p where p.id <> $1 and p.name <> '' order by p.created_at desc limit 500`, [m]),
-    db.q("select id, name, area, cats from places where added_by is not null order by at desc limit 500"),
-    db.q(`select 'ask' as kind, a.id, ${by("a")}, ${ms("a.at")} as at, a.title, nullif(a.body, '') as body, a.area, a.cat, a.budget, ${pic("a.photo")} as photo from asks a where ${shown("a")} order by a.at desc limit 300`, [m]),
-    db.q(`select 'rec' as kind, r.id, ${by("r")}, ${ms("r.at")} as at, r.place, r.been, r.body as text, r.tags, r.link, r.ask as "askId", ${pic("r.photo")} as photo,
+    db.q(
+      `select p.id, p.name, coalesce(p.areas[1], 'Bengaluru') as area, p.taste, p.look, p.level, (select count(*)::int from follows f where f.who = p.id and f.person <> $1) as followers, coalesce((select ${SAME_TASTE("p", "m")} from people m where m.id = $1), false) as near from people p where p.id <> $1 and p.name <> '' order by p.created_at desc limit 500`,
+      [m]
+    ),
+    db.q(
+      "select id, name, area, cats from places where added_by is not null order by at desc limit 500"
+    ),
+    db.q(
+      `select 'ask' as kind, a.id, ${by("a")}, ${ms("a.at")} as at, a.title, nullif(a.body, '') as body, a.area, a.cat, a.budget, ${pic("a.photo")} as photo from asks a where ${shown("a")} order by a.at desc limit 300`,
+      [m]
+    ),
+    db.q(
+      `select 'rec' as kind, r.id, ${by("r")}, ${ms("r.at")} as at, r.place, r.been, r.body as text, r.tags, r.link, r.ask as "askId", ${pic("r.photo")} as photo,
       (select count(*)::int from endorsements e where e.rec = r.id and e.person <> $1) as up,
       (select count(*)::int from endorsements e where e.rec = r.id and (exists (select 1 from visits v where v.author = e.person and v.place = r.place and v.removed_at is null) or exists (select 1 from recs x where x.author = e.person and x.place = r.place and x.been and x.removed_at is null))) as "upBeen"
-      from recs r where ${shown("r")} order by r.at desc limit 500`, [m]),
-    db.q(`select 'list' as kind, l.id, ${by("l")}, ${ms("l.at")} as at, l.title, l.body as desc, l.items, ${pic("l.photo")} as photo, (select count(*)::int from saves s where s.kind = 'list' and s.ref = l.id::text and s.person <> $1) as saves from lists l where ${shown("l")} order by l.at desc limit 300`, [m]),
-    db.q(`select 'visit' as kind, v.id, ${by("v")}, ${ms("v.at")} as at, v.place, v.verdict, v.body as text, v.tip as via, ${pic("v.photo")} as photo from visits v where ${shown("v")} order by v.at desc limit 500`, [m]),
-    db.q(`select c.id, c.about as on, ${by("c")}, c.body as text, ${ms("c.at")} as at, c.parent, (select count(*)::int from comment_thanks t where t.comment = c.id and t.person <> $1) as thanks from comments c where ${shown("c")} order by c.at desc limit 1500`, [m])
+      from recs r where ${shown("r")} order by r.at desc limit 500`,
+      [m]
+    ),
+    db.q(
+      `select 'list' as kind, l.id, ${by("l")}, ${ms("l.at")} as at, l.title, l.body as desc, l.items, ${pic("l.photo")} as photo, (select count(*)::int from saves s where s.kind = 'list' and s.ref = l.id::text and s.person <> $1) as saves from lists l where ${shown("l")} order by l.at desc limit 300`,
+      [m]
+    ),
+    db.q(
+      `select 'visit' as kind, v.id, ${by("v")}, ${ms("v.at")} as at, v.place, v.verdict, v.body as text, v.tip as via, ${pic("v.photo")} as photo from visits v where ${shown("v")} order by v.at desc limit 500`,
+      [m]
+    ),
+    db.q(
+      `select c.id, c.about as on, ${by("c")}, c.body as text, ${ms("c.at")} as at, c.parent, (select count(*)::int from comment_thanks t where t.comment = c.id and t.person <> $1) as thanks from comments c where ${shown("c")} order by c.at desc limit 1500`,
+      [m]
+    )
   ]);
-  const all = { people: tidy(people).map((p4) => ({ tags: [], ...p4 })), places, asks: tidy(asks), recs: tidy(recs), lists: tidy(lists), visits: tidy(visits), comments: tidy(comments) };
+  const all = {
+    people: tidy(people).map((p4) => ({ tags: [], ...p4 })),
+    places,
+    asks: tidy(asks),
+    recs: tidy(recs),
+    lists: tidy(lists),
+    visits: tidy(visits),
+    comments: tidy(comments)
+  };
   if (!me) return all;
   const [[p3], following, up, thanked, saves, been, notices, game, reports] = await Promise.all([
-    db.q("select p.name, p.taste, p.areas, p.look, p.eats, a.email, (select count(*)::int from follows f where f.who = p.id) as followers from people p left join accounts a on a.person = p.id where p.id = $1", [me]),
+    db.q(
+      "select p.name, p.taste, p.areas, p.look, p.eats, a.email, (select count(*)::int from follows f where f.who = p.id) as followers from people p left join accounts a on a.person = p.id where p.id = $1",
+      [me]
+    ),
     db.q("select who from follows where person = $1", [me]),
     db.q("select rec from endorsements where person = $1", [me]),
     db.q("select comment from comment_thanks where person = $1", [me]),
-    db.q(`select kind, ref as id, ${ms("at")} as at, via from saves where person = $1 order by saves.at desc`, [me]),
-    db.q("select place from visits where author = $1 and removed_at is null union select place from recs where author = $1 and been and removed_at is null", [me]),
-    db.q(`select n.id, n.type, n.by, n."to", n.line, n.quote, ${ms("n.at")} as at from (
+    db.q(
+      `select kind, ref as id, ${ms("at")} as at, via from saves where person = $1 order by saves.at desc`,
+      [me]
+    ),
+    db.q(
+      "select place from visits where author = $1 and removed_at is null union select place from recs where author = $1 and been and removed_at is null",
+      [me]
+    ),
+    db.q(
+      `select n.id, n.type, n.by, n."to", n.line, n.quote, ${ms("n.at")} as at from (
       select 'f' || f.person as id, 'follow' as type, f.person as by, 'person-' || f.person as "to", 'followed you' as line, null as quote, f.at from follows f where f.who = $1
       union all select 'a' || r.id, 'answer', r.author, 'ask-' || a.id, case when a.author = $1 then 'answered your question' else 'answered a question you saved' end, a.title, r.at from recs r join asks a on a.id = r.ask where r.author <> $1 and ${shown("r")} and a.removed_at is null and (a.author = $1 or exists (select 1 from saves s where s.person = $1 and s.kind = 'ask' and s.ref = a.id::text))
       union all select 'e' || e.rec || e.person, 'agree', e.person, 'rec-' || r.id, 'found your tip helpful', pl.name, e.at from endorsements e join recs r on r.id = e.rec join places pl on pl.id = r.place where r.author = $1 and r.removed_at is null
       union all select 'v' || v.id, 'visit', v.author, 'rec-' || r.id, 'says they went on your tip', pl.name, v.at from visits v join recs r on r.id = v.tip join places pl on pl.id = r.place where r.author = $1 and v.author <> $1 and ${shown("v")}
       union all select 'c' || c.id, 'comment', c.author, x.kind || '-' || x.id, 'commented on your post', c.body, c.at from comments c join (select id, author, 'ask' as kind from asks where removed_at is null union all select id, author, 'rec' from recs where removed_at is null union all select id, author, 'list' from lists where removed_at is null) x on x.id = c.about where x.author = $1 and c.author <> $1 and ${shown("c")}
       union all select 'h' || t.comment || t.person, 'agree', t.person, x.kind || '-' || x.id, 'found your comment helpful', c.body, t.at from comment_thanks t join comments c on c.id = t.comment join (select id, author, 'ask' as kind from asks where removed_at is null union all select id, author, 'rec' from recs where removed_at is null union all select id, author, 'list' from lists where removed_at is null) x on x.id = c.about where c.author = $1 and c.removed_at is null
-    ) n join people w on w.id = n.by and w.name <> '' order by n.at desc limit 60`, [me]),
+    ) n join people w on w.id = n.by and w.name <> '' order by n.at desc limit 60`,
+      [me]
+    ),
     s.game(me),
     admin ? s.reports() : []
   ]);
   const saved = { place: [], list: [], ask: [] };
   for (const x2 of tidy(saves)) saved[x2.kind].push({ id: x2.id, at: x2.at, via: x2.via });
-  return { ...all, you: { me: { name: p3.name, taste: p3.taste, areas: p3.areas, look: p3.look ?? void 0, eats: p3.eats ?? void 0 }, email: p3.email, followers: p3.followers, admin, following: following.map((x2) => x2.who), up: up.map((x2) => x2.rec), thanked: thanked.map((x2) => x2.comment), saved, been: been.map((x2) => x2.place), notices: tidy(notices), game, reports } };
+  return {
+    ...all,
+    you: {
+      me: { name: p3.name, taste: p3.taste, areas: p3.areas, look: p3.look ?? void 0, eats: p3.eats ?? void 0 },
+      email: p3.email,
+      followers: p3.followers,
+      admin,
+      following: following.map((x2) => x2.who),
+      up: up.map((x2) => x2.rec),
+      thanked: thanked.map((x2) => x2.comment),
+      saved,
+      been: been.map((x2) => x2.place),
+      notices: tidy(notices),
+      game,
+      reports
+    }
+  };
 }
 
 // http.ts
@@ -18086,16 +19464,54 @@ var PROFILE = {
   areas: some(of(AREAS), 7),
   follow: maybe(some(personId, 20)),
   look: maybe(shape({ id: key(AVATARS), mood: maybe(key(MOODS)) })),
-  eats: maybe(shape({ likes: some(like(/^[a-z]{2,12}$/), 20), diet: maybe(key(DIETS)), heat: maybe(of([0, 1, 2, 3])), with: some(key(INTENTS), 6), budget: maybe(of([1, 2, 3])) }))
+  eats: maybe(
+    shape({
+      likes: some(like(/^[a-z]{2,12}$/), 20),
+      diet: maybe(key(DIETS)),
+      heat: maybe(of([0, 1, 2, 3])),
+      with: some(key(INTENTS), 6),
+      budget: maybe(of([1, 2, 3]))
+    })
+  )
 };
 var SHAPES_IN = {
   "sign-in": { email: text(200), profile: maybe(shape(PROFILE)) },
   enter: { token: like(/^[\w-]{40,50}$/) },
   me: PROFILE,
-  asks: { id, title: text(140, 8), body: maybe(text(400, 0)), area: maybe(of(AREAS)), cat: maybe(key(CATS)), budget: maybe(of(["\u20B9", "\u20B9\u20B9", "\u20B9\u20B9\u20B9"])), photo: maybe(id) },
-  recs: { id, place: placeId, text: text(400, 6), been: flag, link: maybe(like(/^https?:\/\/[^\s<>"]+$/, 500)), ask: maybe(id), tags: maybe(some(text(20), 9)), photo: maybe(id) },
-  lists: { id, title: text(60), desc: maybe(text(180, 0)), items: (v) => some(shape({ place: placeId, note: text(200, 0) }), 40)(v) && v.length >= 2, photo: maybe(id) },
-  visits: { id, place: placeId, verdict: of(["loved", "fine", "no"]), text: maybe(text(400, 0)), photo: maybe(id), tip: maybe(id) },
+  asks: {
+    id,
+    title: text(140, 8),
+    body: maybe(text(400, 0)),
+    area: maybe(of(AREAS)),
+    cat: maybe(key(CATS)),
+    budget: maybe(of(["\u20B9", "\u20B9\u20B9", "\u20B9\u20B9\u20B9"])),
+    photo: maybe(id)
+  },
+  recs: {
+    id,
+    place: placeId,
+    text: text(400, 6),
+    been: flag,
+    link: maybe(like(/^https?:\/\/[^\s<>"]+$/, 500)),
+    ask: maybe(id),
+    tags: maybe(some(text(20), 9)),
+    photo: maybe(id)
+  },
+  lists: {
+    id,
+    title: text(60),
+    desc: maybe(text(180, 0)),
+    items: (v) => some(shape({ place: placeId, note: text(200, 0) }), 40)(v) && v.length >= 2,
+    photo: maybe(id)
+  },
+  visits: {
+    id,
+    place: placeId,
+    verdict: of(["loved", "fine", "no"]),
+    text: maybe(text(400, 0)),
+    photo: maybe(id),
+    tip: maybe(id)
+  },
   places: { id: like(/^p-[0-9a-f-]{36}$/), name: text(60, 2), area: of(AREAS), cat: maybe(key(CATS)) },
   saves: { kind: of(["place", "list", "ask"]), ref: placeId, via: maybe(placeId) },
   comments: { id, about: id, text: text(400), parent: maybe(id) },
@@ -18116,13 +19532,27 @@ async function json(req, kind) {
 function api(db, s, auth, { site, admins = [], perMinute = 40, shots }) {
   const show = gallery(shots);
   const secure = site.startsWith("https:"), name = secure ? "__Host-tindi" : "tindi", cookie = (v, age) => `${name}=${v}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${secure ? "; Secure" : ""}`;
-  const send = (data, status = 200, more = {}) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff", ...more } });
+  const send = (data, status = 200, more = {}) => new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      ...more
+    }
+  });
   return async (req) => {
     try {
       const url = new URL(req.url), path = (url.searchParams.get("__p") ?? url.pathname.replace(/^\/api\//, "")).split("/").filter(Boolean).map(decodeURIComponent), [kind, ref, extra] = path, at = `${req.method} ${kind}${ref ? "/:id" : ""}${extra ? "/" + extra : ""}`;
       if (at === "GET photos/:id") {
         if (!UUID.test(ref)) throw new Refused(404, "no_such_photo");
-        return new Response(new Uint8Array(await s.seePhoto(ref)), { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff" } });
+        return new Response(new Uint8Array(await s.seePhoto(ref)), {
+          headers: {
+            "content-type": "image/jpeg",
+            "cache-control": "public, max-age=31536000, immutable",
+            "x-content-type-options": "nosniff"
+          }
+        });
       }
       if (kind === "google" && req.method === "GET") return await show(req, path);
       if (at === "GET people/:id/progress") return send(await s.profile(ref));
@@ -18132,7 +19562,9 @@ function api(db, s, auth, { site, admins = [], perMinute = 40, shots }) {
       if (req.method !== "GET" && req.headers.get("origin") !== site) throw new Refused(403, "wrong_site");
       if (at === "POST sign-in") {
         const b2 = await json(req, "sign-in");
-        return send(await auth.ask(b2.email, (req.headers.get("x-forwarded-for") ?? "here").split(",")[0].trim(), b2.profile));
+        return send(
+          await auth.ask(b2.email, (req.headers.get("x-forwarded-for") ?? "here").split(",")[0].trim(), b2.profile)
+        );
       }
       if (at === "POST enter") {
         const { session: fresh2 } = await auth.enter((await json(req, "enter")).token);
@@ -18186,7 +19618,8 @@ function api(db, s, auth, { site, admins = [], perMinute = 40, shots }) {
         if (!admin) throw new Refused(404, "not_found");
         return send(await s.keepPost(ref));
       }
-      if (KINDS.includes(kind) && (at.startsWith("DELETE ") ? !extra : at.startsWith("POST ") && extra === "restore")) return send(await s.remove(me, kind, ref, extra === "restore", admin));
+      if (KINDS.includes(kind) && (at.startsWith("DELETE ") ? !extra : at.startsWith("POST ") && extra === "restore"))
+        return send(await s.remove(me, kind, ref, extra === "restore", admin));
       throw new Refused(404, "not_found");
     } catch (e) {
       const code = e.code;
@@ -18226,12 +19659,25 @@ var need = (k) => {
 var build = (db, send, site, admins = [], now2, perMinute, shots) => api(db, service(db, now2), signin(db, send, site, now2), { site, admins, perMinute, shots });
 function fromSettings() {
   const db = connect(need("DATABASE_URL")), site = need("SITE_URL").replace(/\/$/, "");
-  return { db, handle: build(db, mailer(need("SMTP_URL"), need("EMAIL_FROM")), site, (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[\s,]+/).filter(Boolean), void 0, void 0, fromKey(inDb(db))) };
+  return {
+    db,
+    handle: build(
+      db,
+      mailer(need("SMTP_URL"), need("EMAIL_FROM")),
+      site,
+      (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[\s,]+/).filter(Boolean),
+      void 0,
+      void 0,
+      fromKey(inDb(db))
+    )
+  };
 }
 
 // vercel.ts
 var handle;
-var vercel_default = { fetch: (r2) => (handle ??= process.env.DATABASE_URL ? fromSettings().handle : photosOnly())(r2) };
+var vercel_default = {
+  fetch: (r2) => (handle ??= process.env.DATABASE_URL ? fromSettings().handle : photosOnly())(r2)
+};
 export {
   vercel_default as default
 };

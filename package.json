@@ -11,7 +11,9 @@
     "build:live": "tsc -b && vite build --mode live",
     "build:web": "tsc -b && vite build --mode web",
     "api": "cd server && npx esbuild vercel.ts --bundle --platform=node --target=node22 --format=esm --outfile=../api/index.js --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" && npx esbuild migrate.ts --bundle --platform=node --target=node22 --format=esm --outfile=../api/_migrate.js --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
-    "deploy:build": "if [ -n \"$DATABASE_URL\" ]; then npm run build:live && node api/_migrate.js; else npm run build:web; fi"
+    "deploy:build": "if [ -n \"$DATABASE_URL\" ]; then npm run build:live && node api/_migrate.js; else npm run build:web; fi",
+    "format": "prettier --write .",
+    "test": "node --test test/*.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -32,6 +34,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.98.0",
+    "prettier": "^3.10.3",
     "typescript": "~7.1.2",
     "vite": "^8.4.5"
   }

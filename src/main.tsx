@@ -7,6 +7,8 @@ import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Oops><App /></Oops>
+    <Oops>
+      <App />
+    </Oops>
   </StrictMode>,
 )

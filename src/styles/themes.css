@@ -2,7 +2,8 @@
    Both themes define the same names. Put data-shade on any element to give everything inside it that theme.
    Every pair that carries text is listed in design/pairs.ts and checked by test/contrast.test.ts. */
 
-:root, [data-shade='light'] {
+:root,
+[data-shade='light'] {
   color-scheme: light;
 
   /* Page and surfaces */
@@ -217,7 +218,8 @@
 
 /* The shadcn/ui names. Each points at one of ours, so there is one value behind both.
    background, foreground, primary, secondary, muted, accent and border already have the same name. */
-:root, [data-shade] {
+:root,
+[data-shade] {
   --card: var(--surface);
   --card-foreground: var(--foreground);
   --popover: var(--surface-elevated);
@@ -268,5 +270,17 @@
 }
 
 /* Where the browser can't blur, or someone has asked for less see-through, glass goes solid */
-@supports not (backdrop-filter: blur(1px)) { :root, [data-shade] { --glass: var(--glass-solid); --glass-thick: var(--glass-solid); } }
-@media (prefers-reduced-transparency: reduce) { :root, [data-shade] { --glass: var(--glass-solid); --glass-thick: var(--glass-solid); } }
+@supports not (backdrop-filter: blur(1px)) {
+  :root,
+  [data-shade] {
+    --glass: var(--glass-solid);
+    --glass-thick: var(--glass-solid);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-shade] {
+    --glass: var(--glass-solid);
+    --glass-thick: var(--glass-solid);
+  }
+}

@@ -2,107 +2,107 @@
    The scales follow Radix's idea of twelve steps with fixed jobs. They are our own values, not a Radix palette. */
 :root {
   /* The five brand colours. Never change these */
-  --brand-brief-paper: #FDF9F3;
-  --brand-peach-brief: #FFE2CC;
-  --brand-campaign-orange: #FF4F00;
-  --brand-electric-blue: #0047FF;
+  --brand-brief-paper: #fdf9f3;
+  --brand-peach-brief: #ffe2cc;
+  --brand-campaign-orange: #ff4f00;
+  --brand-electric-blue: #0047ff;
   --brand-press-black: #111111;
 
   /* Brand: orange */
-  --orange-1: #FFF8F4;
-  --orange-2: #FFF1E8;
-  --orange-3: #FFE4D4;
-  --orange-4: #FFD2B8;
-  --orange-5: #FFB995;
-  --orange-6: #FF9B70;
-  --orange-7: #F87A4C;
-  --orange-8: #EA5E2B;
-  --orange-9: #FF4F00;
-  --orange-10: #E84600;
-  --orange-11: #B93800;
-  --orange-12: #5A1D0A;
+  --orange-1: #fff8f4;
+  --orange-2: #fff1e8;
+  --orange-3: #ffe4d4;
+  --orange-4: #ffd2b8;
+  --orange-5: #ffb995;
+  --orange-6: #ff9b70;
+  --orange-7: #f87a4c;
+  --orange-8: #ea5e2b;
+  --orange-9: #ff4f00;
+  --orange-10: #e84600;
+  --orange-11: #b93800;
+  --orange-12: #5a1d0a;
 
   /* Brand: blue */
-  --blue-1: #F5F8FF;
-  --blue-2: #EDF2FF;
-  --blue-3: #DCE7FF;
-  --blue-4: #C5D7FF;
-  --blue-5: #A6C1FF;
-  --blue-6: #82A5FF;
-  --blue-7: #5B86FF;
-  --blue-8: #3267F5;
-  --blue-9: #0047FF;
-  --blue-10: #003FE0;
-  --blue-11: #0034B8;
-  --blue-12: #061D63;
+  --blue-1: #f5f8ff;
+  --blue-2: #edf2ff;
+  --blue-3: #dce7ff;
+  --blue-4: #c5d7ff;
+  --blue-5: #a6c1ff;
+  --blue-6: #82a5ff;
+  --blue-7: #5b86ff;
+  --blue-8: #3267f5;
+  --blue-9: #0047ff;
+  --blue-10: #003fe0;
+  --blue-11: #0034b8;
+  --blue-12: #061d63;
 
   /* Brand: peach */
-  --peach-1: #FFFAF6;
-  --peach-2: #FFF6EF;
-  --peach-3: #FFEFE3;
-  --peach-4: #FFE2CC;
-  --peach-5: #FFD3B2;
-  --peach-6: #FFC29A;
-  --peach-7: #F5AC7F;
-  --peach-8: #E89462;
-  --peach-9: #D97A45;
-  --peach-10: #B85E31;
-  --peach-11: #8A4020;
-  --peach-12: #4A2415;
+  --peach-1: #fffaf6;
+  --peach-2: #fff6ef;
+  --peach-3: #ffefe3;
+  --peach-4: #ffe2cc;
+  --peach-5: #ffd3b2;
+  --peach-6: #ffc29a;
+  --peach-7: #f5ac7f;
+  --peach-8: #e89462;
+  --peach-9: #d97a45;
+  --peach-10: #b85e31;
+  --peach-11: #8a4020;
+  --peach-12: #4a2415;
 
   /* Warm neutral: neutral */
-  --neutral-1: #FFFCF8;
-  --neutral-2: #FDF9F3;
-  --neutral-3: #F7F1E9;
-  --neutral-4: #EFE7DD;
-  --neutral-5: #E5DACE;
-  --neutral-6: #D6C9BB;
-  --neutral-7: #BFAF9F;
-  --neutral-8: #A49382;
+  --neutral-1: #fffcf8;
+  --neutral-2: #fdf9f3;
+  --neutral-3: #f7f1e9;
+  --neutral-4: #efe7dd;
+  --neutral-5: #e5dace;
+  --neutral-6: #d6c9bb;
+  --neutral-7: #bfaf9f;
+  --neutral-8: #a49382;
   --neutral-9: #817365;
-  --neutral-10: #65584D;
-  --neutral-11: #463B33;
-  --neutral-12: #211B17;
+  --neutral-10: #65584d;
+  --neutral-11: #463b33;
+  --neutral-12: #211b17;
 
   /* Meaning: success */
-  --success-1: #F2FBF5;
-  --success-2: #E9F8EE;
-  --success-3: #D8F2E1;
-  --success-4: #C3E9D0;
-  --success-5: #A5DDBA;
-  --success-6: #7DCEA0;
-  --success-7: #51B982;
-  --success-8: #2C9D66;
+  --success-1: #f2fbf5;
+  --success-2: #e9f8ee;
+  --success-3: #d8f2e1;
+  --success-4: #c3e9d0;
+  --success-5: #a5ddba;
+  --success-6: #7dcea0;
+  --success-7: #51b982;
+  --success-8: #2c9d66;
   --success-9: #168653;
   --success-10: #087347;
-  --success-11: #075C3A;
-  --success-12: #063B27;
+  --success-11: #075c3a;
+  --success-12: #063b27;
 
   /* Meaning: warning */
-  --warning-1: #FFFAF0;
-  --warning-2: #FFF5DF;
-  --warning-3: #FFEDC2;
-  --warning-4: #FFE29C;
-  --warning-5: #FBD276;
-  --warning-6: #F3BD4F;
-  --warning-7: #E8A52B;
-  --warning-8: #D28A13;
-  --warning-9: #AD6D08;
-  --warning-10: #89530A;
-  --warning-11: #68400D;
-  --warning-12: #43290C;
+  --warning-1: #fffaf0;
+  --warning-2: #fff5df;
+  --warning-3: #ffedc2;
+  --warning-4: #ffe29c;
+  --warning-5: #fbd276;
+  --warning-6: #f3bd4f;
+  --warning-7: #e8a52b;
+  --warning-8: #d28a13;
+  --warning-9: #ad6d08;
+  --warning-10: #89530a;
+  --warning-11: #68400d;
+  --warning-12: #43290c;
 
   /* Meaning: danger */
-  --danger-1: #FFF6F5;
-  --danger-2: #FFEFED;
-  --danger-3: #FFE2DE;
-  --danger-4: #FFCEC7;
-  --danger-5: #F9B2A8;
-  --danger-6: #F18F83;
-  --danger-7: #E76A60;
-  --danger-8: #D94A43;
-  --danger-9: #C93632;
-  --danger-10: #A92726;
-  --danger-11: #821F20;
+  --danger-1: #fff6f5;
+  --danger-2: #ffefed;
+  --danger-3: #ffe2de;
+  --danger-4: #ffcec7;
+  --danger-5: #f9b2a8;
+  --danger-6: #f18f83;
+  --danger-7: #e76a60;
+  --danger-8: #d94a43;
+  --danger-9: #c93632;
+  --danger-10: #a92726;
+  --danger-11: #821f20;
   --danger-12: #511617;
 }

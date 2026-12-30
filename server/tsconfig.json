@@ -1,1 +1,16 @@
-{ "compilerOptions": { "target": "es2023", "lib": ["ES2023", "DOM", "DOM.Iterable"], "module": "esnext", "moduleResolution": "bundler", "types": ["node"], "strict": true, "skipLibCheck": true, "allowImportingTsExtensions": true, "noEmit": true, "erasableSyntaxOnly": true, "verbatimModuleSyntax": true }, "include": ["*.ts", "test"] }
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "strict": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["*.ts", "test"]
+}

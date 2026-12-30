@@ -12,9 +12,20 @@ export function connect(url: string): Db {
     close: () => pool.end(),
     async tx(work) {
       const c = await pool.connect()
-      try { await c.query('begin'); const out = await work(async (sql, args) => (await c.query(sql, args)).rows); await c.query('commit'); return out }
-      catch (e) { await c.query('rollback').catch(() => {}); throw e } finally { c.release() }
+      try {
+        await c.query('begin')
+        const out = await work(async (sql, args) => (await c.query(sql, args)).rows)
+        await c.query('commit')
+        return out
+      } catch (e) {
+        await c.query('rollback').catch(() => {})
+        throw e
+      } finally {
+        c.release()
+      }
     },
   }
 }
-export const migrate = async (db: Db) => { await db.q(SCHEMA) }
+export const migrate = async (db: Db) => {
+  await db.q(SCHEMA)
+}

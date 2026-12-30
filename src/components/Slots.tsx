@@ -8,9 +8,15 @@ export const SlotContext = createContext<Slots>({ bar: null, foot: null, name: n
 /** Buttons at the right end of the bar, and the name that shows there once the page's own title has scrolled away. */
 export function Bar({ name, children }: { name?: string; children?: ReactNode }) {
   const s = useContext(SlotContext)
-  return <>{s.bar && children && createPortal(children, s.bar)}{s.name && name && createPortal(name, s.name)}</>
+  return (
+    <>
+      {s.bar && children && createPortal(children, s.bar)}
+      {s.name && name && createPortal(name, s.name)}
+    </>
+  )
 }
 /** The one or two things to do on this page. Always within reach of a thumb. */
 export function Foot({ children }: { children: ReactNode }) {
-  const s = useContext(SlotContext); return s.foot && createPortal(children, s.foot)
+  const s = useContext(SlotContext)
+  return s.foot && createPortal(children, s.foot)
 }
