@@ -14,6 +14,8 @@ import { Act, Avatar, Been, Button } from './ui'
 export const Picture = ({ photo, place, className, tint }: { photo?: string; place: Place; className?: string; tint?: string }) => (
   <div className={cn('overflow-hidden rounded-tile', className)} style={photo ? undefined : { background: tint ?? TINT[place.dish] }}>{photo ? <img src={photo} alt={`Photo from ${place.name}`} className="size-full object-cover" /> : <Dish kind={place.dish} className="p-[5%]" />}</div>
 )
+/** How much a tip is worth reading first: from someone who's been, and backed by others who have. */
+export const strength = (r: Rec) => (r.been ? 4 : 0) + r.upBeen + r.up * 0.4
 export const A = ({ to, className, children, label }: { to: string; className?: string; children: ReactNode; label?: string }) => <a href={'#' + to} aria-label={label} className={cn('rounded-xs underline-offset-3 hover:underline', className)}>{children}</a>
 export const PlaceMeta = ({ p, className }: { p: Place; className?: string }) => <span className={cn('meta', className)}>{p.spot === p.area ? p.area : `${p.spot}, ${p.area}`} · {p.added ? 'New on Tindi' : <>{p.cuisine}{p.price && `\u00a0·\u00a0${PRICE[p.price]}`}</>}</span>
 
@@ -150,11 +152,12 @@ export function PostCard({ post }: { post: Post }) {
   return <article>{post.kind === 'ask' ? <AskPost p={post} /> : post.kind === 'rec' ? <RecPost p={post} /> : post.kind === 'list' ? <ListPost p={post} /> : <VisitPost p={post} />}</article>
 }
 
-export function PlaceRow({ p, line, right, as = 'h3' }: { p: Place; line?: ReactNode; right?: ReactNode; as?: 'h2' | 'h3' }) {
+/** `n` numbers it as a stop on the way through a collection, and `done` marks the ones you've been to. */
+export function PlaceRow({ p, line, right, as = 'h3', n, done }: { p: Place; line?: ReactNode; right?: ReactNode; as?: 'h2' | 'h3'; n?: number; done?: boolean }) {
   const H = as
   return (
     <div className="flex items-start gap-4">
-      <a href={'#place-' + p.id} tabIndex={-1} aria-hidden><Picture place={p} className="h-20 w-26 @xl:h-24 @xl:w-32" /></a>
+      <a href={'#place-' + p.id} tabIndex={-1} aria-hidden className="relative z-10"><Picture place={p} className="h-20 w-26 @xl:h-24 @xl:w-32" />{n && <span className={cn('title absolute -top-2 -left-2 grid size-7.5 place-items-center rounded-full text-[15px] ring-3 ring-background', done ? 'bg-secondary text-secondary-foreground' : 'bg-foreground text-background')}>{n}</span>}</a>
       <div className="min-w-0 flex-1"><H className="title text-xl"><A to={'place-' + p.id}>{p.name}</A></H><PlaceMeta p={p} className="block" />{line && <div className="mt-1.5">{line}</div>}</div>
       {right}
     </div>

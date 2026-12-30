@@ -98,9 +98,9 @@ function wideOf(t: string) {
 }
 /** Who gets a drawing, who waits as a dot, and which side each name fits on, so that no name ever lies over another name, a drawing or a dot.
     Area names go last and step up or down to find room, or stay away. Depends on zoom only, so nothing flickers while you drag. */
-function arrange(pins: { p: Place; at: XY }[], k: number, size: number, people: boolean, active?: string, you?: XY): { marks: Mark[]; areas: { n: string; at: XY; dy: number }[] } {
+function arrange(pins: { p: Place; at: XY }[], k: number, size: number, people: boolean, active?: string, you?: XY, facing?: string): { marks: Mark[]; areas: { n: string; at: XY; dy: number }[] } {
   const boxes: Box[] = [], s = size, hit = (b: Box, m = 2) => boxes.some((o) => b[0] < o[2] + m && b[2] > o[0] - m && b[1] < o[3] + m && b[3] > o[1] - m)
-  const all: Mark[] = pins.map((q, i) => ({ ...q, n: i + 1, full: false, dx: 0, dy: 0 })), order = [...all].sort((a, b) => Number(b.p.id === active) - Number(a.p.id === active)), on: Mark[] = []
+  const all: Mark[] = pins.map((q, i) => ({ ...q, n: i + 1, full: false, dx: 0, dy: 0 })), order = [...all].sort((a, b) => Number(b.p.id === active) - Number(a.p.id === active) || Number(b.p.id === facing) - Number(a.p.id === facing)), on: Mark[] = []
   for (const m of order) { m.full = on.every((o) => Math.hypot(o.at.x - m.at.x, o.at.y - m.at.y) * k > s * (o.p.id === active ? 1.15 : 0.72)); if (m.full) on.push(m) }
   // a dot never sits on a drawing: it steps out to the edge
   for (const m of all) if (!m.full) for (const o of on) {
@@ -122,9 +122,9 @@ function arrange(pins: { p: Place; at: XY }[], k: number, size: number, people: 
   return { marks: all, areas }
 }
 
-export function CityMap({ places, active, onPick, you, onTap, ref, pad = { t: 0, b: 0 }, className, start, numbered, onMove, people, words, quiet, stir = 0, hop, tag, me }: {
+export function CityMap({ places, active, onPick, you, onTap, ref, pad = { t: 0, b: 0 }, className, start, numbered, onMove, people, words, quiet, stir = 0, hop, facing, tag, me }: {
   /** Who has eaten where. When given, faces stand on the map instead of food. */
-  people?: Record<string, Person[]>; words?: (p: Place) => Said | undefined; quiet?: boolean; stir?: number; hop?: string; /** The name plate under the chosen place. */ tag?: ReactNode; me?: Look
+  people?: Record<string, Person[]>; words?: (p: Place) => Said | undefined; quiet?: boolean; stir?: number; hop?: string; /** The place whose card is in front. */ facing?: string; /** The name plate under the chosen place. */ tag?: ReactNode; me?: Look
   places: Place[]; active?: string; onPick?: (id?: string) => void; you?: XY; onTap?: (at: XY) => void; ref?: Ref<MapHandle>; pad?: { t: number; b: number; l?: number }; className?: string; start?: { at: XY; k: number }; numbered?: boolean; onMove?: (middle: XY, k: number) => void
 }) {
   const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 0, h: 0 }), [v, setV] = useState<View>({ x: 0, y: 0, k: 0 }), now = useRef(v), raf = useRef(0)
@@ -165,7 +165,7 @@ export function CityMap({ places, active, onPick, you, onTap, ref, pad = { t: 0,
   const on2 = (p: XY): XY => ({ x: (p.x - v.x) * v.k + size.w / 2, y: (p.y - v.y) * v.k + size.h / 2 })
   const at = (p: XY): CSSProperties => { const s = on2(p); return { transform: `translate(${s.x}px, ${s.y}px)` } }
   const seen = (p: XY, m = 150) => { const { x, y } = on2(p); return x > -m && y > -m && x < size.w + m && y < size.h + m }
-  const px = people ? 56 : v.k < 0.55 ? 48 : v.k < 1 ? 58 : 66, [font, setFont] = useState(false), { marks, areas } = useMemo(() => (v.k ? arrange(pins, v.k, px, !!people, active, you) : { marks: [], areas: [] }), [pins, v.k, px, people, active, you, font])
+  const px = people ? 56 : v.k < 0.55 ? 48 : v.k < 1 ? 58 : 66, [font, setFont] = useState(false), { marks, areas } = useMemo(() => (v.k ? arrange(pins, v.k, px, !!people, active, you, facing) : { marks: [], areas: [] }), [pins, v.k, px, people, active, you, facing, font])
   useEffect(() => { document.fonts?.load(LABEL).then(() => setFont(true), () => {}) }, [])
   /** The place nearest to a tap, so small dots don't need a careful finger. */
   const near = (s: XY) => { const d = pins.map((q) => { const c = on2(q.at); return { id: q.p.id, d: Math.hypot(c.x - s.x, c.y - s.y) } }).sort((a, b) => a.d - b.d)[0]; return d && d.d < 30 ? d.id : undefined }
@@ -222,16 +222,16 @@ export function CityMap({ places, active, onPick, you, onTap, ref, pad = { t: 0,
         {v.k > 0.7 && TREES.map((p, i) => seen(p) && <span key={i} aria-hidden className="absolute top-0 left-0" style={at(p)}><span className="absolute bottom-2.5 left-0 block -translate-x-1/2"><Art name="tree" className="h-11 w-auto max-w-none" /></span></span>)}
         {v.k > 1.3 && map.stations.map(([n, x, y]) => { const p = { x: +x, y: +y }; return seen(p) && <span key={n} aria-hidden className="absolute top-0 left-0" style={at(p)}><span className="absolute grid size-4 -translate-1/2 place-items-center rounded-[5px] bg-secondary text-[10px] leading-none font-bold text-secondary-foreground">M</span></span> })}
         {marks.map(({ p, at: g, n, full, side, dx, dy }, i) => {
-          const on = p.id === active, who = people?.[p.id], q = talk[p.id] && !on && !quiet ? words?.(p) : undefined, size = who ? 56 : px
+          const on = p.id === active, who = people?.[p.id], q = talk[p.id] && !on && !quiet ? words?.(p) : undefined, size = who ? 56 : px, big = facing === p.id && !who
           if (!seen(g)) return null
           const badge = numbered && <span className="absolute -top-1.5 -left-1.5 z-10 grid size-6 place-items-center rounded-full bg-foreground text-[13px] leading-none font-bold text-background shadow-float">{n}</span>
           const face = !full ? <span className={cn('pop grid place-items-center rounded-full border-2 font-bold shadow-float', numbered ? 'size-6 border-background bg-foreground text-[13px] leading-none text-background' : 'size-4 border-paper')} style={numbered ? undefined : { background: KIND[kindOf(p)] }}>{numbered && n}</span>
-            : who ? <><Faces who={who} p={p} />{badge}</> : <><span aria-hidden className="ground absolute -bottom-[7%] h-[26%] w-[78%]" /><Sticker p={p} className="absolute inset-0" />{badge}</>
-          return <span key={p.id} className={cn('absolute top-0 left-0', onTap && 'pointer-events-none opacity-45', on ? 'z-20' : q || hop === p.id ? 'z-18' : full ? 'z-10' : 'z-15')} style={at({ x: g.x + dx / v.k, y: g.y + dy / v.k })}>
+            : who ? <><Faces who={who} p={p} />{badge}</> : <>{facing === p.id && <span aria-hidden className="spot absolute -bottom-[16%] h-[34%] w-[92%]" />}<span aria-hidden className="ground absolute -bottom-[7%] h-[26%] w-[78%]" /><Sticker p={p} className="absolute inset-0" />{badge}</>
+          return <span key={p.id} className={cn('absolute top-0 left-0', onTap && 'pointer-events-none opacity-45', on ? 'z-20' : q || hop === p.id || facing === p.id ? 'z-18' : full ? 'z-10' : 'z-15')} style={at({ x: g.x + dx / v.k, y: g.y + dy / v.k })}>
             {on && tag ? <Chosen p={p} tag={tag} />
               : <button type="button" aria-label={(numbered ? `${n}. ` : '') + (who ? `${who.map((w) => w.name.split(' ')[0]).join(', ')} at ` : '') + p.name} aria-pressed={on} onClick={() => { buzz(8); onPick?.(p.id) }} className={cn('absolute grid -translate-1/2 place-items-center', full ? 'press' : '')} style={full ? { width: who ? undefined : size, height: size } : { width: 26, height: 26 }}>
-                <span key={(who ? 'p' : 'f') + full} className="pop relative grid size-full place-items-center" style={{ '--i': performance.now() - born.current < 700 ? Math.min(i, 14) : 0 } as CSSProperties}><span key={stir} className={cn('relative grid size-full place-items-center transition-[scale] duration-100', stir > 0 && 'jiggle', hop === p.id && 'scale-140')}>{face}</span></span></button>}
-            {!on && side && <span aria-hidden className={cn('map-name pointer-events-none absolute text-[13px] leading-4 font-semibold whitespace-nowrap', side === 'r' ? '-translate-y-1/2' : side === 'l' ? '-translate-x-full -translate-y-1/2' : '-translate-x-1/2')} style={side === 'r' ? { left: size / 2 + 3 } : side === 'l' ? { left: -size / 2 - 3 } : { top: who ? size / 2 + 6 : size * 0.46 + 7 }}>{p.name}</span>}
+                <span key={(who ? 'p' : 'f') + full} className="pop relative grid size-full place-items-center" style={{ '--i': performance.now() - born.current < 700 ? Math.min(i, 14) : 0 } as CSSProperties}><span key={stir} className={cn('relative grid size-full place-items-center transition-[scale] duration-150', stir > 0 && 'jiggle', (hop === p.id || (facing === p.id && !hop)) && 'scale-140')}>{face}</span></span></button>}
+            {!on && side && <span aria-hidden className={cn('map-name pointer-events-none absolute text-[13px] leading-4 font-semibold whitespace-nowrap', side === 'r' ? '-translate-y-1/2' : side === 'l' ? '-translate-x-full -translate-y-1/2' : '-translate-x-1/2')} style={side === 'r' ? { left: size / 2 + (big ? 16 : 3) } : side === 'l' ? { left: -size / 2 - (big ? 16 : 3) } : { top: who ? size / 2 + 6 : size * (big ? 0.8 : 0.46) + 7 }}>{p.name}</span>}
             {q && full && <Bubble key={'q' + p.id} said={q} seed={i} up={size / 2 + 8} left={talk[p.id] === 'l'} />}</span>
         })}
         {you && seen(you) && <span className="pointer-events-none absolute top-0 left-0 z-15" style={at(you)}><span className="absolute bottom-0 left-0 block w-19 -translate-x-1/2 translate-y-1"><Character stand look={lookOf({ id: 'you', look: me })} className="cutout" /></span><span className="sr-only">You are here</span></span>}

@@ -4,6 +4,7 @@ import { useStore } from '../lib/store'
 import { Plate } from '../components/Art'
 import { AskRow, PostCard } from '../components/posts'
 import { ChallengePeek } from '../components/progress'
+import { Bar as Top } from '../components/Slots'
 import { Button, Chip, Empty, Tabs } from '../components/ui'
 
 const STARTERS = ['Quiet cafe to work from in ', 'Dinner for two under ₹1,500 in ', 'Breakfast with parents in ']
@@ -11,7 +12,7 @@ const STARTERS = ['Quiet cafe to work from in ', 'Dinner for two under ₹1,500 
 export function AskBox() {
   const s = useStore()
   return (
-    <section aria-labelledby="hungry" className="rounded-b-tile field-peach px-5 pt-9 pb-5 text-on-field @xl:px-6">
+    <section aria-labelledby="hungry" className="-mt-15 rounded-b-tile field-peach px-5 pt-16 pb-5 text-on-field @xl:px-6">
       <div className="flex items-end justify-between gap-3"><h1 id="hungry" className="display pb-1 text-[40px] @xl:pb-2 @xl:text-[58px]">What are you hungry for?</h1><Plate className="-mt-1 -mr-1 w-26 shrink-0 @xl:w-36" /></div>
       <button type="button" onClick={() => s.openComposer({ kind: 'ask' })} className="mt-3 flex h-13 w-full items-center press rounded-ctl bg-surface px-5 text-left shadow-float text-[17px] text-muted-foreground hover:bg-accent">Ask people who eat around here</button>
       <div className="no-bar -mx-5 mt-3 flex gap-2 overflow-x-auto px-5 @xl:-mx-6 @xl:px-6">{STARTERS.map((t) => <button key={t} type="button" onClick={() => s.openComposer({ kind: 'ask', text: t })} className="press h-10 shrink-0 rounded-ctl bg-on-field/7 px-3.5 text-[15px] font-medium whitespace-nowrap hover:bg-on-field/8">{t.replace(/ in $/, '')}</button>)}</div>
@@ -33,7 +34,8 @@ export function Home() {
   const waiting = s.asks.filter((a) => a.by !== 'you' && !s.recs.some((r) => r.askId === a.id))
   const list = s.preview === 'empty' ? [] : posts
   return (
-    <div className="pb-32">
+    <div className="pb-16">
+      <Top name="Questions" />
       <AskBox />
       <div className="px-5">
         <Tabs className="mt-3 mb-7" label="Feed" value={tab} onChange={setTab} items={[['all', 'Everyone'], ['follow', 'Following'], ['near', 'Near me']]} />

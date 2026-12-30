@@ -1,4 +1,4 @@
-import { AREAS, type Area, type Ask, type Cat, type Place } from './data'
+import { AREAS, CATS, INTENTS, type Area, type Ask, type Cat, type Place, type Rec } from './data'
 
 /** Loose text match: lower case, no punctuation, "and" for "&". */
 export const norm = (s: string) => s.toLowerCase().replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
@@ -69,3 +69,11 @@ export function placeInText(text: string, places: Place[]) {
 }
 
 export const isArea = (s: string): s is (typeof AREAS)[number] => (AREAS as readonly string[]).includes(s)
+
+/** Every place that fits a search, by name or by what it serves, is good for, or what people wrote. The list and the map both use this, so they always agree. */
+export function matching(q: string, places: Place[], recs: Rec[]) {
+  const t = norm(q); if (!t) return places
+  const named = new Set(findPlaces(q, places, 20).map((p) => p.id))
+  return places.filter((p) => { if (named.has(p.id)) return true
+    const all = norm([p.name, p.area, p.cuisine, p.dish, ...p.cats.map((c) => CATS[c]), ...p.good.map((g) => INTENTS[g].label), ...recs.filter((r) => r.place === p.id).flatMap((r) => [r.text, ...r.tags])].join(' ')); return t.split(' ').every((w) => all.includes(w)) })
+}

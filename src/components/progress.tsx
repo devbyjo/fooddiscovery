@@ -3,7 +3,7 @@ import { Dialog } from '@base-ui/react/dialog'
 import { ArrowsClockwiseIcon, CaretRightIcon, CheckIcon, XIcon } from '@phosphor-icons/react'
 import { cn } from '../lib/cn'
 import type { Person, Place } from '../lib/data'
-import { buzz } from '../lib/feel'
+import { buzz, grab } from '../lib/feel'
 import { call, LIVE, type Shown } from '../lib/live'
 import { match } from '../lib/taste'
 import { go, onReveal, plural, useStore, when, type News, type Win as Earned } from '../lib/store'
@@ -13,6 +13,7 @@ import { CHALLENGES, LEVELS, MEASURE, PAGES, STAMPS, WHY, stamp, type ChallengeI
 import { Art, type ArtName } from './Art'
 import { Character, lookOf } from './Character'
 import { Note } from './controls'
+import { Bar as Top } from './Slots'
 import { Button, Sheet } from './ui'
 
 /* The quiet layer: a Food Passport, five levels and a few challenges. Built from these parts, everywhere. */
@@ -43,7 +44,7 @@ export function StampArt({ id, at, className, named, slam, i = 0 }: { id: StampI
     <span aria-hidden className={cn('stamp relative block aspect-[5/6] shrink-0', slam && 'slam', className)} style={{ '--i': i } as CSSProperties}>
       <svg viewBox="0 0 100 120" preserveAspectRatio="none" className={cn('absolute inset-0 size-full overflow-visible', at && 'stamp-paper')}><path d={EDGE} fill={at ? 'var(--paper)' : 'transparent'} stroke={at ? 'none' : 'var(--dash)'} strokeWidth="1.4" strokeDasharray={at ? undefined : '3.4 2.6'} /></svg>
       <span className={'absolute inset-x-[9%] inset-y-[7.5%] overflow-hidden rounded-[3px]'} style={{ background: at ? `var(--pale-${s.tint})` : undefined }}>
-        <Art name={s.art as ArtName} className={cn('absolute inset-x-[8%] w-[84%]', !at && 'opacity-30 grayscale dark-lift', named ? 'top-[7%] h-[66%]' : 'top-[10%] h-[80%]')} />
+        <Art name={s.art as ArtName} className={cn('absolute inset-x-[8%] w-[84%]', !at && 'opacity-55', named ? 'top-[7%] h-[66%]' : 'top-[10%] h-[80%]')} />
         {named && <span className={cn('title absolute inset-x-[5%] bottom-[5.5%] text-center text-[10.5cqw] leading-none', at ? 'text-paper-ink' : 'text-muted-foreground')}>{s.name}</span>}
       </span>
       {at && <Postmark at={at} className="postmark top-[2%] -right-[12%] w-[72%] rotate-[14deg]" />}
@@ -126,7 +127,7 @@ function ChallengeRow({ c }: { c: Challenge }) {
 export function Challenges() {
   const s = useStore(), start = useStart(), p = s.progress
   return <section className="mt-10" aria-labelledby="challenges"><h2 id="challenges" className="display text-[26px]">Something to try</h2><p className="mt-1.5 text-muted-foreground">No deadlines. Swap any that don't suit you.{p.done > 0 && ` ${plural(p.done, 'challenge')} done so far.`}</p>
-    <ul className="mt-4 grid gap-2.5">{p.challenges.map((c) => <li key={c.group + c.id} className="rounded-tile card p-4"><ChallengeRow c={c} /><div className="mt-3.5 flex gap-2"><Button look="outline" small onClick={() => start(c.id)}>{GO[c.id] ?? 'Find places'}</Button><Button look="ghost" small aria-label={`Swap ${CHALLENGES[c.id].name} for another`} onClick={() => s.swap(c.group)}><ArrowsClockwiseIcon size={17} aria-hidden />Swap</Button></div></li>)}</ul></section>
+    <ul className="no-bar -mx-5 mt-4 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5" onPointerDown={grab}>{p.challenges.map((c) => <li key={c.group + c.id} className="flex w-70 shrink-0 snap-start flex-col rounded-tile card p-4"><ChallengeRow c={c} /><div className="mt-auto flex gap-2 pt-3.5"><Button look="outline" small onClick={() => start(c.id)}>{GO[c.id] ?? 'Find places'}</Button><Button look="ghost" small aria-label={`Swap ${CHALLENGES[c.id].name} for another`} onClick={() => s.swap(c.group)}><ArrowsClockwiseIcon size={17} aria-hidden />Swap</Button></div></li>)}</ul></section>
 }
 /** One challenge, tucked between posts. It can be put away. */
 export function ChallengePeek({ among, className }: { among?: ChallengeId[]; className?: string }) {
@@ -212,9 +213,10 @@ export function TheirProgress({ p }: { p: Person }) {
 // ---- the passport
 export function Passport() {
   const s = useStore(), p = s.progress, ideas = useIdeas(), open = p.stamps.filter((x) => !x.at && x.n > 0).sort((a, b) => b.n / b.goal - a.n / a.goal), n = open.find((x) => ideas(x.id, 1).length) ?? open[0], tips = n ? ideas(n.id, 2) : [], areas = new Set(p.finds.map((f) => f.area).filter((a) => a !== 'Bengaluru')).size, you = s.person('you')
-  if (!s.joined) return <div className="px-5 pt-9 pb-32 text-center"><StampArt id="basavanagudi" at={Date.now()} named className="mx-auto mt-6 w-40 -rotate-3" /><h1 className="display mt-7 text-[34px]">Every meal leaves a mark</h1><p className="mx-auto mt-2 mb-6 max-w-80 text-muted-foreground">Join, tell people where you've eaten, and collect a stamp for every neighbourhood and kind of food.</p><Button onClick={() => s.setSheet({ kind: 'join' })}>Join</Button></div>
+  if (!s.joined) return <div className="px-5 pt-1 pb-16 text-center"><Top name="Food Passport" /><StampArt id="basavanagudi" at={Date.now()} named className="mx-auto mt-6 w-40 -rotate-3" /><h1 className="display mt-7 text-[34px]">Every meal leaves a mark</h1><p className="mx-auto mt-2 mb-6 max-w-80 text-muted-foreground">Join, tell people where you've eaten, and collect a stamp for every neighbourhood and kind of food.</p><Button onClick={() => s.setSheet({ kind: 'join' })}>Join</Button></div>
   return (
-    <div className="px-5 pt-9 pb-32">
+    <div className="px-5 pt-1 pb-16">
+      <Top name="Food Passport" />
       {s.show && <Sample />}
       <header className="relative overflow-hidden rounded-[28px] bg-secondary p-5 pb-5 text-secondary-foreground [--focus-ring:var(--secondary-foreground)]">
         <svg viewBox="0 0 200 200" aria-hidden className="absolute -right-10 -bottom-16 size-64 opacity-18" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="100" cy="100" r="96" /><circle cx="100" cy="100" r="88" strokeDasharray="3 7" /><circle cx="100" cy="100" r="62" /></svg>

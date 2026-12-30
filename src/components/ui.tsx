@@ -134,7 +134,7 @@ export function PhotoPicker({ value, onChange, label = 'Add a photo' }: { value?
 }
 
 export function Empty({ title, text, action, mood = 'lonely' }: { title: string; text: string; action?: ReactNode; mood?: 'hungry' | 'lonely' | 'lost' }) {
-  return <div className="py-8 text-center"><Plate mood={mood} className="mx-auto mb-5 w-44" /><h2 className="title mx-auto max-w-80 text-2xl">{title}</h2><p className="mx-auto mt-2 mb-5 max-w-90 text-muted-foreground">{text}</p>{action}</div>
+  return <div className="py-3 text-center"><Plate mood={mood} className="mx-auto mb-3 w-34" /><h2 className="title mx-auto max-w-80 text-2xl">{title}</h2><p className="mx-auto mt-2 mb-5 max-w-90 text-muted-foreground">{text}</p>{action}</div>
 }
 
 function ToastList() {

@@ -1,7 +1,8 @@
-import { CheckIcon, CopyIcon, EyeIcon, LinkSimpleIcon, PlusIcon, SwatchesIcon } from '@phosphor-icons/react'
+import { BowlFoodIcon, CaretRightIcon, CheckIcon, CopyIcon, EyeIcon, InfoIcon, LinkSimpleIcon, MoonIcon, PlusIcon, SmileyIcon, SunIcon, SwatchesIcon, UserCircleIcon, type Icon } from '@phosphor-icons/react'
 import { go, plural, say, useStore } from '../lib/store'
 import { ListCover } from './posts'
 import { LIVE, reason } from '../lib/live'
+import { setShade, useShade } from '../lib/shade'
 import { LevelSheet, StampSheet } from './progress'
 import type { StampId } from '../game/rules'
 import { Confirm } from './controls'
@@ -36,7 +37,7 @@ function Collect({ placeId, close }: { placeId: string; close: () => void }) {
   )
 }
 
-const WORKS = ['A profile, a food character with a mood you pick, and food questions that change your map, picks and suggestions', 'Asking, recommending, collections, comments, votes, follows, saves and visits', 'Search, filters, spelling mistakes and old place names', 'Duplicate checks for places and questions', 'The map: drag, pinch, one-thumb zoom at the edges, nearest places, spin or shake to pick', 'Buzzing: real places named in public posts on X and in food guides, with links', 'A Food Passport with stamps, levels and open-ended challenges, worked out from what you really do here', 'Photo upload and draft keeping', 'Everything you add, kept in this browser only']
+const WORKS = ['A profile, a food character with a mood you pick, and food questions that change your map, picks and suggestions', 'Asking, recommending, collections, comments, votes, follows, saves and visits', 'Search, filters, spelling mistakes and old place names', 'Duplicate checks for places and questions', 'The map: drag, pinch, swipe the cards to move around, nearest places, spin or shake to pick', 'Discover: a stack of places to swipe, picked from your answers and the time of day', 'Buzzing: real places named in public posts on X and in food guides, with links', 'A Food Passport with stamps, levels and open-ended challenges, worked out from what you really do here', 'Photo upload and draft keeping', 'Everything you add, kept in this browser only']
 const NOT = ['Other people. Everyone else here is invented, along with their levels and how many found them helpful, and nobody can find your own tips helpful yet', 'Your passport lives in this browser, so someone who knows how could change it. The server that checks it is written and tested, but not running', 'Buzzing is a one-time snapshot. It does not refresh, and it cannot read Instagram or Reddit', 'Accounts, a shared database and live notifications', 'Short public links and link previews', 'Reporting, blocking and moderation', 'Food models stand in for members\u2019 photos', 'Place details are samples and map pins are approximate. Check them before launch']
 function Proto({ close }: { close: () => void }) {
   const s = useStore()
@@ -54,6 +55,13 @@ function Proto({ close }: { close: () => void }) {
 function Reset() {
   const s = useStore()
   return <Confirm trigger={<Button look="outline" />} label="Reset the prototype" title="Reset the prototype?" action="Delete and reset" onConfirm={s.reset}>This deletes everything you added in this browser. It can't be undone.</Confirm>
+}
+
+/** Everything about you and how Tindi looks, out of the way of your profile. */
+function Settings() {
+  const s = useStore(), dark = useShade() === 'dark'
+  const rows: [Icon, string, () => void][] = [...(s.joined ? [[UserCircleIcon, 'Change your character', () => s.setSheet({ kind: 'edit', id: 'look' })], [SmileyIcon, 'Change your mood', () => s.setSheet({ kind: 'edit', id: 'mood' })], [BowlFoodIcon, 'What you like to eat', () => s.setSheet({ kind: 'edit', id: 'taste' })]] as [Icon, string, () => void][] : []), [dark ? SunIcon : MoonIcon, dark ? 'Switch to light mode' : 'Switch to dark mode', () => setShade(dark ? 'light' : 'dark')], [InfoIcon, LIVE ? 'Account' : 'About this prototype', () => s.setSheet({ kind: 'proto' })]]
+  return <ul className="-mx-2 pb-2">{rows.map(([I, t, run]) => <li key={t}><button type="button" onClick={run} className="flex h-15 w-full items-center gap-4 rounded-tile px-3 text-left text-[18px] font-medium hover:bg-accent"><I size={24} aria-hidden />{t}<CaretRightIcon size={17} aria-hidden className="ml-auto text-muted-foreground" /></button></li>)}</ul>
 }
 
 /** Live version: your account, and what Tindi does with it. */
@@ -85,6 +93,7 @@ export function Sheets() {
   if (x.kind === 'share') return <Sheet open onClose={close} title="Share"><Share to={x.id!} close={close} /></Sheet>
   if (x.kind === 'collect') return <Sheet open onClose={close} title="Add to a collection"><Collect placeId={x.id!} close={close} /></Sheet>
   if (x.kind === 'join' || x.kind === 'edit') return null
+  if (x.kind === 'settings') return <Sheet open onClose={close} title="Settings"><Settings /></Sheet>
   if (x.kind === 'progress') return <LevelSheet close={close} />
   if (x.kind === 'stamp') return <StampSheet key={x.id} id={x.id as StampId} close={close} />
   if (x.kind === 'report') return <Sheet open onClose={close} title="What's wrong with it?"><Report to={x.id!} close={close} /></Sheet>

@@ -4,6 +4,7 @@ import { cn } from '../lib/cn'
 import { AREAS, CATS, PRICE, VERDICT, type Area, type Cat, type Place, type Verdict } from '../lib/data'
 import { findPlaces, guess, similarAsks } from '../lib/guess'
 import { siteOf } from '../lib/buzz'
+import { grab } from '../lib/feel'
 import { reason } from '../lib/live'
 import { go, plural, say, useStore } from '../lib/store'
 import { Art, Mood } from './Art'
@@ -14,6 +15,9 @@ import { Button, Chip, Field, PhotoPicker, Sheet } from './ui'
 const Group = ({ label, note, children }: { label: string; note?: string; children: ReactNode }) => (
   <fieldset className="m-0 min-w-0 border-0 p-0"><legend className="mb-2 p-0 font-semibold">{label}{note && <span className="ml-2 font-normal text-muted-foreground">{note}</span>}</legend>{children}</fieldset>
 )
+
+/** Optional answers on one line, so the thing worth writing stays the biggest thing in the form. */
+const Row = ({ children }: { children: ReactNode }) => <div onPointerDown={grab} className="no-bar -mx-5 flex gap-2 overflow-x-auto px-5 py-0.5">{children}</div>
 
 /** The one way to name a place anywhere in Tindi. Search first, add only when nothing fits. */
 export function PlacePicker({ value, onPick, exclude = [], autoFocus, label = 'Which place?' }: { value?: Place; onPick: (p?: Place) => void; exclude?: string[]; autoFocus?: boolean; label?: string }) {
@@ -45,7 +49,7 @@ function usePost() {
   return { busy, failed, run: async (work: () => unknown) => { if (busy) return; setBusy(true); setFailed(false); try { await s.send(work) } catch { setFailed(true) } setBusy(false) } }
 }
 const Foot = ({ post, label, onSubmit, note, worth }: { post: ReturnType<typeof usePost>; label: string; onSubmit: () => void; note?: string; worth?: ReturnType<ReturnType<typeof useStore>['worth']> }) => (
-  <div className="flex items-center justify-between gap-3"><p role="status" className={cn('flex-1 text-[15px]', post.failed ? 'font-medium text-danger' : 'text-muted-foreground')}>{post.failed ? "That didn't go through. Everything you wrote is still here." : (worthNote(worth) ?? note)}</p><Button busy={post.busy} onClick={onSubmit}>{post.failed ? 'Try again' : label}</Button></div>
+  <div><p role="status" className={cn('pb-2.5 text-center text-[15px] text-pretty empty:hidden', post.failed ? 'font-medium text-danger' : 'text-muted-foreground')}>{post.failed ? "That didn't go through. Everything you wrote is still here." : (worthNote(worth) ?? note)}</p><Button className="h-13 w-full" busy={post.busy} onClick={onSubmit}>{post.failed ? 'Try again' : label}</Button></div>
 )
 type FormProps = { frame: (body: ReactNode, foot: ReactNode) => ReactNode; close: () => void }
 
@@ -64,8 +68,8 @@ function AskForm({ frame, close }: FormProps) {
     <Field label="What are you looking for?" multiline={3} big value={f.title} onText={(title) => up({ title })} error={err} autoFocus maxLength={140} placeholder="Quiet place in Jayanagar for a long lunch with my parents" id="ask-title" />
     {alike.length > 0 && <section className="rounded-tile card p-4 pb-1"><h3 className="font-semibold">Already being discussed</h3><ul className="divide-y divide-border">{alike.map((a) => <li key={a.id}><button type="button" onClick={() => { close(); go('ask-' + a.id) }} className="w-full py-2.5 text-left hover:underline">{a.title} <span className="text-muted-foreground">{plural(new Set(s.recs.filter((r) => r.askId === a.id).map((r) => r.place)).size, 'place')}</span></button></li>)}</ul></section>}
     {!edit && (area || cat) ? <div><p className="mb-2 font-semibold">Picked up from your question</p><div className="flex flex-wrap gap-2">{area && <Chip on onClick={() => setEdit(true)}>{area}</Chip>}{cat && <Chip on onClick={() => setEdit(true)}>{CATS[cat]}</Chip>}<Button look="ghost" small onClick={() => setEdit(true)}>Change</Button></div></div>
-      : <><Group label="Area" note="Optional"><div className="flex flex-wrap gap-2">{AREAS.map((a) => <Chip key={a} on={area === a} onClick={() => { setEdit(true); up({ area: a }) }}>{a}</Chip>)}</div></Group>
-        <Group label="Kind of food or place" note="Optional"><div className="flex flex-wrap gap-2">{(Object.keys(CATS) as Cat[]).map((k) => <Chip key={k} on={cat === k} onClick={() => { setEdit(true); up({ cat: k }) }}>{CATS[k]}</Chip>)}</div></Group></>}
+      : <><Group label="Area" note="Optional"><Row>{AREAS.map((a) => <Chip key={a} on={area === a} onClick={() => { setEdit(true); up({ area: a }) }}>{a}</Chip>)}</Row></Group>
+        <Group label="Kind of food or place" note="Optional"><Row>{(Object.keys(CATS) as Cat[]).map((k) => <Chip key={k} on={cat === k} onClick={() => { setEdit(true); up({ cat: k }) }}>{CATS[k]}</Chip>)}</Row></Group></>}
     {more ? <><Field label="Anything else that helps?" multiline={2} value={f.body ?? ''} onText={(body) => up({ body })} placeholder="How many people, dietary needs, what you've already tried" id="ask-body" />
       <Group label="Budget per person" note="Optional"><div className="flex gap-2">{PRICE.slice(1).map((b) => <Chip key={b} on={f.budget === b} onClick={() => up({ budget: f.budget === b ? undefined : b })}>{b}</Chip>)}</div></Group><PhotoPicker value={f.photo} onChange={(photo) => up({ photo })} /></>
       : <Button look="outline" className="justify-self-start" onClick={() => setMore(true)}><PlusIcon size={18} aria-hidden />Add details, budget or a photo</Button>}
@@ -94,11 +98,11 @@ function RecForm({ frame, close }: FormProps) {
       <Group label="Have you been?"><div className="grid grid-cols-2 gap-2">{([[true, 'Yes, I have been'], [false, 'No, I heard about it']] as const).map(([v, t]) => <Chip key={t} on={f.been === v} className="h-12 justify-center max-[400px]:px-2" onClick={() => up({ been: v })}>{t}</Chip>)}</div>{err.been && <p role="alert" className="mt-1.5 text-[15px] text-danger">{err.been}</p>}</Group>
       <Field label={f.been === false ? 'What did you hear?' : 'Why should they go?'} multiline={3} value={f.text} onText={(text) => up({ text })} error={err.text} placeholder="What to order, where to sit, when to go" maxLength={400} id="rec-text" />
       {f.been === false && <Field label="Where did you see it?" value={f.link ?? ''} onText={(link) => up({ link })} error={err.link} hint={siteOf(f.link) ? `Will show as \u201cSeen on ${siteOf(f.link)}\u201d` : 'Optional'} placeholder="Paste an Instagram, Reddit or X link" id="rec-link" />}
-      <Group label="Good to know" note="Optional"><div className="flex flex-wrap gap-2">{TAGS.map((t) => <Chip key={t} on={f.tags.includes(t)} onClick={() => up({ tags: f.tags.includes(t) ? f.tags.filter((x) => x !== t) : [...f.tags, t] })}>{t}</Chip>)}</div></Group>
+      <Group label="Good to know" note="Optional"><Row>{TAGS.map((t) => <Chip key={t} on={f.tags.includes(t)} onClick={() => up({ tags: f.tags.includes(t) ? f.tags.filter((x) => x !== t) : [...f.tags, t] })}>{t}</Chip>)}</Row></Group>
       <PhotoPicker value={f.photo} onChange={(photo) => up({ photo })} />
       {!ask && (linking ? <Group label="Which question does this answer?"><ul className="divide-y divide-border">{s.asks.filter((a) => a.by !== 'you').slice(0, 5).map((a) => <li key={a.id}><button type="button" className="w-full py-2.5 text-left hover:underline" onClick={() => { up({ askId: a.id }); setLinking(false) }}>{a.title}</button></li>)}</ul></Group> : <Button look="outline" className="justify-self-start" onClick={() => setLinking(true)}><ChatCircleDotsIcon size={20} aria-hidden />Attach to a question</Button>)}
     </>}
-  </div>, <Foot post={post} label="Recommend" onSubmit={submit} note={pl && f.been === false ? 'Shown as “Heard about it”' : undefined} worth={pl && f.been !== undefined ? s.worth((x) => x.rec({ id: 'draft', at: Date.now(), place: pl.id, text: f.text, been: f.been!, link: f.link, askId: f.askId })) : undefined} />)
+  </div>, pl && <Foot post={post} label="Recommend" onSubmit={submit} note={pl && f.been === false ? 'Shown as “Heard about it”' : undefined} worth={pl && f.been !== undefined ? s.worth((x) => x.rec({ id: 'draft', at: Date.now(), place: pl.id, text: f.text, been: f.been!, link: f.link, askId: f.askId })) : undefined} />)
 }
 
 function ListForm({ frame, close }: FormProps) {
@@ -141,7 +145,7 @@ function VisitForm({ frame, close }: FormProps) {
 
 const KINDS = [
   ['ask', 'Ask', 'Get places from people who know the area', 'ask', 'field-peach text-on-field'],
-  ['rec', 'Recommend a place', 'One place and why it is worth going', 'filter', 'bg-surface text-foreground'],
+  ['rec', 'Recommend a place', 'One place and why it is worth going', 'filter', 'field-orange text-on-field'],
   ['list', 'Make a collection', 'A few places with notes, on one shareable page', 'lists', 'field-blue text-on-field'],
 ] as const
 

@@ -71,7 +71,7 @@ const cut = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter((y) => y !== x) :
 function useStoreValue() {
   const [s, set] = useState<Persisted>(load)
   const [composer, putComposer] = useState<Composer>(null)
-  const [sheet, putSheet] = useState<{ kind: 'share' | 'collect' | 'join' | 'edit' | 'proto' | 'progress' | 'stamp' | 'report'; id?: string; then?: () => void } | null>(null)
+  const [sheet, putSheet] = useState<{ kind: 'share' | 'collect' | 'join' | 'edit' | 'proto' | 'settings' | 'progress' | 'stamp' | 'report'; id?: string; then?: () => void } | null>(null)
   // A message never sits on top of a form
   const openComposer = (c: Composer) => { if (c) toasts.close(); putComposer(c) }
   const setSheet = (x: typeof sheet) => { if (x) toasts.close(); putSheet(x) }

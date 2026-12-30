@@ -41,7 +41,10 @@ npm run build
 | `src/components/Machine.tsx` | The pick-for-me machine and its reels |
 | `src/art` | The finished pictures. `machine.json` says where the holes in the machine are |
 | `art` | How the pictures are made: `decals.py` prints the labels, `kit.py` has the modelling tools, `food.py` and `extra.py` hold the models, `run.py` renders them and `export.py` trims them for the app. Needs Python with `bpy` (Blender). `avatars` redraws the characters from the original sheet: `parts.py` has the shapes, `fit.py` matches the colours and `moods.py` has the faces and `emit.py` writes the files. Point `AVATAR_SHEET` and `MOOD_SHEET` at the two sheets first |
-| `src/screens/MapHome.tsx` | The home screen: the map, the round buttons, spin or shake to pick, and what the map shows for each sheet |
+| `src/screens/MapHome.tsx` | The home screen: the map, the kinds row, the strip of place cards that moves with it, spin or shake to pick, and what the map shows for each sheet |
+| `src/components/Nav.tsx` | Map, Discover, add, Saved and You: a bar on phones, a rail on wide screens |
+| `src/components/cards.tsx` | The map's cards, the swipe stack, shelves, and the one save button used everywhere |
+| `src/components/Slots.tsx` | Lets a page put its actions in the sheet's top bar and its main button at the bottom |
 | `src/components/RouteSheet.tsx` | The one sheet every page opens in. Drag, snap and close live here |
 | `src/components/CityMap.tsx` | The map itself: drag, pinch, one-thumb edge zoom, stickers, faces and speech bubbles |
 | `src/lib/feel.ts` | Vibration, shake and reduced motion |
