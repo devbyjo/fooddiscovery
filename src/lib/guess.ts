@@ -1,4 +1,4 @@
-import { AREAS, CATS, INTENTS, type Area, type Ask, type Cat, type Place, type Rec } from './data'
+import { AREAS, CATS, INTENTS, type Area, type Ask, type Cat, type Place, type Rec } from './data.ts'
 
 /** Loose text match: lower case, no punctuation, "and" for "&". */
 export const norm = (s: string) => s.toLowerCase().replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()

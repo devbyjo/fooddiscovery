@@ -1,6 +1,7 @@
 import { DIETS, AREAS, CATS, INTENTS } from '../src/lib/data.ts'
 import { AVATARS, MOODS } from '../src/lib/look.ts'
 import type { Db } from './db.ts'
+import { gallery, type Shots } from './google.ts'
 import { Refused, type Kind, type Service } from './service.ts'
 import { SESSION_SECONDS, type Profile, type SignIn } from './signin.ts'
 import { world } from './world.ts'
@@ -34,15 +35,17 @@ const SHAPES_IN: Record<string, Shape> = {
 }
 async function json(req: Request, kind: string) { const t = await req.text(); if (t.length > 40_000) throw new Refused(413, 'too_big'); let b: unknown; try { b = JSON.parse(t || '{}') } catch { throw new Refused(400, 'not_json') } return shaped(SHAPES_IN[kind], b) }
 
-export type Options = { site: string; admins?: string[]; perMinute?: number }
+export type Options = { site: string; admins?: string[]; perMinute?: number; shots?: Shots }
 /** One request in, one answer out. Runs the same on Vercel, in tests and on your own machine. */
-export function api(db: Db, s: Service, auth: SignIn, { site, admins = [], perMinute = 40 }: Options) {
+export function api(db: Db, s: Service, auth: SignIn, { site, admins = [], perMinute = 40, shots }: Options) {
+  const show = gallery(shots)
   const secure = site.startsWith('https:'), name = secure ? '__Host-tindi' : 'tindi', cookie = (v: string, age: number) => `${name}=${v}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${secure ? '; Secure' : ''}`
   const send = (data: unknown, status = 200, more: Record<string, string> = {}) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...more } })
   return async (req: Request): Promise<Response> => {
     try {
       const url = new URL(req.url), path = (url.searchParams.get('__p') ?? url.pathname.replace(/^\/api\//, '')).split('/').filter(Boolean).map(decodeURIComponent), [kind, ref, extra] = path, at = `${req.method} ${kind}${ref ? '/:id' : ''}${extra ? '/' + extra : ''}`
       if (at === 'GET photos/:id') { if (!UUID.test(ref)) throw new Refused(404, 'no_such_photo'); return new Response(new Uint8Array(await s.seePhoto(ref)), { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } }) }
+      if (kind === 'google' && req.method === 'GET') return await show(req, path)
       if (at === 'GET people/:id/progress') return send(await s.profile(ref))
       const session = (req.headers.get('cookie') ?? '').split(/; */).find((c) => c.startsWith(name + '='))?.slice(name.length + 1), me = await auth.who(session)
       const admin = !!me && admins.length > 0 && admins.includes((await db.q<{ email: string }>('select email from accounts where person = $1', [me]))[0]?.email)

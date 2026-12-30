@@ -16,6 +16,9 @@ create table if not exists taps (person text not null references people on delet
 create table if not exists places (
   id text primary key, name text not null check (length(trim(name)) between 2 and 60), area text not null, cats text[] not null default '{}', added_by text references people on delete set null, at timestamptz not null default now()
 );
+-- The only thing of Google's we may keep is which of their places is which. The other table is the brake on the bill.
+create table if not exists google_ids (place text primary key references places on delete cascade, google text not null, at timestamptz not null default now());
+create table if not exists google_use (month text primary key, n int not null);
 create table if not exists photos (id uuid primary key, author text not null references people on delete cascade, sha256 text not null, bytes bytea not null check (length(bytes) <= 600000), at timestamptz not null default now());
 create index if not exists photos_sha on photos (sha256);
 create table if not exists asks (

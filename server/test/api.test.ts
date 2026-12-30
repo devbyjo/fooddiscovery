@@ -3,7 +3,8 @@ import { after, before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { randomUUID as uuid } from 'node:crypto'
 import { build } from '../setup.ts'
-import { service } from '../service.ts'
+import { inDb } from '../google.ts'
+import { Refused, service } from '../service.ts'
 import { start } from './world.ts'
 
 const SITE = 'http://tindi.test'
@@ -114,4 +115,11 @@ test('leaving takes everything of yours with you', async () => {
 })
 test('hammering the API gets a polite no', async () => {
   const slow = build(w.db, async () => {}, SITE, [], () => clock, 5), codes = []; await w.db.q('delete from taps'); for (let i = 0; i < 7; i++) codes.push((await slow(new Request(SITE + '/api/saves', { method: 'POST', headers: { origin: SITE, cookie: cookies.get('asha')! }, body: '{"kind":"place","ref":"toit"}' }))).status); assert.deepEqual(codes.slice(-2), [429, 429])
+})
+test("Google's photos: open to everyone, with the monthly brake kept in the database", async () => {
+  const keep = inDb(w.db); assert.equal(await keep.id('mtr'), undefined); await keep.keep('mtr', 'g1'); assert.equal(await keep.id('mtr'), 'g1'); await keep.keep('mtr'); assert.equal(await keep.id('mtr'), undefined); await keep.keep('mtr', 'g1')
+  const went = await Promise.all(Array.from({ length: 12 }, () => keep.count('2026-12', 5))); assert.equal(went.filter(Boolean).length, 5, 'never one over, even all at once'); assert.equal(await keep.count('2027-01', 0), false); assert.equal(await keep.count('2027-01', 5), true)
+  assert.equal((await keep.find('mtr'))?.name, 'MTR'); assert.equal(await keep.find('nope'), undefined)
+  assert.deepEqual(await call(undefined, 'GET', '/google'), { on: false, status: 200 }); const on = build(w.db, async () => {}, SITE, [], undefined, undefined, async (p) => { if (p !== 'vb') throw new Refused(404, 'no_photos'); return { total: 1, url: 'https://x.test/a.jpg', w: 1, h: 1, by: [] } })
+  assert.equal((await on(new Request(SITE + '/api/google/vb/0'))).status, 200); assert.equal((await on(new Request(SITE + '/api/google/mtr/0'))).status, 404)
 })

@@ -5616,7 +5616,7 @@ var require_fetch = __commonJS({
   "node_modules/nodemailer/lib/fetch/index.js"(exports, module) {
     "use strict";
     var http = __require("http");
-    var https = __require("https");
+    var https2 = __require("https");
     var urllib = __require("url");
     var zlib = __require("zlib");
     var PassThrough = __require("stream").PassThrough;
@@ -5646,7 +5646,7 @@ var require_fetch = __commonJS({
       let finished = false;
       let cookies;
       let body;
-      let handler = parsed.protocol === "https:" ? https : http;
+      let handler = parsed.protocol === "https:" ? https2 : http;
       let headers = {
         "accept-encoding": "gzip,deflate",
         "user-agent": "nodemailer/" + packageData.version
@@ -17174,51 +17174,67 @@ var NOTICES = [
   { id: "n5", type: "follow", by: "rohan", to: "person-rohan", line: "followed you", at: ago(3 * D) }
 ];
 
-// node_modules/pg/esm/index.mjs
-var import_lib = __toESM(require_lib2(), 1);
-var Client = import_lib.default.Client;
-var Pool = import_lib.default.Pool;
-var Connection = import_lib.default.Connection;
-var types = import_lib.default.types;
-var Query = import_lib.default.Query;
-var DatabaseError = import_lib.default.DatabaseError;
-var escapeIdentifier = import_lib.default.escapeIdentifier;
-var escapeLiteral = import_lib.default.escapeLiteral;
-var Result = import_lib.default.Result;
-var TypeOverrides = import_lib.default.TypeOverrides;
-var defaults = import_lib.default.defaults;
-var esm_default = import_lib.default;
+// ../src/lib/geo.ts
+var LAT0 = 12.965;
+var LON0 = 77.605;
+var KX = 111320 * Math.cos(LAT0 * Math.PI / 180);
+var KY = 110574;
+var toMap = (lat, lon) => ({ x: (lon - LON0) * KX / 10, y: -(lat - LAT0) * KY / 10 });
+var PINS = {
+  "mtr": [-211.5, 108.4],
+  "vb": [-363.7, 221],
+  "ctr": [-386.2, -368.2],
+  "brahmins": [-391.6, 120.5],
+  "veena": [-373.6, -447.9],
+  "taaza": [-157.3, 412.4],
+  "rameshwaram": [388.4, -202.4],
+  "airlines": [-61.3, -92.6],
+  "koshys": [-38, -118.3],
+  "nagarjuna": [25.3, -78.4],
+  "shivaji": [-271.2, 500.9],
+  "meghana": [122.6, 339.5],
+  "truffles": [100.9, 349.4],
+  "toit": [386.2, -158.1],
+  "dyu": [139.9, 256.5],
+  "thirdwave": [508, 586.2],
+  "bluetokai": [390.5, -55.3],
+  "araku": [430.7, -61.9],
+  "kind": [406.8, -58.6],
+  "paper": [363.4, -132.7],
+  "matteo": [17.4, -107.3],
+  "champaca": [-105.2, -252.1],
+  "lavonne": [389.5, -127.2],
+  "glens": [382.9, -154.8],
+  "corner": [57, -93.9],
+  "vvpuram": [-306, 134.7],
+  "brik": [-16.3, -112.8],
+  "bengalurucafe": [-228.5, 300],
+  "beanlore": [404, -146],
+  "karavalli": [6, -68],
+  "janot": [150, -84],
+  "slice": [-125, -251],
+  "fourps": [416, -62],
+  "subko": [389, -178],
+  "kura": [345, -146],
+  "mala": [391, -92],
+  "mamacita": [3, -110],
+  "bahati": [-69, -122]
+};
+var pin = (p3) => PINS[p3.id] ? { x: PINS[p3.id][0], y: PINS[p3.id][1] } : void 0;
+var AREA_AT = {
+  Indiranagar: toMap(12.9733, 77.6405),
+  Koramangala: toMap(12.936, 77.6215),
+  "HSR Layout": toMap(12.9125, 77.6405),
+  Jayanagar: toMap(12.9275, 77.5845),
+  Basavanagudi: toMap(12.9455, 77.5735),
+  Malleshwaram: toMap(13.0025, 77.5705),
+  "Central Bengaluru": toMap(12.974, 77.605)
+};
+var km = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) / 100;
 
-// db.ts
-function connect(url) {
-  const pool = new esm_default.Pool({ connectionString: url, max: 4 });
-  pool.on("error", (e) => console.error("An idle database connection dropped:", e.message));
-  return {
-    q: async (sql, args) => (await pool.query(sql, args)).rows,
-    close: () => pool.end(),
-    async tx(work) {
-      const c = await pool.connect();
-      try {
-        await c.query("begin");
-        const out = await work(async (sql, args) => (await c.query(sql, args)).rows);
-        await c.query("commit");
-        return out;
-      } catch (e) {
-        await c.query("rollback").catch(() => {
-        });
-        throw e;
-      } finally {
-        c.release();
-      }
-    }
-  };
-}
-
-// ../src/lib/look.ts
-var AVATARS = { croissant: "Croissant", bao: "Dumpling", pizza: "Pizza", avocado: "Avocado", broccoli: "Broccoli", sushi: "Sushi", coffee: "Coffee", boba: "Boba", burger: "Burger", chilli: "Chilli", egg: "Fried egg", grapes: "Grapes", fries: "Fries", donut: "Donut" };
-var MOODS = { default: "Default", happy: "Happy", wink: "Wink", surprised: "Surprised", cool: "Cool", sleepy: "Sleepy", excited: "Excited" };
-var EVERYONE = Object.keys(AVATARS);
-var EVERY_MOOD = Object.keys(MOODS);
+// ../src/lib/guess.ts
+var norm = (s) => s.toLowerCase().replace(/&/g, " and ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+var STOP = new Set("a an the in on at for of to is it i me my we our where can what who that this without with and or not near best good place places somewhere anyone go do does take any there feeling isnt".split(" "));
 
 // ../src/game/rules.ts
 var XP = { rec: 20, answer: 15, list: 35, visit: 20, save: 2, comment: 5, endorsed: 5, thanked: 0, followed: 0, trail: 0 };
@@ -17322,8 +17338,8 @@ function judge(log, a) {
   const copied = () => said.length > 0 && past.some((e) => e.sig && e.ref !== a.ref && alike(said, e.sig.split(" ")) >= ENOUGH.sameText);
   const crowd = (n) => ({ gem: "place" in a && rare(a.place, n), fave: n >= ENOUGH.fave });
   if (a.kind === "rec") {
-    const known = past.some((e) => tipped(e) && e.place === a.place), first = !known, kind = a.ask ? "answer" : "rec", key3 = a.ask ? "answer:" + a.ask : "rec:" + a.place;
-    if (used(key3) || !a.ask && known) return no(kind, key3, "repeat");
+    const known2 = past.some((e) => tipped(e) && e.place === a.place), first = !known2, kind = a.ask ? "answer" : "rec", key3 = a.ask ? "answer:" + a.ask : "rec:" + a.place;
+    if (used(key3) || !a.ask && known2) return no(kind, key3, "repeat");
     if (said.length < ENOUGH.recWords) return no(kind, key3, "thin");
     if (copied()) return no(kind, key3, "copy");
     if (!a.been && !a.sourced) return no(kind, key3, "source");
@@ -17589,11 +17605,11 @@ function service(db, now2 = Date.now) {
     recommend: (me, b) => db.tx(async (q) => {
       await lock(q, me);
       const p3 = await placeOf(q, b.place), ask = b.ask ? await one(q("select author from asks where id = $1 and removed_at is null", [b.ask]), "no_such_question") : void 0;
-      const { knownBy: known } = await knownBy(q, me, p3.id);
+      const { knownBy: known2 } = await knownBy(q, me, p3.id);
       await photoOf(q, me, b.photo);
       const made = await q("insert into recs (id, author, place, been, body, link, ask, at, tags, photo) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) on conflict (id) do nothing returning id", [b.id, me, p3.id, b.been, b.text.trim(), b.link ?? null, b.ask ?? null, iso(now2()), b.tags ?? [], b.photo ?? null]);
       if (!made.length) return again;
-      return reply(await act(q, me, { kind: "rec", ref: b.id, at: now2(), place: p3.id, area: p3.area, cats: p3.cats, text: b.text, been: b.been, sourced: !!b.link, knownBy: known, ask: ask && ask.author !== me ? b.ask : void 0 }));
+      return reply(await act(q, me, { kind: "rec", ref: b.id, at: now2(), place: p3.id, area: p3.area, cats: p3.cats, text: b.text, been: b.been, sourced: !!b.link, knownBy: known2, ask: ask && ask.author !== me ? b.ask : void 0 }));
     }),
     collect: (me, b) => db.tx(async (q) => {
       await lock(q, me);
@@ -17761,6 +17777,172 @@ function service(db, now2 = Date.now) {
     audit: async (id2) => audit((await load(db.q, id2)).log)
   };
 }
+
+// google.ts
+var known = (id2) => {
+  const p3 = [...PLACES, ...FOUND].find((x2) => x2.id === id2);
+  return p3 && { name: p3.name, spot: `${p3.spot}, ${p3.area}`, aka: p3.aka ?? [], at: pin(p3) };
+};
+function inMemory() {
+  const ids = /* @__PURE__ */ new Map(), used = /* @__PURE__ */ new Map();
+  return { find: async (p3) => known(p3), id: async (p3) => ids.get(p3), keep: async (p3, id2) => {
+    if (id2) ids.set(p3, id2);
+    else ids.delete(p3);
+  }, count: async (m, most) => {
+    const n = used.get(m) ?? 0;
+    if (n >= most) return false;
+    used.set(m, n + 1);
+    return true;
+  } };
+}
+function inDb(db) {
+  return {
+    find: async (p3) => {
+      const k = known(p3);
+      if (k) return k;
+      const [r2] = await db.q("select name, area from places where id = $1", [p3]);
+      return r2 && { name: r2.name, spot: r2.area, aka: [] };
+    },
+    id: async (p3) => (await db.q("select google from google_ids where place = $1 and at > now() - interval '11 months'", [p3]))[0]?.google,
+    keep: async (p3, id2) => {
+      if (id2) await db.q("insert into google_ids (place, google) values ($1,$2) on conflict (place) do update set google = excluded.google, at = now()", [p3, id2]);
+      else await db.q("delete from google_ids where place = $1", [p3]);
+    },
+    count: async (m, most) => (await db.q("insert into google_use (month, n) select $1, 1 where $2 > 0 on conflict (month) do update set n = google_use.n + 1 where google_use.n < $2 returning n", [m, most])).length > 0
+  };
+}
+var https = (u) => u?.startsWith("//") ? "https:" + u : u?.startsWith("https://") ? u : void 0;
+function google(key2, store2, { most = 900, get = fetch, now: now2 = Date.now } = {}) {
+  const nowhere = /* @__PURE__ */ new Map();
+  async function ask(path, mask, body) {
+    let r2;
+    try {
+      r2 = await get("https://places.googleapis.com/v1/" + path, { method: body ? "POST" : "GET", headers: { "x-goog-api-key": key2, ...mask ? { "x-goog-fieldmask": mask } : {}, "content-type": "application/json" }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(8e3) });
+    } catch {
+      throw new Refused(502, "google_quiet");
+    }
+    if (r2.ok) return await r2.json();
+    if (r2.status === 429) throw new Refused(429, "photos_over");
+    if (r2.status === 404 || r2.status === 400 && !body) throw new Refused(404, "google_moved");
+    console.error("Google said no:", r2.status, (await r2.text()).slice(0, 300).replaceAll(key2, "\u2026"));
+    throw new Refused(502, "google_quiet");
+  }
+  async function match(place) {
+    if ((nowhere.get(place) ?? 0) > now2()) throw new Refused(404, "no_photos");
+    const p3 = await store2.find(place);
+    if (!p3) throw new Refused(404, "no_such_place");
+    const { places = [] } = await ask("places:searchText", "places.id,places.displayName,places.location", { textQuery: `${p3.name}, ${p3.spot}, Bengaluru`, regionCode: "IN", pageSize: 5 });
+    const names = [p3.name, ...p3.aka].map(norm).filter((n) => n.length > 2), fits = (f) => {
+      const n = norm(f.displayName?.text ?? "");
+      return !!n && names.some((x2) => ` ${n} `.includes(` ${x2} `) || x2.startsWith(n + " ") || n.replaceAll(" ", "").startsWith(x2.replaceAll(" ", "")));
+    };
+    const near = (f) => {
+      if (!f.location) return false;
+      const at = toMap(f.location.latitude, f.location.longitude);
+      return p3.at ? km(at, p3.at) < 2 : km(at, { x: 0, y: 0 }) < 30;
+    };
+    const hit = places.find((f) => fits(f) && near(f));
+    if (!hit) {
+      nowhere.set(place, now2() + 864e5);
+      throw new Refused(404, "no_photos");
+    }
+    await store2.keep(place, hit.id);
+    return hit.id;
+  }
+  return async function shot(place, n) {
+    let id2 = await store2.id(place), fresh2 = !id2;
+    id2 ??= await match(place);
+    let photos;
+    try {
+      ({ photos } = await ask("places/" + encodeURIComponent(id2), "photos"));
+    } catch (e) {
+      if (fresh2 || e.message !== "google_moved") throw e;
+      await store2.keep(place);
+      photos = (await ask("places/" + encodeURIComponent(await match(place)), "photos")).photos;
+      fresh2 = true;
+    }
+    const p3 = photos?.[n];
+    if (!p3) throw new Refused(404, "no_photos");
+    if (!/^places\/[\w-]+\/photos\/[\w-]+$/.test(p3.name)) throw new Refused(502, "google_quiet");
+    if (!await store2.count(new Date(now2()).toISOString().slice(0, 7), most)) throw new Refused(429, "photos_over");
+    const { photoUri } = await ask(p3.name + "/media?maxWidthPx=1400&maxHeightPx=1400&skipHttpRedirect=true", "");
+    return { total: photos.length, url: photoUri, w: p3.widthPx, h: p3.heightPx, by: (p3.authorAttributions ?? []).map((a) => ({ name: a.displayName ?? "Someone on Google", url: https(a.uri), face: https(a.photoUri) })), page: https(p3.googleMapsUri), flag: https(p3.flagContentUri) };
+  };
+}
+var fromKey = (store2) => process.env.GOOGLE_MAPS_KEY ? google(process.env.GOOGLE_MAPS_KEY.trim(), store2, { most: Number(process.env.GOOGLE_PHOTOS_A_MONTH ?? 900) }) : void 0;
+var answer = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
+function gallery(shots, perMinute = 40) {
+  const taps = /* @__PURE__ */ new Map();
+  return async (req, [, place, n]) => {
+    if (!place) return answer({ on: !!shots });
+    if (!shots || req.method !== "GET" || !/^[a-z0-9-]{1,40}$/.test(place) || !/^\d$/.test(n ?? "")) throw new Refused(404, "not_found");
+    const from = (req.headers.get("x-forwarded-for") ?? "here").split(",")[0].trim(), t = Math.floor(Date.now() / 6e4), was = taps.get(from), k = was?.t === t ? was.n + 1 : 1;
+    if (taps.size > 5e3) taps.clear();
+    taps.set(from, { t, n: k });
+    if (k > perMinute) throw new Refused(429, "slow_down");
+    return answer(await shots(place, +n));
+  };
+}
+function photosOnly(shots = fromKey(inMemory())) {
+  const show = gallery(shots);
+  return async (req) => {
+    const url = new URL(req.url), path = (url.searchParams.get("__p") ?? url.pathname.replace(/^\/api\//, "")).split("/").filter(Boolean);
+    try {
+      if (path[0] !== "google") throw new Refused(404, "not_found");
+      return await show(req, path);
+    } catch (e) {
+      if (e instanceof Refused) return answer({ error: e.message }, e.status);
+      console.error(e);
+      return answer({ error: "our_side" }, 500);
+    }
+  };
+}
+
+// node_modules/pg/esm/index.mjs
+var import_lib = __toESM(require_lib2(), 1);
+var Client = import_lib.default.Client;
+var Pool = import_lib.default.Pool;
+var Connection = import_lib.default.Connection;
+var types = import_lib.default.types;
+var Query = import_lib.default.Query;
+var DatabaseError = import_lib.default.DatabaseError;
+var escapeIdentifier = import_lib.default.escapeIdentifier;
+var escapeLiteral = import_lib.default.escapeLiteral;
+var Result = import_lib.default.Result;
+var TypeOverrides = import_lib.default.TypeOverrides;
+var defaults = import_lib.default.defaults;
+var esm_default = import_lib.default;
+
+// db.ts
+function connect(url) {
+  const pool = new esm_default.Pool({ connectionString: url, max: 4 });
+  pool.on("error", (e) => console.error("An idle database connection dropped:", e.message));
+  return {
+    q: async (sql, args) => (await pool.query(sql, args)).rows,
+    close: () => pool.end(),
+    async tx(work) {
+      const c = await pool.connect();
+      try {
+        await c.query("begin");
+        const out = await work(async (sql, args) => (await c.query(sql, args)).rows);
+        await c.query("commit");
+        return out;
+      } catch (e) {
+        await c.query("rollback").catch(() => {
+        });
+        throw e;
+      } finally {
+        c.release();
+      }
+    }
+  };
+}
+
+// ../src/lib/look.ts
+var AVATARS = { croissant: "Croissant", bao: "Dumpling", pizza: "Pizza", avocado: "Avocado", broccoli: "Broccoli", sushi: "Sushi", coffee: "Coffee", boba: "Boba", burger: "Burger", chilli: "Chilli", egg: "Fried egg", grapes: "Grapes", fries: "Fries", donut: "Donut" };
+var MOODS = { default: "Default", happy: "Happy", wink: "Wink", surprised: "Surprised", cool: "Cool", sleepy: "Sleepy", excited: "Excited" };
+var EVERYONE = Object.keys(AVATARS);
+var EVERY_MOOD = Object.keys(MOODS);
 
 // signin.ts
 import { createHash as createHash2, randomBytes, randomUUID as randomUUID2 } from "node:crypto";
@@ -17931,7 +18113,8 @@ async function json(req, kind) {
   }
   return shaped(SHAPES_IN[kind], b);
 }
-function api(db, s, auth, { site, admins = [], perMinute = 40 }) {
+function api(db, s, auth, { site, admins = [], perMinute = 40, shots }) {
+  const show = gallery(shots);
   const secure = site.startsWith("https:"), name = secure ? "__Host-tindi" : "tindi", cookie = (v, age) => `${name}=${v}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${secure ? "; Secure" : ""}`;
   const send = (data, status = 200, more = {}) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff", ...more } });
   return async (req) => {
@@ -17941,6 +18124,7 @@ function api(db, s, auth, { site, admins = [], perMinute = 40 }) {
         if (!UUID.test(ref)) throw new Refused(404, "no_such_photo");
         return new Response(new Uint8Array(await s.seePhoto(ref)), { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff" } });
       }
+      if (kind === "google" && req.method === "GET") return await show(req, path);
       if (at === "GET people/:id/progress") return send(await s.profile(ref));
       const session = (req.headers.get("cookie") ?? "").split(/; */).find((c) => c.startsWith(name + "="))?.slice(name.length + 1), me = await auth.who(session);
       const admin = !!me && admins.length > 0 && admins.includes((await db.q("select email from accounts where person = $1", [me]))[0]?.email);
@@ -18039,15 +18223,15 @@ var need = (k) => {
   if (!v) throw new Error(`Set ${k} first. See README.md`);
   return v;
 };
-var build = (db, send, site, admins = [], now2, perMinute) => api(db, service(db, now2), signin(db, send, site, now2), { site, admins, perMinute });
+var build = (db, send, site, admins = [], now2, perMinute, shots) => api(db, service(db, now2), signin(db, send, site, now2), { site, admins, perMinute, shots });
 function fromSettings() {
   const db = connect(need("DATABASE_URL")), site = need("SITE_URL").replace(/\/$/, "");
-  return { db, handle: build(db, mailer(need("SMTP_URL"), need("EMAIL_FROM")), site, (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[\s,]+/).filter(Boolean)) };
+  return { db, handle: build(db, mailer(need("SMTP_URL"), need("EMAIL_FROM")), site, (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[\s,]+/).filter(Boolean), void 0, void 0, fromKey(inDb(db))) };
 }
 
 // vercel.ts
 var handle;
-var vercel_default = { fetch: (r2) => (handle ??= fromSettings().handle)(r2) };
+var vercel_default = { fetch: (r2) => (handle ??= process.env.DATABASE_URL ? fromSettings().handle : photosOnly())(r2) };
 export {
   vercel_default as default
 };

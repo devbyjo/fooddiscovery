@@ -44,6 +44,7 @@ npm run build
 | `src/screens/MapHome.tsx` | The home screen: the map, the kinds row, the strip of place cards that moves with it, spin or shake to pick, and what the map shows for each sheet |
 | `src/components/Nav.tsx` | Map, Discover, add, Saved and You: a bar on phones, a rail on wide screens |
 | `src/components/cards.tsx` | The map's cards, the swipe stack, shelves, and the one save button used everywhere |
+| `src/components/Photos.tsx`, `server/google.ts` | Photos from Google: the full-screen gallery, and the part that holds the key |
 | `src/components/Slots.tsx` | Lets a page put its actions in the sheet's top bar and its main button at the bottom |
 | `src/components/RouteSheet.tsx` | The one sheet every page opens in. Drag, snap and close live here |
 | `src/components/CityMap.tsx` | The map itself: drag, pinch, one-thumb edge zoom, stickers, faces and speech bubbles |
@@ -98,6 +99,22 @@ Vercel runs `vercel.json`: it builds the app, prepares the database, and serves 
 | `EMAIL_FROM` | `Tindi <hello@yourdomain>` |
 | `SITE_URL` | The address people visit, with https. Requests from anywhere else are refused |
 | `ADMIN_EMAILS` | Who can see and settle reported posts, separated by commas |
+
+## Google's photos
+
+The place page has "See photos". Inside claude.ai it opens Google Maps, because a page there can't call anyone. On a website of its own, Tindi shows the photos itself through `/api/google`, and the key never leaves the server.
+
+The quickest way online is **without** a database: leave `DATABASE_URL` empty and `npm run deploy:build` publishes the prototype, sample people and all, with `/api` doing nothing but photos.
+
+| Setting | What it is |
+|---|---|
+| `GOOGLE_MAPS_KEY` | A key limited to Places API (New). No key, no photos |
+| `GOOGLE_PHOTOS_A_MONTH` | Stop asking after this many. 900 if you don't say |
+
+- Set a daily limit for photo requests in Google Cloud too. Without a database, the monthly count starts over whenever the server goes to sleep, so Google's own limit is the one to rely on.
+- Google lets us keep a place's ID and nothing else, so photos are fetched when looked at, one at a time, with the photographer's name and a link back.
+- They fill the screen instead of sitting beside our map, because Google's results may only be shown on a Google map or away from any map. That is our reading of the rules: check it before you promote the app. Google also asks for terms of use and a privacy policy that mention Google Maps.
+- A place is only matched when both its name and its spot on the map agree. Otherwise it shows nothing.
 
 ## How trust works
 

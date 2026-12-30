@@ -31,6 +31,8 @@ export const INTENTS: Record<Intent, { label: string; dish: DishKind; tint: stri
 export const DIETS = { all: 'I eat everything', egg: 'Vegetarian and eggs', veg: 'Vegetarian', vegan: 'Vegan', jain: 'Jain' } as const
 export const PRICE = ['', '₹', '₹₹', '₹₹₹']
 
+/** One photo from Google, with everything that has to be shown beside it. */
+export type Shot = { total: number; url: string; w: number; h: number; by: { name: string; url?: string; face?: string }[]; page?: string; flag?: string }
 export type Place = { id: string; name: string; spot: string; area: Area; cats: Cat[]; cuisine: string; price?: 1 | 2 | 3; dish: DishKind; good: Intent[]; aka?: string[]; added?: boolean }
 export type Person = { id: string; name: string; area: Area; taste: string; tags: string[]; followers: number; look?: Look; /** From the server: their level, and whether you like the same food. */ level?: number; near?: boolean }
 type Base = { id: string; by: string; at: number; photo?: string }

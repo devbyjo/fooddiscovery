@@ -8,6 +8,7 @@ import { pin } from '../lib/geo'
 import { Art, Dish, Mood } from '../components/Art'
 import { Around, away, Keep, Like, Shelf } from '../components/cards'
 import { Bar as Top, Foot } from '../components/Slots'
+import { onGoogle, Photos } from '../components/Photos'
 import { Talk } from '../components/Talk'
 import { Bar, LastOne, LevelMark } from '../components/progress'
 import { because, match } from '../lib/taste'
@@ -97,6 +98,7 @@ export function PlacePage({ id }: { id: string }) {
         : !mentions(id).length && <button type="button" onClick={add} className="press mt-4 block w-full rounded-tile field-peach p-4 text-left text-on-field"><span className="title block text-xl">Nobody has written about it yet</span><span className="mt-1 block">Eaten here? Tell people what to order.</span></button>}
       {why && why.score > 2.5 && why.why.length > 0 && <p className="mt-4 flex items-center gap-2.5 font-semibold text-interactive"><Avatar who={s.person('you')} size={30} />{because(why.why)}</p>}
       {been.length > 0 && <p className="mt-3 flex items-center gap-2.5"><span className="flex -space-x-2.5">{been.slice(0, 4).map((x) => <a key={x} href={'#' + (x === 'you' ? 'profile' : 'person-' + x)} aria-label={name(x)} className="rounded-full"><Avatar who={s.person(x)} size={34} className="ring-2 ring-background" /></a>)}</span><span className="font-semibold">{been.length === 1 ? `${name(been[0])} ate here` : been.length === 2 ? `${name(been[0])} and ${name(been[1])} ate here` : `${name(been[0])}, ${name(been[1])} and ${plural(been.length - 2, 'other')} ate here`}</span></p>}
+      <Photos p={p} />
       <LastOne p={p} />
       {p.good.length > 0 && <ul aria-label="Good for" className="mt-4 flex flex-wrap gap-2">{p.good.map((g) => <li key={g}><Chip onClick={() => { s.setFilters({ good: g }); go('explore') }}>{INTENTS[g].label}</Chip></li>)}</ul>}
       {shot && <Picture photo={shot} place={p} className="mt-5 aspect-[16/10]" />}
@@ -109,7 +111,7 @@ export function PlacePage({ id }: { id: string }) {
       {asks.length > 0 && <section className="mt-11"><h2 className="display text-[26px]">People asked</h2><div className="mt-1 divide-y divide-border">{asks.map((a) => <AskRow key={a.id} a={a} />)}</div></section>}
       <Like p={p} />
       <Foot><Button className={Main} onClick={() => s.openComposer({ kind: 'visit', placeId: id, via })}><CheckCircleIcon size={22} weight={me ? 'fill' : 'bold'} aria-hidden />{me ? 'Add a visit' : 'I went'}</Button>
-        <a href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${p.name} ${p.spot} Bengaluru`)} target="_blank" rel="noreferrer" className="press inline-flex h-13 items-center gap-2 rounded-ctl bg-surface px-5 text-[17px] font-semibold inset-ring inset-ring-border hover:bg-accent"><NavigationArrowIcon size={21} aria-hidden />Directions</a></Foot>
+        <a href={onGoogle(p)} target="_blank" rel="noreferrer" className="press inline-flex h-13 items-center gap-2 rounded-ctl bg-surface px-5 text-[17px] font-semibold inset-ring inset-ring-border hover:bg-accent"><NavigationArrowIcon size={21} aria-hidden />Directions</a></Foot>
     </Page>
   )
 }

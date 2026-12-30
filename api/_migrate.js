@@ -16924,6 +16924,9 @@ create table if not exists taps (person text not null references people on delet
 create table if not exists places (
   id text primary key, name text not null check (length(trim(name)) between 2 and 60), area text not null, cats text[] not null default '{}', added_by text references people on delete set null, at timestamptz not null default now()
 );
+-- The only thing of Google's we may keep is which of their places is which. The other table is the brake on the bill.
+create table if not exists google_ids (place text primary key references places on delete cascade, google text not null, at timestamptz not null default now());
+create table if not exists google_use (month text primary key, n int not null);
 create table if not exists photos (id uuid primary key, author text not null references people on delete cascade, sha256 text not null, bytes bytea not null check (length(bytes) <= 600000), at timestamptz not null default now());
 create index if not exists photos_sha on photos (sha256);
 create table if not exists asks (
@@ -17307,11 +17310,24 @@ var NOTICES = [
   { id: "n5", type: "follow", by: "rohan", to: "person-rohan", line: "followed you", at: ago(3 * D) }
 ];
 
-// ../src/lib/look.ts
-var AVATARS = { croissant: "Croissant", bao: "Dumpling", pizza: "Pizza", avocado: "Avocado", broccoli: "Broccoli", sushi: "Sushi", coffee: "Coffee", boba: "Boba", burger: "Burger", chilli: "Chilli", egg: "Fried egg", grapes: "Grapes", fries: "Fries", donut: "Donut" };
-var MOODS = { default: "Default", happy: "Happy", wink: "Wink", surprised: "Surprised", cool: "Cool", sleepy: "Sleepy", excited: "Excited" };
-var EVERYONE = Object.keys(AVATARS);
-var EVERY_MOOD = Object.keys(MOODS);
+// ../src/lib/geo.ts
+var LAT0 = 12.965;
+var LON0 = 77.605;
+var KX = 111320 * Math.cos(LAT0 * Math.PI / 180);
+var KY = 110574;
+var toMap = (lat, lon) => ({ x: (lon - LON0) * KX / 10, y: -(lat - LAT0) * KY / 10 });
+var AREA_AT = {
+  Indiranagar: toMap(12.9733, 77.6405),
+  Koramangala: toMap(12.936, 77.6215),
+  "HSR Layout": toMap(12.9125, 77.6405),
+  Jayanagar: toMap(12.9275, 77.5845),
+  Basavanagudi: toMap(12.9455, 77.5735),
+  Malleshwaram: toMap(13.0025, 77.5705),
+  "Central Bengaluru": toMap(12.974, 77.605)
+};
+
+// ../src/lib/guess.ts
+var STOP = new Set("a an the in on at for of to is it i me my we our where can what who that this without with and or not near best good place places somewhere anyone go do does take any there feeling isnt".split(" "));
 
 // ../src/game/rules.ts
 var hood = (name, art, tint, of2, area = name) => ({ page: "hood", name, line: of2, goal: 2, art, tint, area });
@@ -17355,6 +17371,12 @@ var Refused = class extends Error {
     this.status = status;
   }
 };
+
+// ../src/lib/look.ts
+var AVATARS = { croissant: "Croissant", bao: "Dumpling", pizza: "Pizza", avocado: "Avocado", broccoli: "Broccoli", sushi: "Sushi", coffee: "Coffee", boba: "Boba", burger: "Burger", chilli: "Chilli", egg: "Fried egg", grapes: "Grapes", fries: "Fries", donut: "Donut" };
+var MOODS = { default: "Default", happy: "Happy", wink: "Wink", surprised: "Surprised", cool: "Cool", sleepy: "Sleepy", excited: "Excited" };
+var EVERYONE = Object.keys(AVATARS);
+var EVERY_MOOD = Object.keys(MOODS);
 
 // signin.ts
 var DAYS = 90;
